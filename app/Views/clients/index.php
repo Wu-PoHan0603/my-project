@@ -1,512 +1,308 @@
 <?php
 /**
- * 以下變數由 ClientController::index() 傳入。
- *
+ * 案主列表頁。
+ * ClientController::index() 傳入：$clients、$keyword、$pager、$pageSize、
+ * $pageSizeOptions、$currentPage、$pageCount。
+* @var array $clients
+ * @var string $keyword
+ * @var \CodeIgniter\Pager\PagerRenderer $pager
  * @var int $pageSize
  * @var int[] $pageSizeOptions
  * @var int $currentPage
  * @var int $pageCount
- * @var string $keyword
  */
 
-// 管理員與工作人員可以新增、匯入及匯出案主資料
-$canManageClients = in_array(
-    session()->get('role'),
-    ['admin', 'staff'],
-    true
-);
+// 僅管理員與工作人員可以新增、匯入、匯出、修改及刪除案主。
+$canManageClients = in_array(session()->get('role'), ['admin', 'staff'], true);
+
+// Flashdata 只讀取一次，避免同一請求內重複讀取而遺失顯示內容。
+$successMessage = session()->getFlashdata('success');
+$errorMessage = session()->getFlashdata('error');
+
+// 將日期時間轉成台灣時間，空值以短橫線顯示。
+$formatTaipeiTime = static function ($value): string {
+    if (empty($value)) {
+        return '—';
+    }
+
+    return \CodeIgniter\I18n\Time::parse((string) $value, 'UTC')
+        ->setTimezone('Asia/Taipei')
+        ->format('Y-m-d H:i');
+};
 ?>
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <title>案主資料管理</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102C3C">
+    <title>案主資料管理｜暖途 CareRoute</title>
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 </head>
-
 <body>
-    <div class="layout">
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
-            
-            
-            <nav>
-                <!-- 前往系統首頁 -->
+<div class="layout">
+    <!-- 系統共用側邊導覽 -->
+    <aside class="sidebar">
+        <h2>暖途 CareRoute</h2>
+
+        <nav aria-label="主要導覽">
+            <a href="<?= base_url('/') ?>">首頁</a>
+
+            <details class="sidebar-menu-group" open>
+                <summary>案主管理</summary>
+                <div class="sidebar-submenu">
+                    <a class="active" aria-current="page" href="<?= base_url('clients') ?>">案主資料</a>
+                </div>
+            </details>
+
+            <details class="sidebar-menu-group">
+                <summary>送餐員管理</summary>
+                <div class="sidebar-submenu">
+                    <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
+                </div>
+            </details>
+
+            <?php if ($canManageClients): ?>
+                <a href="<?= base_url('route-planner') ?>">地圖總覽</a>
+            <?php endif; ?>
+            <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
+        </nav>
+
+        <?php
+        $currentUsername = session()->get('username') ?? '未取得帳號';
+        $currentDisplayName = session()->get('display_name') ?: $currentUsername;
+        $roleLabels = [
+            'admin' => '系統管理員',
+            'staff' => '工作人員',
+            'viewer' => '唯讀使用者',
+        ];
+        $currentRoleLabel = $roleLabels[session()->get('role') ?? ''] ?? '未設定角色';
+        ?>
+
+        <div class="sidebar-footer">
+            <details class="sidebar-settings">
+                <summary class="sidebar-settings-trigger">個人設定</summary>
+                <div class="sidebar-settings-panel">
+                    <div class="sidebar-account-info">
+                        <p class="sidebar-account-row">
+                            <span class="sidebar-account-label">登入帳號</span>
+                            <strong class="sidebar-account-value"><?= esc($currentUsername) ?></strong>
+                        </p>
+                        <p class="sidebar-account-row">
+                            <span class="sidebar-account-label">顯示名稱</span>
+                            <strong class="sidebar-account-value"><?= esc($currentDisplayName) ?></strong>
+                        </p>
+                        <p class="sidebar-account-row">
+                            <span class="sidebar-account-label">角色</span>
+                            <strong class="sidebar-account-value"><?= esc($currentRoleLabel) ?></strong>
+                        </p>
+                    </div>
+
+                    <a class="sidebar-settings-link" href="<?= base_url('change-password') ?>">更新密碼</a>
+                    <form action="<?= base_url('logout') ?>" method="post" class="sidebar-logout-form">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="sidebar-logout-button">登出</button>
+                    </form>
+                </div>
+            </details>
+        </div>
+    </aside>
+
+    <!-- 案主列表主要內容 -->
+    <main class="content client-index-page">
+        <div class="client-sticky-top">
+            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
                 <a href="<?= base_url('/') ?>">首頁</a>
-
-                <!-- 案主管理選單預設展開 -->
-                <details class="sidebar-menu-group" open>
-                    <summary>案主管理</summary>
-
-                    <div class="sidebar-submenu">
-                        <!-- 前往案主列表 -->
-                        <a href="<?= base_url('clients') ?>">案主資料</a>
-                    </div>
-                </details>
-
-                <!-- 送餐員管理選單 -->
-                <details class="sidebar-menu-group">
-                    <summary>送餐員管理</summary>
-
-                    <div class="sidebar-submenu">
-                        <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-                    </div>
-                </details>
-
-                <!-- 前往資源回收桶 -->
-                <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
+                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
+                <span>案主管理</span>
+                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
+                <span aria-current="page">案主資料</span>
             </nav>
-            <?php
-            // 取得登入帳號；Session 沒有帳號時顯示提示文字
-            $currentUsername = session()->get('username') ?? '未取得帳號';
 
-            // 取得顯示名稱；沒有設定時使用登入帳號
-            $currentDisplayName = session()->get('display_name')
-                ?: $currentUsername;
-
-            // 將角色代碼換成中文名稱
-            $roleLabels = [
-                'admin'  => '系統管理員',
-                'staff'  => '工作人員',
-                'viewer' => '唯讀使用者',
-            ];
-
-            // 取得目前角色；未知角色顯示預設文字
-            $currentRole = session()->get('role') ?? '';
-            $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
-            ?>
-
-            <!-- 側欄左下角只顯示「個人設定」入口 -->
-            <div class="sidebar-footer">
-
-                <!-- details/summary 可點開或收合設定內容，不需要另外寫 JavaScript -->
-                <details class="sidebar-settings">
-
-                    <!-- 收合時只會看到這個標題 -->
-                    <summary class="sidebar-settings-trigger">
-                        個人設定
-                    </summary>
-
-                    <!-- 點開後才顯示的設定內容 -->
-                    <div class="sidebar-settings-panel">
-
-                        <!-- 顯示登入者資訊 -->
-                        <div class="sidebar-account-info">
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">登入帳號</span>
-                                <strong class="sidebar-account-value">
-                                    <?= esc($currentUsername) ?>
-                                </strong>
-                            </p>
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">顯示名稱</span>
-                                <strong class="sidebar-account-value">
-                                    <?= esc($currentDisplayName) ?>
-                                </strong>
-                            </p>
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">角色</span>
-                                <strong class="sidebar-account-value">
-                                    <?= esc($currentRoleLabel) ?>
-                                </strong>
-                            </p>
-                        </div>
-
-                        <!-- 前往目前已完成的更新密碼頁面 -->
-                        <a
-                            href="<?= base_url('change-password') ?>"
-                            class="sidebar-settings-link"
-                        >
-                            更新密碼
-                        </a>
-
-                        <!-- 登出會改變登入狀態，所以使用 POST 表單 -->
-                        <form
-                            action="<?= base_url('logout') ?>"
-                            method="post"
-                            class="sidebar-logout-form"
-                        >
-                            <!-- 產生 CSRF Token，供 CSRF Filter 驗證 -->
-                            <?= csrf_field() ?>
-
-                            <!-- 送出登出請求 -->
-                            <button type="submit" class="sidebar-logout-button">
-                                登出
-                            </button>
-                        </form>
-                    </div>
-                </details>
-            </div>
-        </aside>
-        
-        <!-- 網頁右側的主要內容 -->
-        <main class="content">
-
-            <!-- 固定在上方的頁面工具區 -->
-            <div class="client-sticky-top">
-
-                <!-- 麵包屑導覽：顯示從首頁到目前頁面的路徑 -->
-                <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-    
-                    <!-- 點擊「首頁」回到網站首頁 -->
-                    <a href="<?= base_url('/') ?>">首頁</a>
-    
-                    <!-- 大於符號是路徑分隔符，不是連結 -->
-                    <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-    
-                    <!-- 點擊「個案管理」回到案主列表 -->
-                    <span>案主管理</span>
-    
-                    <!-- 分隔目前所在頁與上一層路徑 -->
-                    <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-    
-                    <!-- aira-current 表示這是目前所在頁面 -->
-                    <span aria-current="page">案主資料</span>
-    
-                </nav>
-    
-                <!-- 頁面標題 -->
-                <h1>案主資料管理</h1>
-                
-                <!-- 搜尋案主區域 -->
-                <!-- 搜尋表單使用GET action指定送回/clients -->
-                <form action="<?= base_url('clients') ?>" class="search-form" method="get">
-                    <!-- label的for對應輸入框id 點擊文字時，游標會進入輸入框 -->
-                    <label for="keyword">搜索案主</label>
-
-                    <!-- name="keyword" 是送給Controller 的欄位名稱 value 顯示目前搜尋關鍵字 搜尋後輸入框不會變回空白 -->
-                    <input type="text" id="keyword" name="keyword" value="<?= esc(old('keyword', $keyword ?? '')) ?>" placeholder="請輸入案主名稱">
-
-                    <!-- 送出GET搜尋請求 -->
-                    <button type="submit" class="btn btn-primary">搜尋</button>
-
-                    <!-- 清除搜尋條件 直接回到沒有keyword的/clients -->
-                    <a href="<?= base_url('clients') ?>" class="btn btn-secondary">清除</a>
-                </form>
-
-                <div class="client-list-heading">
-
-                    <!-- 案主列表的小標題 -->
-                    <h2>案主資料列表</h2>
-
-                    <div class="client-table-toolbar">
-                        <?php if ($canManageClients): ?>
-                            <!-- 開啟案主 Excel 匯入頁 -->
-                            <a
-                                href="<?= base_url('clients/import') ?>"
-                                class="btn btn-primary"
-                            >
-                                匯入案主 Excel
-                            </a>
-
-                            <!-- 下載案主 Excel -->
-                            <a
-                                href="<?= base_url('clients/export') ?>"
-                                class="btn btn-primary"
-                            >
-                                匯出案主 Excel
-                            </a>
-
-                            <!-- 開啟新增案主頁 -->
-                            <a
-                                href="<?= base_url('clients/create') ?>"
-                                class="btn btn-danger"
-                            >
-                                新增案主
-                            </a>
-                        <?php endif; ?>
-                    </div>
+            <div class="client-page-heading">
+                <div>
+                    <p class="client-page-eyebrow">CLIENT MANAGEMENT</p>
+                    <h1>案主資料</h1>
+                    <p class="client-page-description">查詢、維護案主基本資料與送餐路線。</p>
                 </div>
             </div>
 
-            <!--
-                判斷 Session 中是否存在新增成功訊息
-                Flashdata 只會顯示一次
-            -->
-            <?php if (session()->getFlashdata('success')): ?>
-                <p class="message-success">
-                    <!-- 使用 esc() 安全顯示成功訊息 -->
-                    <?= esc(session()->getFlashdata('success')) ?>
-                </p>
-            <?php endif ?>
+            <!-- 搜尋支援姓名、縣市與地址；Controller 需同步套用下方提供的 index() 方法。 -->
+            <form action="<?= base_url('clients') ?>" class="client-search-form" method="get" role="search">
+                <label class="sr-only" for="keyword">搜尋案主</label>
+                <input
+                    type="search"
+                    id="keyword"
+                    name="keyword"
+                    value="<?= esc($keyword ?? '', 'attr') ?>"
+                    placeholder="搜尋姓名、縣市或地址"
+                    autocomplete="off"
+                >
+                <input type="hidden" name="perPage" value="<?= esc((string) $pageSize, 'attr') ?>">
+                <button type="submit" class="btn btn-primary">搜尋</button>
+                <?php if (($keyword ?? '') !== ''): ?>
+                    <a href="<?= base_url('clients') ?>" class="btn btn-secondary">清除</a>
+                <?php endif; ?>
+            </form>
 
-            <?php if (session()->getFlashdata('error')):  ?>
-                <p class="message-error">
-                    <!-- 顯示 Controller 傳來的一次性錯誤訊息esc() 防止訊息被當成 HTML 執行 -->
-                    <?= esc(session()->getFlashdata('error')) ?>
-                </p>
-            <?php endif ?>
-
-            <!-- 案主資料表格區域 -->
-            <section class="client-table-section">
-                    
-
-                    <?php if (!empty($clients)): ?>
-                        <!--
-                        $clients 有資料時顯示表格
-                        empty() 用來判斷變數是否為空
-                        ! 代表「不是」
-                        所以 ! empty($clients) 代表 clients 不是空的
-                        -->
-                        <table class="client-table">
-
-                            <thead>
-                                <tr>
-                                    <th>編號</th>
-                                    <th>案主姓名</th>
-                                    <th>案主地址</th>
-                                    <th>路線編號</th>
-                                    <th>建立時間</th>
-                                    <th>修改時間</th>
-                                    <th>操作</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                            <?php foreach ($clients as $client): ?>
-
-                                <?php
-                                // 每次 foreach 取得一位案主後
-                                // 先準備建立時間的顯示內容
-                                $createdAtTaipei = '';
-
-                                // 確認這一筆案主有 b_date
-                                // 避免空值傳入 Time::parse()
-                                if (! empty($client['b_date'])) {
-                                    // 將資料庫的 b_date 解讀為 UTC 時間
-                                    $createdAtUtc = \CodeIgniter\I18n\Time::parse(
-                                        $client['b_date'],
-                                        'UTC'
-                                    );
-
-                                    // 將 UTC 時間轉換成台灣時區
-                                    // 這只會轉換畫面顯示，不會修改資料庫
-                                    $createdAtTaipeiObject = $createdAtUtc->setTimezone(
-                                        'Asia/Taipei'
-                                    );
-
-                                    // 將時間物件整理成年月日時分秒
-                                    $createdAtTaipei = $createdAtTaipeiObject->format(
-                                        'Y-m-d H:i:s'
-                                    );
-                                }
-                                ?>
-
-                                <?php 
-                                
-                                //修改時間預設顯示空白
-                                $updatedAtTaipei = '';
-
-                                // e_date 存的是 UTC;顯示時轉換為台灣時間
-                                if (! empty($client['e_date'])) {
-                                    $updatedAtUtc = \CodeIgniter\I18n\Time::parse(
-                                        $client['e_date'],
-                                        'UTC'
-                                    );
-
-                                    $updatedAtTaipei = $updatedAtUtc
-                                        ->setTimezone('Asia/Taipei')
-                                        ->format('Y-m-d H:i:s');
-                                }
-                                ?>
-
-                                <!-- 每一筆案主建立一個表格資料列 -->
-                                <tr>
-                                    <!-- 第一欄：案主編號 -->
-                                    <td>
-                                        <?= esc($client['id']) ?>
-                                    </td>
-
-                                    <!-- 第二欄：案主姓名 -->
-                                    <td>
-                                        <button
-                                            type="button"
-                                            class="client-name-photo-trigger js-photo-preview"
-                                            data-photo-url="<?= esc(
-                                                base_url('clients/' . $client['id'] . '/photo-preview'),
-                                                'attr'
-                                            ) ?>"
-                                        >
-                                            <?= esc($client['ct_name']) ?>
-
-                                            <!-- 照片由 JavaScript 在滑過姓名時載入 -->
-                                            <span class="client-photo-popover">
-                                                <img alt="<?= esc($client['ct_name'], 'attr') ?>的照片" class="client-photo-image" hidden
-                                            >
-                                                <span class="client-photo-message">滑過姓名載入照片</span>
-                                            </span>
-                                        </button>
-                                    </td>
-
-                                    <!-- 第三欄：案主地址 -->
-                                    <td>
-                                        <?= esc($client['ct_addr']) ?>
-                                    </td>
-
-                                    <!-- 第四欄：路線編號 -->
-                                    <td>
-                                        <?= esc($client['route_no']) ?>
-                                    </td>
-
-                                    <!-- 第五欄：轉換完成的台灣建立時間 -->
-                                    <td>
-                                        <?= esc($createdAtTaipei) ?>
-                                    </td>
-
-                                    <!-- 第六欄：轉換完成的台灣更新時間 -->
-                                    <td>
-                                        <?= esc($updatedAtTaipei) ?>
-                                    </td>
-
-                                    <!-- 第七欄：操作按鈕 -->
-                                    <td>
-                                        <!-- action-buttons是按鈕排列容器 CSS會讓容器裡的按鈕水平並排 -->
-                                        <div class="action-buttons">
-                                            
-
-                                            <!-- 只有按這個按鈕才會開啟詳細資料視窗 -->
-                                            
-                                            <!-- 開啟這位案主的詳細資料網址 -->
-                                            <a
-                                                class="btn btn-primary"
-                                                href="<?= base_url('clients/' . $client['id'] . '/details') ?>"
-                                            >
-                                                詳細資料
-                                            </a>
-                                            
-                                            <!--
-                                                將案主 id 放進修改網址
-                                                例如 id 是 2，網址就是 clients/edit/2
-                                            -->
-                                            <a
-                                                class="btn btn-warning"
-                                                href="<?= base_url(
-                                                    'clients/edit/' . $client['id']
-                                                ) ?>"
-                                            >
-                                                修改
-                                            </a>
-                                            <!-- 刪除會改變資料庫所以使用 POST 表單，不能使用一般 GET 超連結 -->
-                                            <form 
-                                                action="<?= base_url('clients/delete/' . $client['id']) ?>" 
-                                                class="delete-from" 
-                                                method="post" 
-                                                onsubmit="return confirm('確定要刪除這位案主嗎?')">
-    
-                                            <!-- 產生 CSRF Token防止其他網站冒用使用者身分送出刪除請求 -->
-                                            <?= csrf_field() ?>
-    
-                                            <!-- 送出刪除表單 -->
-                                            <button type="submit" class="btn btn-danger">刪除</button> 
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-
-                            <?php endforeach; ?>
-                        </tbody>
-                        </table>
-                        <!-- 每頁筆數選單與跳頁輸入框 -->
-                        <div class="client-pagination-toolbar">
-                            <form
-                                action="<?= base_url('clients') ?>"
-                                method="get"
-                                class="client-pagination-form"
-                                id="client-pagination-form"
-                            >
-                                <!-- 保留目前的搜尋關鍵字 -->
-                                <input
-                                    type="hidden"
-                                    name="keyword"
-                                    value="<?= esc($keyword ?? '', 'attr') ?>"
-                                >
-
-                                <label for="client-page-size">每頁顯示</label>
-
-                                <!-- 選擇每頁顯示 10、20 或 50 筆 -->
-                                <select id="client-page-size" name="perPage">
-                                    <?php foreach ($pageSizeOptions as $option): ?>
-                                        <option
-                                            value="<?= esc((string) $option) ?>"
-                                            <?= $pageSize === $option ? 'selected' : '' ?>
-                                        >
-                                            <?= esc((string) $option) ?> 筆
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
-
-                                <label for="page_clients">跳到第</label>
-
-                                <!-- page_clients 對應 paginate($pageSize, 'clients', 頁碼) -->
-                                <input
-                                    type="number"
-                                    id="page_clients"
-                                    name="page_clients"
-                                    min="1"
-                                    max="<?= esc((string) $pageCount) ?>"
-                                    value="<?= esc((string) $currentPage) ?>"
-                                    required
-                                >
-
-                                <span>頁，共 <?= esc((string) $pageCount) ?> 頁</span>
-
-                                <button type="submit" class="client-page-submit">跳轉</button>
-                            </form>
-                        </div>
-
-                        <!-- 套用自訂模板，只顯示數字頁碼 -->
-                        <?= isset($pager) ? $pager->links('clients', 'client_numbers') : '' ?>
-
-                        <script>
-                            // 更改每頁筆數時，回到第 1 頁再重新載入
-                            document
-                                .getElementById('client-page-size')
-                                .addEventListener('change', function () {
-                                    const pageInput = this.form.querySelector('[name="page_clients"]');
-                                    pageInput.value = '1';
-                                    this.form.requestSubmit();
-                                });
-                        </script>
-                    <?php else: ?>
-                        <!-- $clients 沒有資料時顯示提示文字 -->
-                        <p>目前沒有案主資料</p>
-                    <?php endif; ?>
+            <section class="client-list-toolbar" aria-label="案主資料操作">
+                <div>
+                    <h2>案主名單</h2>
+                    <p>可由姓名、縣市或地址快速搜尋。</p>
+                </div>
+                <?php if ($canManageClients): ?>
+                    <div class="client-table-toolbar">
+                        <a href="<?= base_url('clients/import') ?>" class="btn btn-secondary">匯入 Excel</a>
+                        <a href="<?= base_url('clients/export') ?>" class="btn btn-secondary">匯出 Excel</a>
+                        <a href="<?= base_url('clients/create') ?>" class="btn btn-primary">新增案主</a>
+                    </div>
+                <?php endif; ?>
             </section>
-        </main>
-    </div>
+        </div>
 
-<!-- 加上版本參數，讓瀏覽器載入最新的 JavaScript -->
-<script src="<?= base_url('js/client-detail.js?v=3') ?>"></script>
+        <?php if (is_string($successMessage) && $successMessage !== ''): ?>
+            <p class="client-notice client-notice-success" role="status"><?= esc($successMessage) ?></p>
+        <?php endif; ?>
 
-<!-- 這段 JavaScript 專門計算上方固定區塊的高度，並把結果交給 CSS 使用 -->
+        <?php if (is_string($errorMessage) && $errorMessage !== ''): ?>
+            <p class="client-notice client-notice-error" role="alert"><?= esc($errorMessage) ?></p>
+        <?php elseif (is_array($errorMessage) && $errorMessage !== []): ?>
+            <div class="client-notice client-notice-error" role="alert">
+                <p>操作未完成，請檢查以下內容：</p>
+                <ul>
+                    <?php foreach ($errorMessage as $message): ?>
+                        <li><?= esc((string) $message) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
+        <section class="client-table-section" aria-labelledby="client-table-title">
+            <?php if (! empty($clients)): ?>
+                <div class="client-table-scroll" role="region" aria-label="案主資料表格" tabindex="0">
+                    <table class="client-table">
+                        <caption id="client-table-title" class="sr-only">案主資料列表</caption>
+                        <thead>
+                        <tr>
+                            <th scope="col">編號</th>
+                            <th scope="col">案主姓名</th>
+                            <th scope="col">縣市</th>
+                            <th scope="col">案主地址</th>
+                            <th scope="col">路線</th>
+                            <th scope="col">建立時間</th>
+                            <th scope="col">更新時間</th>
+                            <th scope="col">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($clients as $client): ?>
+                            <tr>
+                                <td data-label="編號"><?= esc((string) ($client['id'] ?? '')) ?></td>
+                                <td data-label="案主姓名">
+                                    <button
+                                        type="button"
+                                        class="client-name-photo-trigger js-photo-preview"
+                                        data-photo-url="<?= esc(base_url('clients/' . (int) $client['id'] . '/photo-preview'), 'attr') ?>"
+                                    >
+                                        <?= esc($client['ct_name'] ?? '未命名') ?>
+                                        <span class="client-photo-popover" aria-hidden="true">
+                                            <img
+                                                alt="<?= esc(($client['ct_name'] ?? '案主') . '的照片', 'attr') ?>"
+                                                class="client-photo-image"
+                                                hidden
+                                            >
+                                            <span class="client-photo-message">移到姓名上載入照片</span>
+                                        </span>
+                                    </button>
+                                </td>
+                                <td data-label="縣市"><?= esc($client['city'] ?? '—') ?></td>
+                                <td data-label="案主地址" class="client-address-cell"><?= esc($client['ct_addr'] ?? '—') ?></td>
+                                <td data-label="路線">
+                                    <?php if (! empty($client['route_no'])): ?>
+                                        <span class="client-route-badge">路線 <?= esc((string) $client['route_no']) ?></span>
+                                    <?php else: ?>
+                                        <span class="client-muted">未指派</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td data-label="建立時間"><?= esc($formatTaipeiTime($client['b_date'] ?? null)) ?></td>
+                                <td data-label="更新時間"><?= esc($formatTaipeiTime($client['e_date'] ?? null)) ?></td>
+                                <td data-label="操作">
+                                    <div class="action-buttons">
+                                        <a class="btn btn-primary" href="<?= base_url('clients/' . (int) $client['id'] . '/details') ?>">詳細資料</a>
+                                        <?php if ($canManageClients): ?>
+                                            <a class="btn btn-warning" href="<?= base_url('clients/edit/' . (int) $client['id']) ?>">修改</a>
+                                            <form
+                                                action="<?= base_url('clients/delete/' . (int) $client['id']) ?>"
+                                                method="post"
+                                                class="action-form"
+                                                onsubmit="return confirm('確定要將這位案主移至資源回收桶嗎？')"
+                                            >
+                                                <?= csrf_field() ?>
+                                                <button type="submit" class="btn btn-danger">刪除</button>
+                                            </form>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 分頁控制保留搜尋條件，變更每頁筆數時自動回到第 1 頁。 -->
+                <div class="client-pagination-toolbar">
+                    <form action="<?= base_url('clients') ?>" method="get" class="client-pagination-form" id="client-pagination-form">
+                        <input type="hidden" name="keyword" value="<?= esc($keyword ?? '', 'attr') ?>">
+                        <label for="client-page-size">每頁顯示</label>
+                        <select id="client-page-size" name="perPage">
+                            <?php foreach ($pageSizeOptions as $option): ?>
+                                <option value="<?= esc((string) $option, 'attr') ?>" <?= (int) $pageSize === (int) $option ? 'selected' : '' ?>>
+                                    <?= esc((string) $option) ?> 筆
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <label for="page_clients">跳到第</label>
+                        <input
+                            type="number"
+                            id="page_clients"
+                            name="page_clients"
+                            min="1"
+                            max="<?= max(1, (int) $pageCount) ?>"
+                            value="<?= max(1, (int) $currentPage) ?>"
+                            required
+                        >
+                        <span>頁，共 <?= max(1, (int) $pageCount) ?> 頁</span>
+                        <button type="submit" class="client-page-submit">跳轉</button>
+                    </form>
+                </div>
+                <?= isset($pager) ? $pager->links('clients', 'client_numbers') : '' ?>
+            <?php else: ?>
+                <div class="client-empty-state">
+                    <h3><?= ($keyword ?? '') !== '' ? '找不到符合的案主' : '目前沒有案主資料' ?></h3>
+                    <p><?= ($keyword ?? '') !== '' ? '請調整姓名、縣市或地址關鍵字後再搜尋。' : '新增案主後，資料會顯示在這裡。' ?></p>
+                    <?php if ($canManageClients && ($keyword ?? '') === ''): ?>
+                        <a href="<?= base_url('clients/create') ?>" class="btn btn-primary">新增案主</a>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+        </section>
+    </main>
+</div>
+
+<!-- 案主姓名照片預覽沿用現有 JS。 -->
+<script src="<?= base_url('js/client-detail.js?v=4') ?>" defer></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
+    const pageSize = document.getElementById('client-page-size');
+    if (pageSize) {
+        pageSize.addEventListener('change', function () {
+            const pageInput = this.form.querySelector('[name="page_clients"]');
+            if (pageInput) pageInput.value = '1';
+            this.form.requestSubmit();
+        });
+    }
 
-        const stickyTop = document.querySelector('.client-sticky-top');
-
-        if (!stickyTop) {
-            return;
-        }
-
-        function updateStickyHeight() {
-
-            const height = stickyTop.getBoundingClientRect().height;
-
-            document.documentElement.style.setProperty(
-                '--client-sticky-top-height',
-
-                height + 'px'
-            );
-        }
-
-        updateStickyHeight();
-
-        window.addEventListener('resize', updateStickyHeight);
-    });
+});
 </script>
 </body>
-    
 </html>

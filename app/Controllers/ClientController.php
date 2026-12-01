@@ -31,43 +31,34 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 class ClientController extends BaseController
 {
+    // 顯示案主列表，支援姓名、縣市、地址搜尋與分頁。
     public function index()
     {
-        // 建立 ClientModel 物件
-        // 之後透過 $clientModel 操作 clients 資料表
         $clientModel = new ClientModel();
 
-        //取得網址中的keyword
-        //例如/clients?keyword=王
-        //(string) 避免沒有keyword時取得null
-        //trim()移除關鍵字前後的空白
-        $keyword = trim(
-            (string) $this->request->getGet('keyword')
-        );
+        // GET keyword 未提供時視為空字串，並去除前後空白。
+        $keyword = trim((string) ($this->request->getGet('keyword') ?? ''));
 
-        //只有關鍵字不是空白食材加入搜尋條件
-        if ('' !== $keyword) {
-            //like()進行部分文字比對
-            //ct_name是要搜尋的資料表欄位
-            //$keyword 是使用者輸入的關鍵字
-            $clientModel->like('ct_name', $keyword);
-        }
-
-        // 每頁筆數只允許 10、20 或 50，預設為 10
+        // 每頁筆數只接受指定選項，避免傳入不合理的查詢筆數。
         $pageSizeOptions = [10, 20, 50];
         $pageSize = (int) ($this->request->getGet('perPage') ?? 10);
-
         if (! in_array($pageSize, $pageSizeOptions, true)) {
             $pageSize = 10;
         }
 
-        // clients 是分頁群組名稱，所以頁碼參數使用 page_clients
-        $currentPage = max(
-            1,
-            (int) ($this->request->getGet('page_clients') ?? 1)
-        );
+        // 分頁群組為 clients，頁碼參數因此使用 page_clients。
+        $currentPage = max(1, (int) ($this->request->getGet('page_clients') ?? 1));
 
-        // 按照筆數與目前頁碼取得案主資料
+        // 一個關鍵字同時比對姓名、縣市與地址。
+        if ($keyword !== '') {
+            $clientModel
+                ->groupStart()
+                    ->like('ct_name', $keyword)
+                    ->orLike('city', $keyword)
+                    ->orLike('ct_addr', $keyword)
+                ->groupEnd();
+        }
+
         $clients = $clientModel
             ->orderBy('id', 'DESC')
             ->paginate($pageSize, 'clients', $currentPage);
@@ -76,12 +67,8 @@ class ClientController extends BaseController
             'clients' => $clients,
             'keyword' => $keyword,
             'pager' => $clientModel->pager,
-
-            // 傳給 index.php 的每頁筆數設定
             'pageSize' => $pageSize,
             'pageSizeOptions' => $pageSizeOptions,
-
-            // 傳給 index.php 的目前頁碼與總頁數
             'currentPage' => $clientModel->pager->getCurrentPage('clients'),
             'pageCount' => $clientModel->pager->getPageCount('clients'),
         ]);
