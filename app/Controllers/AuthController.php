@@ -57,7 +57,7 @@ class AuthController extends BaseController
         ]);
 
         // 成功後回到案主資料列表
-        return redirect()->to('/clients');
+        return redirect()->to('/');
     }
 
     // 清除登入 Session，然後回到登入頁
