@@ -1,4 +1,28 @@
 /* =========================================================
+   0. 暖途品牌色彩與共用介面變數
+   ========================================================= */
+:root {
+    --brand-green: #146B66;       /* 品牌綠：主要按鈕、連結、選取狀態 */
+    --deep-sea-blue: #102C3C;      /* 深海藍：標題、主要文字、側邊欄 */
+    --mint-green: #65B8A6;         /* 薄荷綠：輔助互動與次要強調 */
+    --warm-orange: #F4B86A;        /* 暖橘色：重點提示與警示型操作 */
+    --background-white: #F4F7F8;   /* 背景白：全站頁面底色 */
+
+    --brand-green-hover: #105854;
+    --warm-orange-hover: #df9840;
+    --mint-tint: #e3f2ef;
+    --sidebar-hover: #1b454b;
+    --surface: #ffffff;
+    --surface-soft: #f1f6f5;
+    --table-header: #eaf0f0;
+    --text-secondary: #425e66;
+    --text-muted: #687b80;
+    --border-color: #d5e0e1;
+    --status-success: #198754;
+    --status-danger: #dc3545;
+}
+
+/* =========================================================
    1. 全站基礎與主要版面
    ========================================================= */
 * {
@@ -7,7 +31,7 @@
 
 body {
     margin: 0;
-    background-color: #f5f6f8;
+    background-color: var(--background-white);
     font-family: Arial, "Microsoft JhengHei", sans-serif;
 }
 
@@ -28,7 +52,7 @@ body {
 
 .content > p {
     margin: 0 0 24px;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 /* =========================================================
@@ -43,7 +67,7 @@ body {
     height: 100vh;
     min-height: 100vh;
     padding: 24px;
-    background-color: #24333a;
+    background-color: var(--deep-sea-blue);
     color: #fff;
 }
 
@@ -66,12 +90,12 @@ body {
 }
 
 .sidebar nav a:hover {
-    background-color: #34474f;
+    background-color: var(--sidebar-hover);
 }
 
 .sidebar nav a.active {
-    background-color: #ffc107;
-    color: #24333a;
+    background-color: var(--warm-orange);
+    color: var(--deep-sea-blue);
 }
 
 .sidebar a {
@@ -85,7 +109,7 @@ body {
 
 .sidebar a:hover {
     background-color: rgba(255, 255, 255, .12);
-    color: #ffd54f;
+    color: var(--warm-orange);
 }
 
 .sidebar-menu-group > summary {
@@ -110,7 +134,7 @@ body {
 }
 
 .sidebar-menu-group > summary:hover {
-    background-color: #34474f;
+    background-color: var(--sidebar-hover);
 }
 
 .sidebar-submenu {
@@ -136,7 +160,7 @@ body {
 }
 
 .page-breadcrumb a {
-    color: #2563eb;
+    color: var(--brand-green);
     text-decoration: none;
 }
 
@@ -225,7 +249,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 30;
-    background-color: #f5f6f8;
+    background-color: var(--background-white);
 }
 
 /* =========================================================
@@ -241,7 +265,7 @@ body {
 .delivery-staff-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #fff;
+    background-color: var(--surface);
 }
 
 .client-table {
@@ -260,12 +284,12 @@ body {
 
 .client-table th,
 .delivery-staff-table thead th {
-    background-color: #e9ecef;
+    background-color: var(--table-header);
     font-weight: 700;
 }
 
 .client-table tbody tr:hover {
-    background-color: #f2f6f8;
+    background-color: var(--background-white);
 }
 
 .client-table th:last-child,
@@ -317,20 +341,20 @@ body {
     padding: 8px 12px;
     border: 1px solid #ced4da;
     border-radius: 6px;
-    background-color: #fff;
-    color: #2563eb;
+    background-color: var(--surface);
+    color: var(--brand-green);
     text-align: center;
     text-decoration: none;
 }
 
 .client-table-section .pagination a:hover {
-    background-color: #e9f2ff;
+    background-color: var(--mint-tint);
 }
 
 .client-table-section .pagination .active a,
 .client-table-section .pagination .active span {
-    border-color: #2563eb;
-    background-color: #2563eb;
+    border-color: var(--brand-green);
+    background-color: var(--brand-green);
     color: #fff;
 }
 
@@ -367,14 +391,14 @@ body {
 }
 
 .client-page-submit {
-    border-color: #2563eb;
-    background: #2563eb;
+    border-color: var(--brand-green);
+    background: var(--brand-green);
     color: #fff;
     cursor: pointer;
 }
 
 .client-page-submit:hover {
-    background: #1d4ed8;
+    background: var(--brand-green-hover);
 }
 
 .client-page-list a {
@@ -386,21 +410,21 @@ body {
     padding: 6px 10px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
-    background: #fff;
-    color: #2563eb;
+    background: var(--surface);
+    color: var(--brand-green);
     text-decoration: none;
 }
 
 .client-page-list li.active a {
-    border-color: #2563eb;
-    background: #2563eb;
+    border-color: var(--brand-green);
+    background: var(--brand-green);
     color: #fff;
 }
 
 .client-page-list a:focus,
 .client-pagination-form select:focus,
 .client-pagination-form input:focus {
-    outline: 3px solid #bfdbfe;
+    outline: 3px solid var(--mint-tint);
     outline-offset: 2px;
 }
 
@@ -420,14 +444,14 @@ body {
 }
 
 .btn-primary {
-    border-color: #1976d2;
-    background-color: #1976d2;
+    border-color: var(--brand-green);
+    background-color: var(--brand-green);
     color: #fff;
 }
 
 .btn-primary:hover {
-    border-color: #125ca4;
-    background-color: #125ca4;
+    border-color: var(--brand-green-hover);
+    background-color: var(--brand-green-hover);
 }
 
 .btn-secondary {
@@ -442,12 +466,12 @@ body {
 }
 
 .btn-warning {
-    background-color: #ffc107;
+    background-color: var(--warm-orange);
     color: #212529;
 }
 
 .btn-warning:hover {
-    background-color: #e0a800;
+    background-color: var(--warm-orange-hover);
 }
 
 .btn-danger {
@@ -533,7 +557,7 @@ body {
     padding: 28px;
     border: 1px solid #d9e0e7;
     border-radius: 14px;
-    background: #fff;
+    background: var(--surface);
     box-shadow: 0 8px 24px rgba(31, 45, 61, .08);
 }
 
@@ -554,14 +578,14 @@ body {
     padding: 10px 16px;
     border: 1px solid #d9e0e7;
     border-radius: 8px;
-    background: #f1f5f9;
-    color: #334155;
+    background: var(--surface-soft);
+    color: var(--text-secondary);
     cursor: pointer;
 }
 
 .client-detail-tabs button[aria-selected="true"] {
-    border-color: #2563eb;
-    background: #2563eb;
+    border-color: var(--brand-green);
+    background: var(--brand-green);
     color: #fff;
 }
 
@@ -576,18 +600,18 @@ body {
     padding: 14px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    background: #f8fafc;
+    background: var(--surface-soft);
 }
 
 .client-detail-item dt {
     margin-bottom: 6px;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 14px;
 }
 
 .client-detail-item dd {
     margin: 0;
-    color: #0f172a;
+    color: var(--deep-sea-blue);
     overflow-wrap: anywhere;
 }
 
@@ -612,7 +636,7 @@ body {
 .client-detail-form-field label {
     display: block;
     margin-bottom: 7px;
-    color: #334155;
+    color: var(--text-secondary);
     font-weight: 600;
 }
 
@@ -624,8 +648,8 @@ body {
     padding: 10px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: #fff;
-    color: #1e293b;
+    background: var(--surface);
+    color: var(--deep-sea-blue);
     font: inherit;
 }
 
@@ -638,7 +662,7 @@ body {
 .client-detail-form-field select:focus,
 .client-detail-form-field textarea:focus {
     outline: 3px solid rgba(99, 102, 241, .18);
-    border-color: #6366f1;
+    border-color: var(--brand-green);
 }
 
 .client-detail-form-actions {
@@ -656,7 +680,7 @@ body {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #1769aa;
+    color: var(--brand-green);
     font: inherit;
     text-decoration: underline;
     cursor: pointer;
@@ -664,7 +688,7 @@ body {
 
 .client-name-photo-trigger:hover,
 .client-name-photo-trigger:focus-visible {
-    color: #0d4777;
+    color: var(--brand-green-hover);
 }
 
 .client-photo-popover {
@@ -680,7 +704,7 @@ body {
     padding: 10px;
     border: 1px solid #d8dee4;
     border-radius: 10px;
-    background: #fff;
+    background: var(--surface);
     box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
     opacity: 0;
     visibility: hidden;
@@ -714,30 +738,28 @@ body {
 }
 
 /* =========================================================
-   8. 登入與修改密碼頁面
+   8. 修改密碼頁面
    ========================================================= */
-.login-page,
 .password-page {
     display: grid;
     min-height: 100vh;
     margin: 0;
     padding: 24px;
     place-items: center;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: var(--surface-soft);
+    color: var(--deep-sea-blue);
 }
 
 .password-page {
     padding: 32px 16px;
 }
 
-.login-card,
 .password-card {
     width: min(100%, 420px);
     padding: 36px;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    background: #fff;
+    background: var(--surface);
     box-shadow: 0 16px 40px rgb(15 23 42 / 8%);
 }
 
@@ -745,28 +767,22 @@ body {
     width: min(100%, 460px);
 }
 
-.login-card h1,
 .password-header h1 {
     margin: 0;
-    color: #0f172a;
+    color: var(--deep-sea-blue);
 }
 
-.login-card h1 {
-    font-size: 28px;
-}
+
 
 .password-header h1 {
     font-size: 30px;
 }
 
-.login-description,
 .password-description {
-    color: #64748b;
+    color: var(--text-muted);
 }
 
-.login-description {
-    margin: 10px 0 26px;
-}
+
 
 .password-header {
     margin-bottom: 28px;
@@ -774,7 +790,7 @@ body {
 
 .password-eyebrow {
     margin: 0 0 8px;
-    color: #2563eb;
+    color: var(--brand-green);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -785,33 +801,29 @@ body {
     line-height: 1.6;
 }
 
-.login-form,
 .password-form {
     display: grid;
     gap: 20px;
 }
 
-.login-field,
 .password-field {
     display: grid;
     gap: 8px;
 }
 
-.login-field label,
 .password-field label {
-    color: #334155;
+    color: var(--text-secondary);
     font-weight: 600;
 }
 
-.login-field input,
 .password-field input {
     width: 100%;
     min-height: 46px;
     padding: 10px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: #fff;
-    color: #0f172a;
+    background: var(--surface);
+    color: var(--deep-sea-blue);
     font: inherit;
 }
 
@@ -819,19 +831,17 @@ body {
     transition: border-color .2s, box-shadow .2s;
 }
 
-.login-field input:focus,
 .password-field input:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: var(--brand-green);
     box-shadow: 0 0 0 4px rgb(37 99 235 / 14%);
 }
 
 .password-field small {
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 13px;
 }
 
-.login-button,
 .password-button {
     min-height: 46px;
     border: 0;
@@ -841,14 +851,9 @@ body {
     cursor: pointer;
 }
 
-.login-button {
-    background: #2563eb;
-    color: #fff;
-}
 
-.login-button:hover {
-    background: #1d4ed8;
-}
+
+
 
 .password-actions {
     display: flex;
@@ -873,29 +878,24 @@ body {
 }
 
 .password-button-primary {
-    background: #2563eb;
+    background: var(--brand-green);
     color: #fff;
 }
 
 .password-button-primary:hover {
-    background: #1d4ed8;
+    background: var(--brand-green-hover);
 }
 
 .password-button-secondary {
     background: #e2e8f0;
-    color: #334155;
+    color: var(--text-secondary);
 }
 
 .password-button-secondary:hover {
     background: #cbd5e1;
 }
 
-.login-error {
-    padding: 12px;
-    border-radius: 8px;
-    background: #fef2f2;
-    color: #b91c1c;
-}
+
 
 .password-alert {
     margin: 0 0 20px;
@@ -912,7 +912,467 @@ body {
 }
 
 /* =========================================================
-   9. 側欄個人資訊、設定與登出
+   9. 暖途 CareRoute 登入頁
+   ========================================================= */
+.login-page {
+    display: block;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-white);
+    background-image:
+        linear-gradient(90deg, rgba(244, 247, 248, .16), rgba(244, 247, 248, .24)),
+        url("../images/login-background.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    color: var(--deep-sea-blue);
+    font-family: Inter, "Noto Sans TC", Arial, "Microsoft JhengHei", sans-serif;
+}
+
+.login-layout {
+    position: relative;
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 3fr) minmax(400px, 2fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    background: transparent;
+}
+
+/* 左側品牌展示：背景圖、識別標誌與品牌文字 */
+.login-brand {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: flex-start;
+    overflow: visible;
+    padding: clamp(24px, 5.2vw, 88px);
+    background: transparent;
+}
+
+.login-brand-background,
+.login-brand-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.login-brand-background {
+    object-fit: cover;
+    object-position: center;
+}
+
+.login-brand-overlay {
+    background: linear-gradient(90deg, rgba(244, 247, 248, .35), rgba(244, 247, 248, .08));
+}
+
+.login-brand-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, clamp(280px, 34vw, 480px));
+    margin: clamp(0px, 2vh, 20px) 0 0 auto;
+}
+
+.login-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--deep-sea-blue);
+    text-decoration: none;
+}
+
+.login-brand-symbol {
+    display: grid;
+    width: 84px;
+    height: 84px;
+    flex: 0 0 84px;
+    place-items: center;
+    color: var(--warm-orange);
+}
+
+.login-brand-symbol svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.login-brand-name-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-brand-name {
+    color: var(--brand-green);
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.1;
+}
+
+.login-brand-english {
+    margin-top: 4px;
+    color: var(--brand-green);
+    font-size: clamp(18px, 2vw, 28px);
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.login-brand-system-name {
+    margin: 30px 0 10px;
+    color: var(--deep-sea-blue);
+    font-size: clamp(22px, 2.5vw, 34px);
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.login-brand-tagline {
+    margin: 22px 0 8px;
+    color: var(--deep-sea-blue);
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 700;
+}
+
+.login-brand-description {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.login-brand-features {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 30px 0 0;
+    padding: 0;
+    color: var(--text-secondary);
+    font-size: 17px;
+    font-weight: 600;
+    list-style: none;
+}
+
+.login-brand-features li {
+    display: inline-flex;
+    align-items: center;
+}
+
+.login-brand-features li + li::before {
+    margin: 0 18px;
+    color: var(--brand-green);
+    content: "|";
+}
+
+/* 右側登入表單、輸入欄位與錯誤訊息 */
+.login-panel {
+    display: grid;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    padding: clamp(20px, 4vw, 64px);
+    background: rgba(244, 247, 248, .28);
+    backdrop-filter: blur(3px);
+}
+
+.login-page .login-card {
+    box-sizing: border-box;
+    width: min(100%, 460px);
+    padding: clamp(28px, 4vw, 46px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 18px 48px rgba(16, 44, 60, .12);
+}
+
+.login-card-header {
+    margin-bottom: 28px;
+}
+
+.login-eyebrow {
+    margin: 0 0 8px;
+    color: var(--brand-green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.login-page .login-card h1 {
+    margin: 0;
+    color: var(--deep-sea-blue);
+    font-size: 30px;
+}
+
+.login-page .login-description {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.login-page .login-error {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    border: 1px solid #f2b8b5;
+    border-radius: 10px;
+    background: #fff2f1;
+    color: #a8322b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.login-page .login-form {
+    display: grid;
+    gap: 20px;
+}
+
+.login-page .login-field {
+    display: grid;
+    gap: 8px;
+}
+
+.login-page .login-field label {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.login-page .login-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--deep-sea-blue);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.login-page .login-field input:focus {
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 4px rgba(20, 107, 102, .14);
+}
+
+.login-password-wrapper {
+    position: relative;
+}
+
+.login-page .login-password-wrapper input {
+    padding-right: 54px;
+}
+
+.login-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    transform: translateY(-50%);
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.login-password-toggle:hover {
+    background: var(--mint-tint);
+    color: var(--brand-green);
+}
+
+.login-password-eye {
+    width: 22px;
+    height: 22px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.login-remember {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.login-remember input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--brand-green);
+}
+
+.login-page .login-button {
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand-green);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s, transform .15s;
+}
+
+.login-page .login-button:hover {
+    background: var(--brand-green-hover);
+}
+
+.login-page .login-button:active {
+    transform: translateY(1px);
+}
+
+.login-page .login-button:disabled {
+    background: var(--mint-green);
+    cursor: not-allowed;
+}
+
+.login-footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid #e8eeee;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.login-footer p {
+    margin: 0;
+}
+
+/* 登入頁平板與手機版 */
+@media (max-width: 900px) {
+    .login-layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr);
+    }
+
+    .login-brand {
+        padding: 36px;
+    }
+
+    .login-brand-symbol {
+        width: 64px;
+        height: 64px;
+        flex-basis: 64px;
+    }
+
+    .login-panel {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 700px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand {
+        min-height: 280px;
+        align-items: center;
+        padding: 32px 24px;
+    }
+
+    .login-brand-content {
+        width: 100%;
+        margin: 0;
+    }
+
+    .login-brand-symbol {
+        width: 56px;
+        height: 56px;
+        flex-basis: 56px;
+    }
+
+    .login-brand-system-name {
+        margin-top: 20px;
+    }
+
+    .login-brand-tagline {
+        margin-top: 14px;
+    }
+
+    .login-brand-features {
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+    .login-brand-features li + li::before {
+        margin: 0 10px;
+    }
+
+    .login-panel {
+        min-height: auto;
+        padding: 28px 20px 36px;
+    }
+}
+
+@media (max-width: 420px) {
+    .login-brand {
+        min-height: 240px;
+        align-items: center;
+        padding: 24px 18px;
+    }
+
+    .login-brand-content {
+        width: 100%;
+        margin: 0;
+    }
+
+    .login-brand-logo {
+        gap: 10px;
+    }
+
+    .login-brand-symbol {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+    }
+
+    .login-brand-features {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .login-brand-features li + li::before {
+        margin: 0 6px 0 0;
+    }
+
+    .login-panel {
+        padding: 20px 14px 28px;
+    }
+
+    .login-page .login-card {
+        padding: 26px 20px;
+    }
+}
+
+/* =========================================================
+   10. 側欄個人資訊、設定與登出
    ========================================================= */
 .sidebar-footer {
     position: relative;
@@ -991,7 +1451,7 @@ body {
 .sidebar-settings-link {
     display: block;
     margin-bottom: 10px;
-    color: #dbeafe;
+    color: var(--mint-tint);
     font-size: 14px;
     text-decoration: none;
 }
@@ -1049,7 +1509,7 @@ body {
 .sidebar-account-link {
     display: inline-block;
     margin-top: 10px;
-    color: #bfdbfe;
+    color: var(--mint-tint);
     font-size: 13px;
     text-decoration: none;
 }
@@ -1101,7 +1561,7 @@ body {
 }
 
 /* =========================================================
-   10. 案主管理系統首頁
+   11. 案主管理系統首頁
    ========================================================= */
 .sidebar nav .home-nav-current {
     display: block;
@@ -1116,9 +1576,9 @@ body {
 .home-welcome {
     margin: 18px 0 34px;
     padding: 26px 30px;
-    border-left: 4px solid #2476cf;
+    border-left: 4px solid var(--brand-green);
     border-radius: 9px;
-    background-color: #fff;
+    background-color: var(--surface);
     box-shadow: 0 2px 8px rgba(26, 43, 52, .06);
 }
 
@@ -1159,7 +1619,7 @@ body {
     padding: 22px;
     border: 1px solid #dce2e5;
     border-radius: 9px;
-    background-color: #fff;
+    background-color: var(--surface);
     color: #172126;
     text-decoration: none;
     box-shadow: 0 2px 8px rgba(26, 43, 52, .04);
@@ -1172,7 +1632,7 @@ body {
 }
 
 .home-action:focus-visible {
-    outline: 3px solid #2476cf;
+    outline: 3px solid var(--brand-green);
     outline-offset: 3px;
 }
 
@@ -1189,13 +1649,13 @@ body {
 
 .home-action span {
     margin-top: auto;
-    color: #2476cf;
+    color: var(--brand-green);
     font-size: 14px;
     font-weight: 700;
 }
 
 .home-action-add {
-    border-top: 4px solid #dc3545;
+    border-top: 4px solid var(--warm-orange);
 }
 
 .home-action-add span {
@@ -1203,7 +1663,7 @@ body {
 }
 
 /* =========================================================
-   11. 送餐員、路線指派與地圖
+   12. 送餐員、路線指派與地圖
    ========================================================= */
 .delivery-route-page {
     max-width: 1100px;
@@ -1216,7 +1676,7 @@ body {
     padding: 24px;
     border: 1px solid #dfe3e8;
     border-radius: 12px;
-    background: #fff;
+    background: var(--surface);
     box-shadow: 0 4px 14px rgba(20, 35, 50, .06);
 }
 
@@ -1234,7 +1694,7 @@ body {
 }
 
 .delivery-route-table th {
-    background: #f1f4f7;
+    background: var(--table-header);
 }
 
 .delivery-route-form {
@@ -1249,7 +1709,7 @@ body {
     padding: 6px 10px;
     border: 1px solid #cbd2d9;
     border-radius: 8px;
-    background: #fff;
+    background: var(--surface);
     font-size: 15px;
 }
 
@@ -1258,7 +1718,7 @@ body {
 }
 
 .delivery-staff-table {
-    background-color: #fff;
+    background-color: var(--surface);
 }
 
 .delivery-route-map {
@@ -1282,7 +1742,7 @@ body {
     justify-content: center;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: #1976d2;
+    background: var(--brand-green);
     color: #fff;
     font-weight: 700;
     box-shadow: 0 1px 5px #555;
@@ -1298,27 +1758,27 @@ body {
 }
 
 .drag-handle {
-    color: #666;
+    color: var(--text-muted);
     white-space: nowrap;
 }
 
 /* =========================================================
-   12. 響應式版面
+   13. 響應式版面
    ========================================================= */
-@media (max-width: 800px) {
+@media (max-width: 800px){
     .delivery-route-card {
         overflow-x: auto;
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px){
     .client-detail-page {
         margin: 16px;
         padding: 18px;
     }
 
     .client-detail-grid,
-    .client-detail-form-grid {
+.client-detail-form-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1327,9 +1787,8 @@ body {
     }
 }
 
-@media (max-width: 480px) {
-    .password-card,
-    .login-card {
+@media (max-width: 480px){
+    .password-card {
         padding: 26px 20px;
     }
 
