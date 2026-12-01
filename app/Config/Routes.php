@@ -122,6 +122,19 @@ $routes->get(
     ['filter' => ['auth', 'role:admin,staff']]
 );
 
+$routes->get(
+    'route-planner',
+    'DeliveryRouteController::planner',
+    ['filter' => ['auth', 'role:admin,staff']]
+);
+
+
+// 提供地圖總覽即時切換所需的餐線與案主資料
+$routes->get(
+    'route-planner/data',
+    'DeliveryRouteController::plannerData',
+    ['filter' => ['auth', 'role:admin,staff']]
+);
 
 // POST 操作：會新增、修改或刪除資料的請求
 

@@ -82,6 +82,189 @@ class DeliveryRouteController extends Controller
             ->setBody($html);
     }
 
+    // 顯示獨立的地圖路線規劃選擇頁
+    public function planner()
+    {
+        $db = db_connect();
+
+        // 取得案主資料中已填寫的縣市
+        $cityRows = $db->table('clients')
+            ->select('city')
+            ->where('city !=', '')
+            ->groupBy('city')
+            ->orderBy('city', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        $cities = array_column($cityRows, 'city');
+
+        // 讀取使用者選擇的縣市
+        $selectedCity = trim(
+            (string) $this->request->getGet('city')
+        );
+
+        // 縣市必須存在於案主資料中
+        if (! in_array($selectedCity, $cities, true)) {
+            $selectedCity = '';
+        }
+
+        $plannerRoutes = [];
+
+        // 有選擇縣市時，查詢該縣市有案主的餐線
+        if ($selectedCity !== '') {
+            $plannerRoutes = $db->table('delivery_routes')
+                ->select(
+                    'delivery_routes.id,
+                    delivery_routes.route_no'
+                )
+                ->join(
+                    'clients',
+                    'clients.route_no = delivery_routes.route_no',
+                    'inner'
+                )
+                ->where('clients.city', $selectedCity)
+                ->groupBy([
+                    'delivery_routes.id',
+                    'delivery_routes.route_no',
+                ])
+                ->orderBy('delivery_routes.route_no', 'ASC')
+                ->get()
+                ->getResultArray();
+        }
+
+        $smarty = new SmartyEngine();
+        $this->assignCommonData($smarty);
+
+        $smarty->assign('routePlannerUrl', base_url('route-planner'));
+        $smarty->assign('cities', $cities);
+        $smarty->assign('selectedCity', $selectedCity);
+        $smarty->assign('plannerRoutes', $plannerRoutes);
+
+        // 下一步會建立這個 Smarty 頁面
+        $html = $smarty->fetch('delivery_route_planner.tpl');
+
+        return $this->response
+            ->setContentType('text/html', 'UTF-8')
+            ->setBody($html);
+    }
+
+    // 提供地圖總覽切換縣市、餐線時所需的資料
+    public function plannerData()
+    {
+        $db = db_connect();
+
+        $city = trim((string) $this->request->getGet('city'));
+        $routeId = (int) $this->request->getGet('route_id');
+
+        // 預設回傳空餐線與空案主清單
+        $routes = [];
+        $clients = [];
+
+        // 尚未選擇縣市時，回傳空資料
+        if ($city === '') {
+            return $this->response->setJSON([
+                'routes'  => $routes,
+                'clients' => $clients,
+            ]);
+        }
+
+        // 確認縣市確實有案主資料
+        $cityExists = $db->table('clients')
+            ->where('city', $city)
+            ->countAllResults() > 0;
+
+        if (! $cityExists) {
+            return $this->response
+                ->setStatusCode(400)
+                ->setJSON([
+                    'message' => '找不到這個縣市的案主資料。',
+                ]);
+        }
+
+        // 取得該縣市有案主的餐線
+        $routes = $db->table('delivery_routes')
+            ->select('delivery_routes.id, delivery_routes.route_no')
+            ->join(
+                'clients',
+                'clients.route_no = delivery_routes.route_no',
+                'inner'
+            )
+            ->where('clients.city', $city)
+            ->groupBy([
+                'delivery_routes.id',
+                'delivery_routes.route_no',
+            ])
+            ->orderBy('delivery_routes.route_no', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        // 只有選擇餐線後才查詢案主和座標
+        if ($routeId > 0) {
+            $selectedRoute = null;
+
+            // 確認餐線屬於目前選擇的縣市
+            foreach ($routes as $route) {
+                if ((int) $route['id'] === $routeId) {
+                    $selectedRoute = $route;
+                    break;
+                }
+            }
+
+            if ($selectedRoute === null) {
+                return $this->response
+                    ->setStatusCode(400)
+                    ->setJSON([
+                        'message' => '這條餐線不屬於目前選擇的縣市。',
+                    ]);
+            }
+
+            // 查詢該縣市、該餐線的案主及地圖座標
+            $clients = (new ClientModel())
+                ->select(
+                    'clients.id,
+                    clients.ct_name,
+                    clients.ct_addr,
+                    clients.delivery_order,
+                    client_profiles.latitude,
+                    client_profiles.longitude'
+                )
+                ->join(
+                    'client_profiles',
+                    'client_profiles.client_id = clients.id',
+                    'left'
+                )
+                ->where('clients.city', $city)
+                ->where('clients.route_no', $selectedRoute['route_no'])
+                ->orderBy('clients.delivery_order', 'ASC')
+                ->orderBy('clients.id', 'ASC')
+                ->findAll();
+
+            // 整理成地圖 JavaScript 使用的欄位
+            $clients = array_map(
+                static function (array $client): array {
+                    return [
+                        'id'        => (int) $client['id'],
+                        'name'      => $client['ct_name'],
+                        'address'   => $client['ct_addr'],
+                        'order'     => (int) ($client['delivery_order'] ?? 0),
+                        'latitude'  => is_numeric($client['latitude'] ?? null)
+                            ? (float) $client['latitude']
+                            : null,
+                        'longitude' => is_numeric($client['longitude'] ?? null)
+                            ? (float) $client['longitude']
+                            : null,
+                    ];
+                },
+                $clients
+            );
+        }
+
+        return $this->response->setJSON([
+            'routes'  => $routes,
+            'clients' => $clients,
+        ]);
+    }
+
     // 顯示指定送餐員目前的路線，以及可指派的路線
     public function staffRoutes(int $staffId)
     {
@@ -220,6 +403,7 @@ class DeliveryRouteController extends Controller
     {
         $routeModel = new DeliveryRouteModel();
         $route = $routeModel->find($routeId);
+        $city = trim((string) $this->request->getGet('city'));
 
         if ($route === null) {
             throw PageNotFoundException::forPageNotFound('找不到指定路線');
@@ -227,7 +411,8 @@ class DeliveryRouteController extends Controller
 
         // 經緯度儲存在 client_profiles，因此查詢時要連接明細表
         $clientModel = new ClientModel();
-        $clients = $clientModel
+
+        $clientQuery = $clientModel
             ->select(
                 'clients.*,
                 client_profiles.latitude AS profile_latitude,
@@ -238,7 +423,14 @@ class DeliveryRouteController extends Controller
                 'client_profiles.client_id = clients.id',
                 'left'
             )
-            ->where('clients.route_no', $route['route_no'])
+            ->where('clients.route_no', $route['route_no']);
+
+        // 有選縣市時，只查該縣市的案主
+        if ($city !== '') {
+            $clientQuery->where('clients.city', $city);
+        }
+
+        $clients = $clientQuery
             ->orderBy('clients.delivery_order', 'ASC')
             ->orderBy('clients.id', 'ASC')
             ->findAll();
@@ -280,10 +472,16 @@ class DeliveryRouteController extends Controller
         $smarty->assign('route', $route);
         $smarty->assign('clients', $clients);
         $smarty->assign('mapClientsJson', $mapClientsJson ?: '[]');
-        $smarty->assign(
-            'routeOrderUrl',
-            base_url('delivery-routes/' . $routeId . '/clients/order')
+        $routeOrderUrl = base_url(
+            'delivery-routes/' . $routeId . '/clients/order'
         );
+
+        if ($city !== '') {
+            $routeOrderUrl .= '?city=' . rawurlencode($city);
+        }
+
+        $smarty->assign('routeOrderUrl', $routeOrderUrl);
+        $smarty->assign('selectedCity', $city);
         $smarty->assign('csrfField', csrf_field());
         $smarty->assign(
             'successMessage',
@@ -307,6 +505,14 @@ class DeliveryRouteController extends Controller
         $routeModel = new DeliveryRouteModel();
         $route = $routeModel->find($routeId);
 
+        $city = trim((string) $this->request->getPost('city'));
+
+        $returnUrl = '/delivery-routes/' . $routeId . '/clients';
+
+        if ($city !== '') {
+            $returnUrl .= '?city=' . rawurlencode($city);
+        }
+
         if ($route === null) {
             throw PageNotFoundException::forPageNotFound('找不到指定路線');
         }
@@ -316,7 +522,7 @@ class DeliveryRouteController extends Controller
 
         if (! is_array($clientIds)) {
             return redirect()
-                ->to('/delivery-routes/' . $routeId . '/clients')
+                ->to($returnUrl)
                 ->with('error', '案主順序資料格式不正確。');
         }
 
@@ -324,7 +530,7 @@ class DeliveryRouteController extends Controller
         foreach ($clientIds as $clientId) {
             if (! ctype_digit((string) $clientId)) {
                 return redirect()
-                    ->to('/delivery-routes/' . $routeId . '/clients')
+                    ->to($returnUrl)
                     ->with('error', '案主編號資料不正確。');
             }
         }
@@ -334,17 +540,22 @@ class DeliveryRouteController extends Controller
         // 不允許重複的案主編號
         if (count($clientIds) !== count(array_unique($clientIds))) {
             return redirect()
-                ->to('/delivery-routes/' . $routeId . '/clients')
+                ->to($returnUrl)
                 ->with('error', '案主排序資料有重複項目。');
         }
 
         // 取得目前屬於這條路線的案主編號
         $clientModel = new ClientModel();
-        $expectedIds = $clientModel
-            ->select('id')
-            ->where('route_no', $route['route_no'])
-            ->findColumn('id');
 
+        $expectedQuery = $clientModel
+            ->select('id')
+            ->where('route_no', $route['route_no']);
+
+        if ($city !== '') {
+            $expectedQuery->where('city', $city);
+        }
+
+        $expectedIds = $expectedQuery->findColumn('id');
         $expectedIds = array_map('intval', $expectedIds ?? []);
 
         // 確認送來的案主清單與這條路線目前的案主完全相同
@@ -354,7 +565,7 @@ class DeliveryRouteController extends Controller
 
         if ($expectedIds !== $submittedIds) {
             return redirect()
-                ->to('/delivery-routes/' . $routeId . '/clients')
+                ->to($returnUrl)
                 ->with('error', '案主清單已變更，請重新整理頁面後再排序。');
         }
 
@@ -369,7 +580,7 @@ class DeliveryRouteController extends Controller
                 $db->transRollback();
 
                 return redirect()
-                    ->to('/delivery-routes/' . $routeId . '/clients')
+                    ->to($returnUrl)
                     ->with('error', '送餐順序儲存失敗。');
             }
         }
@@ -378,14 +589,14 @@ class DeliveryRouteController extends Controller
             $db->transRollback();
 
             return redirect()
-                ->to('/delivery-routes/' . $routeId . '/clients')
+                ->to($returnUrl)
                 ->with('error', '送餐順序儲存失敗。');
         }
 
         $db->transCommit();
 
         return redirect()
-            ->to('/delivery-routes/' . $routeId . '/clients')
+            ->to($returnUrl)
             ->with('success', '送餐順序已儲存。');
     }
 

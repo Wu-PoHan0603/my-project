@@ -1,4 +1,13 @@
-<?php /**@var array $client*/ ?>
+<?php /**@var array $client*/ 
+// 縣市下拉選單的選項
+$cityOptions = [
+    '臺北市', '新北市', '桃園市', '臺中市', '臺南市', '高雄市',
+    '基隆市', '新竹市', '嘉義市',
+    '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣',
+    '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣',
+    '澎湖縣', '金門縣', '連江縣',
+];
+?>
 <!DOCTYPE html>
 <html lang="zh-TW">
 
@@ -168,6 +177,26 @@
                     esc() 避免資料造成 XSS
                     -->
                     <input type="text" name="ct_name" id="ct_name" value="<?= esc(old('ct_name', $client['ct_name'])) ?>">
+                </div>
+                <br>
+
+                <div>
+                    <label for="city">縣市</label>
+
+                    <select id="city" name="city" required>
+                        <option value="">請選擇縣市</option>
+
+                        <?php foreach ($cityOptions as $cityOption): ?>
+                            <option
+                                value="<?= esc($cityOption, 'attr') ?>"
+                                <?= old('city', $client['city'] ?? '') === $cityOption
+                                    ? 'selected'
+                                    : '' ?>
+                            >
+                                <?= esc($cityOption) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
                 <br>
 

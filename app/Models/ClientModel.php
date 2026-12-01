@@ -15,6 +15,7 @@ class ClientModel extends Model
     // 可由表單新增或修改的欄位
     protected $allowedFields = [
         'ct_name',
+        'city',
         'ct_addr',
         'route_no',
         'delivery_order',

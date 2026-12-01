@@ -91,6 +91,12 @@
                     <form action="{$routeOrderUrl}" method="post">
                         {$csrfField nofilter}
 
+                        <input
+                            type="hidden"
+                            name="city"
+                            value="{$selectedCity|escape:'html'}"
+                        >
+
                         <table class="delivery-staff-table">
                             <thead>
                                 <tr>

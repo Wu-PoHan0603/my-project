@@ -233,6 +233,33 @@ $errors = is_array($errors) ? $errors : [];
                             >
                         </div>
 
+                        <!-- 案主縣市 -->
+                        <div class="client-detail-form-field">
+                            <label for="city">縣市</label>
+
+                            <select id="city" name="city" required>
+                                <option value="">請選擇縣市</option>
+                                <?php
+                                $cities = [
+                                    '臺北市', '新北市', '桃園市', '臺中市', '臺南市', '高雄市',
+                                    '基隆市', '新竹市', '嘉義市',
+                                    '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣',
+                                    '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣',
+                                    '澎湖縣', '金門縣', '連江縣',
+                                ];
+                                ?>
+
+                                <?php foreach ($cities as $cityOption): ?>
+                                    <option
+                                        value="<?= esc($cityOption, 'attr') ?>"
+                                        <?= old('city') === $cityOption ? 'selected' : '' ?>
+                                    >
+                                        <?= esc($cityOption) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
                         <!-- 案主地址 -->
                         <div class="client-detail-form-field">
                             <label for="ct_addr">案主地址</label>

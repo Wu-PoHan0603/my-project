@@ -291,6 +291,7 @@ class ClientController extends BaseController
     {
         $data = [
             'ct_name' => trim((string) $this->request->getPost('ct_name')),
+            'city' => trim((string) $this->request->getPost('city')),
             'ct_addr' => trim((string) $this->request->getPost('ct_addr')),
             'route_no' => trim((string) $this->request->getPost('route_no')),
         ];
@@ -301,6 +302,10 @@ class ClientController extends BaseController
             'ct_name' => [
                 'label' => '案主姓名',
                 'rules' => 'required|min_length[2]|max_length[100]',
+            ],
+            'city' => [
+                'label' => '縣市',
+                'rules' => 'required|max_length[30]',
             ],
             'ct_addr' => [
                 'label' => '案主地址',
@@ -318,6 +323,10 @@ class ClientController extends BaseController
                 'required'   => '請輸入案主姓名。',
                 'min_length' => '案主姓名至少需要 2 個字。',
                 'max_length' => '案主姓名不可超過 100 個字。',
+            ],
+            'city' => [
+                'required' => '請選擇縣市。',
+                'max_length' => '縣市名稱不可超過 30 個字。',
             ],
             'ct_addr' => [
                 'required'   => '請輸入案主地址。',
@@ -444,6 +453,10 @@ class ClientController extends BaseController
             (string) $this->request->getPost('ct_name')
         );
 
+        $city = trim(
+            (string) $this->request->getPost('city')
+        );
+
         $ctAddress = trim(
             (string) $this->request->getPost('ct_addr')
         );
@@ -456,13 +469,14 @@ class ClientController extends BaseController
         // 避免空字串覆蓋資料庫原本的資料
         if (
             $ctName === ''
+            || $city === ''
             || $ctAddress === ''
             || $routeNo === ''
         ) {
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('error', '姓名、地址及路線編號都不能空白');
+                ->with('error', '姓名、縣市、地址及路線編號都不能空白');
         }
 
         // 驗證路線編號是否為整數格式
@@ -478,6 +492,7 @@ class ClientController extends BaseController
         // 使用已經整理、驗證過的變數
         $data = [
             'ct_name'    => $ctName,
+            'city' => $city,
             'ct_addr' => $ctAddress,
             'route_no'   => (int) $routeNo,
         ];
