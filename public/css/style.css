@@ -1,63 +1,160 @@
-/* 讓寬度計算包含 padding 與 border */
+/* =========================================================
+   1. 全站基礎與主要版面
+   ========================================================= */
 * {
     box-sizing: border-box;
 }
 
-/* 移除瀏覽器預設的 body 外距 */
 body {
     margin: 0;
     background-color: #f5f6f8;
     font-family: Arial, "Microsoft JhengHei", sans-serif;
 }
 
-/* 左右並排的主要布局 */
 .layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* 案主管理收合選單 */
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 36px 32px;
+}
+
+.content h1 {
+    margin: 0 0 16px;
+}
+
+.content > p {
+    margin: 0 0 24px;
+    color: #555;
+}
+
+/* =========================================================
+   2. 側邊導覽與收合選單
+   ========================================================= */
+.sidebar {
+    display: flex;
+    flex: 0 0 220px;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 24px;
+    background-color: #24333a;
+    color: #fff;
+}
+
+.sidebar h2 {
+    margin: 0 0 24px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar nav a:hover {
+    background-color: #34474f;
+}
+
+.sidebar nav a.active {
+    background-color: #ffc107;
+    color: #24333a;
+}
+
+.sidebar a {
+    display: block;
+    margin-bottom: 6px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, .12);
+    color: #ffd54f;
+}
+
 .sidebar-menu-group > summary {
     padding: 10px 12px;
     border-radius: 4px;
-    color: #ffffff;
+    color: #fff;
     cursor: pointer;
     list-style: none;
 }
 
-/* 隱藏瀏覽器預設的小箭頭 */
 .sidebar-menu-group > summary::-webkit-details-marker {
     display: none;
 }
 
-/* 收合時顯示加號 */
 .sidebar-menu-group > summary::after {
-    content: "+";
     float: right;
+    content: "+";
 }
 
-/* 展開時顯示減號 */
 .sidebar-menu-group[open] > summary::after {
     content: "−";
 }
 
-/* 滑鼠移到「案主管理」時顯示底色 */
 .sidebar-menu-group > summary:hover {
     background-color: #34474f;
 }
 
-/* 子選單向右縮排，並加上左側分隔線 */
 .sidebar-submenu {
     display: flex;
     flex-direction: column;
     gap: 4px;
     margin: 4px 0 0 14px;
     padding-left: 10px;
-    border-left: 1px solid rgba(255, 255, 255, 0.28);
+    border-left: 1px solid rgba(255, 255, 255, .28);
 }
 
-/* 標題與左上角按鈕水平排列 */
-.client-page-heading {
+/* =========================================================
+   3. 麵包屑、頁面標題與列表工具列
+   ========================================================= */
+.page-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.page-breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.page-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.page-breadcrumb [aria-current="page"] {
+    color: #374151;
+    font-weight: 600;
+}
+
+.page-breadcrumb-separator {
+    color: #9ca3af;
+}
+
+.client-page-heading,
+.staff-page-heading {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -65,453 +162,154 @@ body {
     margin-bottom: 20px;
 }
 
-/* 避免標題原本的下方外距影響對齊 */
-.client-page-heading h1 {
+.client-page-heading h1,
+.staff-page-heading h1 {
     margin: 0;
 }
 
-/* 左側選單 */
-.sidebar {
-    /* 固定 Sidebar 寬度 */
-    width: 220px;
+.staff-page-heading {
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
 
-    /* 避免空間不足時被壓縮 */
-    flex-shrink: 0;
+.staff-page-heading h1 {
+    white-space: nowrap;
+}
 
-    /* Sidebar 內部留白 */
-    padding: 24px;
-
-    color: #ffffff;
-    background-color: #24333a;
-
-    /* 讓標題、選單和底部帳號區塊垂直排列 */
+.client-list-heading,
+.staff-list-heading,
+.delivery-staff-list-heading {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
 
-    /* 讓側邊欄至少填滿瀏覽器高度 */
-    height: 100vh;
-    min-height: 100vh;
-    box-sizing: border-box;
+.client-list-heading h2,
+.staff-list-heading h2,
+.delivery-staff-list-heading h2 {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
 
-    /* 頁面捲動時讓側邊欄維持在畫面旁 */
+.delivery-staff-list-heading {
+    width: 100%;
+    margin: 24px 0 16px;
+    gap: 16px;
+}
+
+.delivery-staff-toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto;
+    margin: 0;
+}
+
+.client-table-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 12px 0 8px;
+}
+
+.client-table-toolbar h2 {
+    margin: 0;
+}
+
+.client-sticky-top {
     position: sticky;
     top: 0;
+    z-index: 30;
+    background-color: #f5f6f8;
 }
 
-/* Sidebar 標題 */
-.sidebar h2 {
-    margin-top: 0;
-    margin-bottom: 24px;
-}
-
-/* Sidebar 導覽區 */
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-
-    /* 每個選單之間的距離 */
-    gap: 8px;
-}
-
-/* Sidebar 超連結 */
-.sidebar nav a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 4px;
-    color: #ffffff;
-    text-decoration: none;
-}
-
-/* 滑鼠移到選單時 */
-.sidebar nav a:hover {
-    background-color: #34474f;
-}
-
-/* 目前所在頁面的選單 */
-.sidebar nav a.active {
-    color: #24333a;
-    background-color: #ffc107;
-}
-
-/* 右側主要內容 */
-.content {
-    /* 自動使用 Sidebar 以外的剩餘空間 */
-    flex: 1;
-
-    /* 上下 36px，左右 32px 的內距 */
-    /* 這是解決內容緊貼 Sidebar 的主要設定 */
-    padding: 36px 32px;
-
-    /* 防止表格太寬時破壞 Flex 布局 */
-    min-width: 0;
-}
-
-/* 頁面主標題 */
-.content h1 {
-    /* 移除標題上方預設距離 */
-    margin-top: 0;
-
-    /* 標題與下方內容保留距離 */
-    margin-bottom: 16px;
-}
-
-/* 資源回收桶的說明文字 */
-.content > p {
-    margin-top: 0;
-    margin-bottom: 24px;
-    color: #555555;
-}
-
-/* 案主資料表格外層區域 */
+/* =========================================================
+   4. 表格、搜尋與分頁
+   ========================================================= */
 .client-table-section {
-    /* 表格區域與搜尋欄之間保留距離 */
+    width: 100%;
+    max-width: none;
     margin-top: 30px;
-
-    /* 表格區塊填滿主內容，不限制最大寬度 */
-    width: 100%;
-    max-width: none;
 }
 
-/* 案主資料表格 */
-.client-table {
-    /* 表格寬度依內容或容器調整 */
+.client-table,
+.delivery-staff-table {
     width: 100%;
-
-    /* 最大寬度，讓表格填滿主內容區 */
-    max-width: none;
-
-    /* 合併相鄰的框線 */
     border-collapse: collapse;
-
-    /* 與上方內容保持距離 */
-    margin-top: 20px;
-
-    /* 使用白色背景 */
-    background-color: #ffffff;
+    background-color: #fff;
 }
 
-/* 表頭與資料格 */
+.client-table {
+    max-width: none;
+    margin-top: 20px;
+}
+
 .client-table th,
-.client-table td {
-    /* 上下 12px，左右 14px */
-    padding: 12px 14px;
-
-    /* 淺灰色框線 */
-    border: 1px solid #cccccc;
-
-    /* 文字靠左 */
+.client-table td,
+.delivery-staff-table th,
+.delivery-staff-table td {
+    padding: 12px;
+    border: 1px solid #ccc;
     text-align: left;
 }
 
-/* 表格標題列 */
-.client-table th {
+.client-table th,
+.delivery-staff-table thead th {
     background-color: #e9ecef;
-    font-weight: bold;
+    font-weight: 700;
 }
 
-/* 滑鼠移到資料列時變色 */
 .client-table tbody tr:hover {
     background-color: #f2f6f8;
 }
 
-/* 所有按鈕與按鈕外觀連結的共用樣式 */
-.btn {
-    /* 讓超連結可以設定上下內距與大小 */
-    display: inline-block;
-
-    /* 按鈕內部上下 8px、左右 14px */
-    padding: 8px 14px;
-
-    /* 移除超連結底線 */
-    text-decoration: none;
-
-    /* 建立淺灰色框線 */
-    border: 1px solid #cccccc;
-
-    /* 按鈕圓角 */
-    border-radius: 4px;
-
-    /* 滑鼠移到按鈕時顯示手指游標 */
-    cursor: pointer;
-
-    /* 使用與網頁相同的字體 */
-    font-family: inherit;
-
-    /* 設定按鈕文字大小 */
-    font-size: 14px;
-
-    /* 讓按鈕內容保持在同一行 */
-    line-height: 1.2;
-}
-
-/* 主要操作按鈕，例如儲存、新增 */
-.btn-primary {
-    /* 藍色背景 */
-    background-color: #1976d2;
-
-    /* 白色文字 */
-    color: white;
-
-    /* 邊框使用相同藍色 */
-    border-color: #1976d2;
-}
-
-/* 滑鼠移到主要按鈕時 */
-.btn-primary:hover {
-    /* 使用較深的藍色 */
-    background-color: #125ca4;
-
-    /* 邊框同步變深 */
-    border-color: #125ca4;
-}
-
-/* 次要操作，例如返回、取消 */
-.btn-secondary {
-    /* 灰色背景 */
-    background-color: #6c757d;
-
-    /* 白色文字 */
-    color: white;
-
-    /* 灰色邊框 */
-    border-color: #6c757d;
-}
-
-/* 滑鼠移到次要按鈕時 */
-.btn-secondary:hover {
-    /* 使用較深的灰色 */
-    background-color: #565e64;
-
-    /* 邊框同步變深 */
-    border-color: #565e64;
-}
-
-/* 修改按鈕 */
-.btn-warning {
-    /* 黃色背景 */
-    background-color: #ffc107;
-
-    /* 深色文字，增加對比 */
-    color: #212529;
-
-    /* 黃色邊框 */
-    border-color: #ffc107;
-}
-
-/* 滑鼠移到修改按鈕時 */
-.btn-warning:hover {
-    /* 使用較深的黃色 */
-    background-color: #e0a800;
-
-    /* 邊框同步變深 */
-    border-color: #e0a800;
-}
-
-/* 危險操作，例如刪除 */
-.btn-danger {
-    /* 紅色背景 */
-    background-color: #dc3545;
-
-    /* 白色文字 */
-    color: white;
-
-    /* 紅色邊框 */
-    border-color: #dc3545;
-}
-
-/* 滑鼠移到刪除按鈕時 */
-.btn-danger:hover {
-    /* 使用較深的紅色 */
-    background-color: #b02a37;
-
-    /* 邊框同步變深 */
-    border-color: #b02a37;
-}
-
-/* Sidebar 的頁面連結 */
-.sidebar a {
-    /* 讓每個連結占滿 Sidebar 寬度 */
-    display: block;
-
-    /* 增加連結內部留白 */
-    padding: 10px 12px;
-
-    /* 每個選單項目保留間距 */
-    margin-bottom: 6px;
-
-    /* 移除底線 */
-    text-decoration: none;
-
-    /* 設定文字顏色 */
-    color: white;
-
-    /* 設定圓角 */
-    border-radius: 4px;
-}
-
-/* 滑鼠移到 Sidebar 連結時 */
-.sidebar a:hover {
-    /* 使用半透明白色背景 */
-    background-color: rgba(255, 255, 255, 0.12);
-
-    /* 保持文字清楚 */
-    color: #ffd54f;
-}
-
-/* 刪除表單和修改按鈕排列在同一行 */
-.delete-form {
-    display: inline-block;
-    margin-left: 6px;
-}
-
-/* 所有按鈕的共用外觀 */
-.btn {
-    display: inline-block;
-    padding: 6px 12px;
-    border: none;
-    border-radius: 4px;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-/* 修改按鈕 */
-.btn-warning {
-    color: #212529;
-    background-color: #ffc107;
-}
-
-/* 刪除按鈕 */
-.btn-danger {
-    color: #ffffff;
-    background-color: #dc3545;
-}
-
-/* 滑鼠移到刪除按鈕時稍微變暗 */
-.btn-danger:hover {
-    background-color: #bb2d3b;
-}
-
-/* 表格中的操作表單不另外占滿整行 */
-.action-form {
-    display: inline-block;
-    margin: 0;
-}
-
-/* 還原按鈕使用綠色 */
-.btn-success {
-    color: #ffffff;
-    background-color: #198754;
-}
-
-/* 滑鼠移到還原按鈕時變深 */
-.btn-success:hover {
-    background-color: #157347;
-}
-
-/* 成功訊息 */
-.message-success {
-    color: #198754;
-}
-
-/* 錯誤訊息 */
-.message-error {
-    color: #dc3545;
-}
-
-/* 操作按鈕的外層容器 */
-.action-buttons {
-    /* 讓裡面的修改、刪除水平排列 */
-    display: flex;
-
-    /* 垂直方向置中 */
-    align-items: center;
-
-    /* 按鈕之間保留 8px */
-    gap: 8px;
-
-    /* 避免空間不足時自動換行 */
-    flex-wrap: nowrap;
-}
-
-/* 表單預設可能有外距，所以將它清除 */
-.action-form {
-    margin: 0;
-}
-
-/* 統一超連結及按鈕的大小 */
-.action-buttons .btn {
-    /* 避免按鈕文字換行 */
-    white-space: nowrap;
-
-    /* 統一文字行高 */
-    line-height: 1.2;
-}
-
-/* 操作按鈕水平排列 */
-.action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: nowrap;
-}
-
-/* 清除表單外距 */
-.action-form {
-    margin: 0;
-}
-
-/* 防止按鈕文字換行 */
-.action-buttons .btn {
-    white-space: nowrap;
-}
-
-/* 操作欄保留足夠寬度 */
 .client-table th:last-child,
 .client-table td:last-child {
     min-width: 200px;
 }
 
-/* 搜尋表單 */
+.client-table thead th {
+    position: sticky;
+    top: var(--client-sticky-top-height, 0px);
+    z-index: 20;
+}
+
 .search-form {
-    /* 讓欄位水平排列 */
     display: flex;
-
-    /* 垂直方向置中 */
     align-items: center;
-
-    /* 各元件之間保留距離 */
     gap: 8px;
-
-    /* 與下方資料表保留距離 */
     margin-bottom: 28px;
 }
 
-/* 搜尋輸入框 */
 .search-form input {
-    /* 增加輸入框內部留白 */
-    padding: 7px 10px;
-
-    /* 設定輸入框寬度 */
     width: 240px;
-
-    /* 輸入框邊線 */
-    border: 1px solid #bbbbbb;
-
-    /* 圓角 */
+    padding: 7px 10px;
+    border: 1px solid #bbb;
     border-radius: 4px;
 }
 
-/* 將分頁項目改成水平排列，並移除清單圓點 */
-.client-table-section .pagination {
+.client-table-section .pagination,
+.client-page-list {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
-    list-style: none;
-    margin: 20px 0 0;
+    margin: 10px 0 0;
     padding: 0;
+    list-style: none;
 }
 
-/* 設定每個分頁連結的外觀 */
+.client-table-section .pagination {
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
 .client-table-section .pagination a,
 .client-table-section .pagination span {
     display: inline-block;
@@ -525,12 +323,10 @@ body {
     text-decoration: none;
 }
 
-/* 滑鼠移到頁碼上時的外觀 */
 .client-table-section .pagination a:hover {
     background-color: #e9f2ff;
 }
 
-/* 標示目前所在的頁碼 */
 .client-table-section .pagination .active a,
 .client-table-section .pagination .active span {
     border-color: #2563eb;
@@ -538,687 +334,213 @@ body {
     color: #fff;
 }
 
-/* 呈現無法點擊的分頁項目 */
 .client-table-section .pagination .disabled a,
 .client-table-section .pagination .disabled span {
     color: #999;
     cursor: not-allowed;
 }
 
-/* 修改密碼頁：整頁置中並設定淡色背景 */
-.password-page {
-    box-sizing: border-box;
-    min-height: 100vh;
-    margin: 0;
-    padding: 32px 16px;
-    display: grid;
-    place-items: center;
-    background: #f1f5f9;
-    color: #1e293b;
-    font-family: Arial, "Microsoft JhengHei", sans-serif;
+.client-pagination-toolbar {
+    margin: 18px 0 10px;
 }
 
-/* 修改密碼表單外層卡片 */
-.password-card {
-    box-sizing: border-box;
-    width: min(100%, 460px);
-    padding: 36px;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    background: #ffffff;
-    box-shadow: 0 16px 40px rgb(15 23 42 / 8%);
-}
-
-/* 頁面標題區域 */
-.password-header {
-    margin-bottom: 28px;
-}
-
-.password-eyebrow {
-    margin: 0 0 8px;
-    color: #2563eb;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.password-header h1 {
-    margin: 0;
-    color: #0f172a;
-    font-size: 30px;
-}
-
-.password-description {
-    margin: 10px 0 0;
-    color: #64748b;
-    line-height: 1.6;
-}
-
-/* 表單欄位由上往下排列，並保留欄位間距 */
-.password-form {
-    display: grid;
-    gap: 20px;
-}
-
-.password-field {
-    display: grid;
-    gap: 8px;
-}
-
-.password-field label {
-    color: #334155;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-/* 輸入框填滿卡片寬度 */
-.password-field input {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #0f172a;
-    font: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-/* 點入輸入框時，以藍色外框提示目前欄位 */
-.password-field input:focus {
-    border-color: #2563eb;
-    outline: none;
-    box-shadow: 0 0 0 4px rgb(37 99 235 / 14%);
-}
-
-.password-field small {
-    color: #64748b;
-    font-size: 13px;
-}
-
-/* 驗證錯誤訊息 */
-.password-alert {
-    margin: 0 0 20px;
-    padding: 12px 16px;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    background: #fef2f2;
-    color: #b91c1c;
-    line-height: 1.6;
-}
-
-.password-alert-error li + li {
-    margin-top: 4px;
-}
-
-/* 讓兩個操作按鈕水平排列 */
-.password-actions {
+.client-pagination-form {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 4px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
 }
 
-/* 按鈕與返回連結共用基本樣式 */
-.password-button {
-    box-sizing: border-box;
-    min-height: 44px;
-    padding: 11px 18px;
+.client-pagination-form select,
+.client-pagination-form input[type="number"],
+.client-page-submit {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.client-pagination-form input[type="number"] {
+    width: 78px;
+}
+
+.client-page-submit {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+}
+
+.client-page-submit:hover {
+    background: #1d4ed8;
+}
+
+.client-page-list a {
     display: inline-flex;
+    min-width: 38px;
+    min-height: 38px;
     align-items: center;
     justify-content: center;
-    border: 0;
-    border-radius: 8px;
-    font: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
-}
-
-.password-button:hover {
-    transform: translateY(-1px);
-}
-
-/* 主要操作：更新密碼 */
-.password-button-primary {
-    background: #2563eb;
-    color: #ffffff;
-}
-
-.password-button-primary:hover {
-    background: #1d4ed8;
-}
-
-/* 次要操作：返回列表 */
-.password-button-secondary {
-    background: #e2e8f0;
-    color: #334155;
-}
-
-.password-button-secondary:hover {
-    background: #cbd5e1;
-}
-
-/* 手機版縮小卡片留白，按鈕平均分配寬度 */
-@media (max-width: 480px) {
-    .password-card {
-        padding: 26px 20px;
-    }
-
-    .password-header h1 {
-        font-size: 26px;
-    }
-
-    .password-actions > * {
-        flex: 1;
-    }
-}
-
-/* 登入頁：置中顯示登入卡片 */
-.login-page {
-    box-sizing: border-box;
-    min-height: 100vh;
-    margin: 0;
-    padding: 24px;
-    display: grid;
-    place-items: center;
-    background: #f1f5f9;
-    color: #1e293b;
-    font-family: Arial, "Microsoft JhengHei", sans-serif;
-}
-
-/* 登入卡片 */
-.login-card {
-    box-sizing: border-box;
-    width: min(100%, 420px);
-    padding: 36px;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    background: #ffffff;
-    box-shadow: 0 16px 40px rgb(15 23 42 / 8%);
-}
-
-.login-card h1 {
-    margin: 0;
-    color: #0f172a;
-    font-size: 28px;
-}
-
-.login-description {
-    margin: 10px 0 26px;
-    color: #64748b;
-}
-
-/* 登入表單欄位垂直排列 */
-.login-form {
-    display: grid;
-    gap: 20px;
-}
-
-.login-field {
-    display: grid;
-    gap: 8px;
-}
-
-.login-field label {
-    font-weight: 600;
-}
-
-/* 登入輸入框 */
-.login-field input {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 12px;
+    padding: 6px 10px;
     border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font: inherit;
-}
-
-.login-field input:focus {
-    border-color: #2563eb;
-    outline: none;
-    box-shadow: 0 0 0 4px rgb(37 99 235 / 14%);
-}
-
-/* 登入按鈕 */
-.login-button {
-    min-height: 46px;
-    border: 0;
-    border-radius: 8px;
-    background: #2563eb;
-    color: #ffffff;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.login-button:hover {
-    background: #1d4ed8;
-}
-
-/* 登入錯誤訊息 */
-.login-error {
-    padding: 12px;
-    border-radius: 8px;
-    background: #fef2f2;
-    color: #b91c1c;
-}
-
-/* 手機版縮小卡片留白 */
-@media (max-width: 480px) {
-    .login-card {
-        padding: 26px 20px;
-    }
-}
-
-/* 側邊欄登入帳號資訊卡 */
-.sidebar-account {
-    margin: 18px 12px;
-    padding: 14px;
-    border: 1px solid rgb(255 255 255 / 12%);
-    border-radius: 10px;
-    background: rgb(255 255 255 / 7%);
-    color: #ffffff;
-}
-
-.sidebar-account-label,
-.sidebar-account-name {
-    display: block;
-}
-
-.sidebar-account-label {
-    margin-bottom: 5px;
-    color: #cbd5e1;
-    font-size: 12px;
-}
-
-.sidebar-account-name {
-    overflow-wrap: anywhere;
-    font-size: 16px;
-}
-
-.sidebar-account-link {
-    display: inline-block;
-    margin-top: 10px;
-    color: #bfdbfe;
-    font-size: 13px;
-    text-decoration: none;
-}
-
-.sidebar-account-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-/* 登出表單與按鈕 */
-.sidebar-logout-form {
-    margin: 12px;
-}
-
-.sidebar-logout-button {
-    width: 100%;
-    padding: 11px 14px;
-    border: 1px solid rgb(255 255 255 / 15%);
-    border-radius: 8px;
-    background: #be3a4b;
-    color: #ffffff;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.sidebar-logout-button:hover {
-    background: #a92f40;
-}
-
-/* 把帳號、個人設定和登出推到側邊欄底部 */
-.sidebar-footer {
-    margin-top: auto;
-    padding: 16px;
-    border-top: 1px solid rgb(255 255 255 / 15%);
-}
-
-/* 使用者資訊區塊 */
-.sidebar-user {
-    margin-bottom: 12px;
-}
-
-.sidebar-user-label,
-.sidebar-user-name,
-.sidebar-user-role {
-    display: block;
-}
-
-.sidebar-user-label,
-.sidebar-user-role {
-    color: #cbd5e1;
-    font-size: 12px;
-}
-
-.sidebar-user-name {
-    margin: 5px 0;
-    color: #ffffff;
-    font-size: 16px;
-    overflow-wrap: anywhere;
-}
-
-/* 個人設定與登出按鈕共用外觀 */
-.sidebar-setting-button,
-.sidebar-logout-button {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 42px;
-    margin-top: 8px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    border: 0;
-    border-radius: 8px;
-    font: inherit;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-/* 個人設定使用低調的深色系按鈕 */
-.sidebar-setting-button {
-    background: rgb(255 255 255 / 10%);
-    color: #ffffff;
-}
-
-.sidebar-setting-button:hover {
-    background: rgb(255 255 255 / 18%);
-}
-
-/* 登出使用紅色，和一般導覽連結區分 */
-.sidebar-logout-button {
-    background: #be3a4b;
-    color: #ffffff;
-}
-
-.sidebar-logout-button:hover {
-    background: #a92f40;
-}
-
-/* 側欄採直向排列，並至少佔滿瀏覽器高度 */
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-/* 把帳號區推到側欄底部 */
-.sidebar-footer {
-    position: relative;
-    margin-top: auto;
-    padding: 12px;
-}
-
-/* 讓設定內容可以相對於入口定位 */
-.sidebar-settings {
-    position: relative;
-}
-
-/* 個人設定的收合按鈕 */
-.sidebar-settings-trigger {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 14px;
-    border-radius: 8px;
-    color: #ffffff;
-    cursor: pointer;
-    list-style: none;
-}
-
-/* 隱藏瀏覽器預設的三角形 */
-.sidebar-settings-trigger::-webkit-details-marker {
-    display: none;
-}
-
-/* 收合時顯示加號 */
-.sidebar-settings-trigger::after {
-    content: "+";
-    color: #cbd5e1;
-}
-
-/* 展開時把加號改成減號 */
-.sidebar-settings[open] > .sidebar-settings-trigger::after {
-    content: "−";
-}
-
-/* 個人設定內容顯示在入口上方 */
-.sidebar-settings-panel {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 0;
-    z-index: 50;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 10px;
-    background: #1b2830;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-}
-
-/* 資訊區塊與功能按鈕之間加上分隔線 */
-.sidebar-account-info {
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-/* 帳號、名稱、角色各自排列 */
-.sidebar-account-row {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin: 0 0 10px;
-}
-
-/* 資訊欄位的小標籤 */
-.sidebar-account-label {
-    color: #aebbc5;
-    font-size: 12px;
-}
-
-/* 帳號資訊的內容 */
-.sidebar-account-value {
-    color: #ffffff;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-/* 更新密碼連結 */
-.sidebar-settings-link {
-    display: block;
-    margin-bottom: 10px;
-    color: #dbeafe;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.sidebar-settings-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-/* 登出表單不額外增加間距 */
-.sidebar-logout-form {
-    margin: 0;
-}
-
-/* 登出按鈕 */
-.sidebar-logout-button {
-    width: 100%;
-    padding: 9px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.sidebar-logout-button:hover {
-    background: rgba(255, 255, 255, 0.16);
-}
-
-/* 使用者顯示名稱 */
-.sidebar-account-name {
-    margin: 0;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-/* 使用者角色 */
-.sidebar-account-role {
-    margin: 6px 0 14px;
-    color: #cbd5e1;
-    font-size: 13px;
-}
-
-/* 個人設定連結 */
-.sidebar-settings-link {
-    display: block;
-    margin-bottom: 10px;
-    color: #dbeafe;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.sidebar-settings-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
-
-/* 登出表單不要額外增加外距 */
-.sidebar-logout-form {
-    margin: 0;
-}
-
-/* 登出按鈕延續側欄風格，並填滿可用寬度 */
-.sidebar-logout-button {
-    width: 100%;
-    padding: 9px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.sidebar-logout-button:hover {
-    background: rgba(255, 255, 255, 0.16);
-}
-
-/* 姓名按鈕維持文字外觀，並作為照片預覽的定位參考 */
-.client-name-photo-trigger {
-    position: relative;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #1769aa;
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-/* 滑過時加深姓名顏色 */
-.client-name-photo-trigger:hover,
-.client-name-photo-trigger:focus-visible {
-    color: #0d4777;
-}
-
-/* 照片預覽框預設隱藏 */
-.client-photo-popover {
-    position: absolute;
-    z-index: 100;
-    top: calc(100% + 8px);
-    left: 0;
-    display: grid;
-    width: 250px;
-    min-height: 150px;
-    align-content: center;
-    justify-items: center;
-    padding: 10px;
-    border: 1px solid #d8dee4;
-    border-radius: 10px;
     background: #fff;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.15s ease;
+    color: #2563eb;
+    text-decoration: none;
 }
 
-/* 滑過或用鍵盤選取姓名時顯示照片預覽 */
-.client-name-photo-trigger:hover .client-photo-popover,
-.client-name-photo-trigger:focus-visible .client-photo-popover {
-    opacity: 1;
-    visibility: visible;
+.client-page-list li.active a {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
 }
 
-/* 照片預覽尺寸 */
-.client-photo-image {
-    display: block;
-    width: 230px;
-    height: 150px;
-    border-radius: 6px;
-    background: #f1f4f6;
-    object-fit: contain;
+.client-page-list a:focus,
+.client-pagination-form select:focus,
+.client-pagination-form input:focus {
+    outline: 3px solid #bfdbfe;
+    outline-offset: 2px;
 }
 
-/* hidden 屬性會讓未載入的圖片保持隱藏 */
-.client-photo-image[hidden],
-.client-photo-message[hidden] {
-    display: none;
+/* =========================================================
+   5. 共用按鈕、操作列與訊息
+   ========================================================= */
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-/* 沒有照片或正在載入時的提示文字 */
-.client-photo-message {
-    padding: 16px;
-    color: #64727b;
-    font-size: 0.9rem;
+.btn-primary {
+    border-color: #1976d2;
+    background-color: #1976d2;
+    color: #fff;
 }
 
-/* 操作欄按鈕水平排列，並避免表單自身產生外距 */
+.btn-primary:hover {
+    border-color: #125ca4;
+    background-color: #125ca4;
+}
+
+.btn-secondary {
+    border-color: #6c757d;
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    border-color: #565e64;
+    background-color: #565e64;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+}
+
+.btn-success {
+    background-color: #198754;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+}
+
 .action-buttons {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
 }
 
-.action-buttons form {
+.action-buttons form,
+.action-form {
+    display: inline-block;
     margin: 0;
 }
 
-/* 設定獨立詳細資料頁面的版面 */
+.action-buttons .btn {
+    white-space: nowrap;
+}
+
+.delete-form {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.message-success {
+    color: #198754;
+}
+
+.message-error {
+    color: #dc3545;
+}
+
+.detail-alert {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+.detail-alert-success {
+    border: 1px solid #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.detail-alert-error {
+    border: 1px solid #fca5a5;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.delivery-message-error {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #9e2727;
+}
+
+/* =========================================================
+   6. 案主詳細資料、分頁與編輯表單
+   ========================================================= */
 .client-detail-page {
     max-width: 1200px;
     margin: 32px auto;
     padding: 28px;
-    background: #ffffff;
     border: 1px solid #d9e0e7;
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(31, 45, 61, 0.08);
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(31, 45, 61, .08);
 }
 
-/* 讓標題和內容保持間距 */
 .client-detail-page h1 {
     margin: 24px 0;
 }
 
-/* 將資料分頁按鈕排列在同一列 */
 .client-detail-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -1228,24 +550,21 @@ body {
     border-bottom: 1px solid #d9e0e7;
 }
 
-/* 設定分頁按鈕外觀 */
 .client-detail-tabs button {
     padding: 10px 16px;
-    color: #334155;
-    background: #f1f5f9;
     border: 1px solid #d9e0e7;
     border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
     cursor: pointer;
 }
 
-/* 標示目前選取的分頁 */
 .client-detail-tabs button[aria-selected="true"] {
-    color: #ffffff;
-    background: #2563eb;
     border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
 }
 
-/* 將案主欄位排成多欄 */
 .client-detail-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1253,46 +572,29 @@ body {
     margin: 0;
 }
 
-/* 設定每個欄位的卡片外觀 */
 .client-detail-item {
     padding: 14px;
-    background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
+    background: #f8fafc;
 }
 
-/* 顯示欄位名稱 */
 .client-detail-item dt {
     margin-bottom: 6px;
     color: #64748b;
     font-size: 14px;
 }
 
-/* 顯示欄位內容 */
 .client-detail-item dd {
     margin: 0;
     color: #0f172a;
     overflow-wrap: anywhere;
 }
 
-/* 小螢幕改成單欄排列 */
-@media (max-width: 700px) {
-    .client-detail-page {
-        margin: 16px;
-        padding: 18px;
-    }
-
-    .client-detail-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* 案主詳細資料編輯表單 */
 .client-detail-form {
     margin-top: 18px;
 }
 
-/* 桌面版使用雙欄，窄螢幕會改成單欄 */
 .client-detail-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1317,7 +619,6 @@ body {
 .client-detail-form-field input,
 .client-detail-form-field select,
 .client-detail-form-field textarea {
-    box-sizing: border-box;
     width: 100%;
     min-height: 42px;
     padding: 10px 12px;
@@ -1336,7 +637,7 @@ body {
 .client-detail-form-field input:focus,
 .client-detail-form-field select:focus,
 .client-detail-form-field textarea:focus {
-    outline: 3px solid rgba(99, 102, 241, 0.18);
+    outline: 3px solid rgba(99, 102, 241, .18);
     border-color: #6366f1;
 }
 
@@ -1347,25 +648,676 @@ body {
     margin-top: 22px;
 }
 
-.detail-alert {
-    margin: 14px 0;
+/* =========================================================
+   7. 案主姓名照片預覽
+   ========================================================= */
+.client-name-photo-trigger {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1769aa;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.client-name-photo-trigger:hover,
+.client-name-photo-trigger:focus-visible {
+    color: #0d4777;
+}
+
+.client-photo-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 100;
+    display: grid;
+    width: 250px;
+    min-height: 150px;
+    align-content: center;
+    justify-items: center;
+    padding: 10px;
+    border: 1px solid #d8dee4;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s ease;
+}
+
+.client-name-photo-trigger:hover .client-photo-popover,
+.client-name-photo-trigger:focus-visible .client-photo-popover {
+    opacity: 1;
+    visibility: visible;
+}
+
+.client-photo-image {
+    display: block;
+    width: 230px;
+    height: 150px;
+    border-radius: 6px;
+    background: #f1f4f6;
+    object-fit: contain;
+}
+
+.client-photo-image[hidden],
+.client-photo-message[hidden] {
+    display: none;
+}
+
+.client-photo-message {
+    padding: 16px;
+    color: #64727b;
+    font-size: .9rem;
+}
+
+/* =========================================================
+   8. 登入與修改密碼頁面
+   ========================================================= */
+.login-page,
+.password-page {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    place-items: center;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.password-page {
+    padding: 32px 16px;
+}
+
+.login-card,
+.password-card {
+    width: min(100%, 420px);
+    padding: 36px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgb(15 23 42 / 8%);
+}
+
+.password-card {
+    width: min(100%, 460px);
+}
+
+.login-card h1,
+.password-header h1 {
+    margin: 0;
+    color: #0f172a;
+}
+
+.login-card h1 {
+    font-size: 28px;
+}
+
+.password-header h1 {
+    font-size: 30px;
+}
+
+.login-description,
+.password-description {
+    color: #64748b;
+}
+
+.login-description {
+    margin: 10px 0 26px;
+}
+
+.password-header {
+    margin-bottom: 28px;
+}
+
+.password-eyebrow {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.password-description {
+    margin: 10px 0 0;
+    line-height: 1.6;
+}
+
+.login-form,
+.password-form {
+    display: grid;
+    gap: 20px;
+}
+
+.login-field,
+.password-field {
+    display: grid;
+    gap: 8px;
+}
+
+.login-field label,
+.password-field label {
+    color: #334155;
+    font-weight: 600;
+}
+
+.login-field input,
+.password-field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+}
+
+.password-field input {
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.login-field input:focus,
+.password-field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgb(37 99 235 / 14%);
+}
+
+.password-field small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.login-button,
+.password-button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-button {
+    background: #2563eb;
+    color: #fff;
+}
+
+.login-button:hover {
+    background: #1d4ed8;
+}
+
+.password-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.password-button {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s, transform .2s;
+}
+
+.password-button:hover {
+    transform: translateY(-1px);
+}
+
+.password-button-primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+.password-button-primary:hover {
+    background: #1d4ed8;
+}
+
+.password-button-secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.password-button-secondary:hover {
+    background: #cbd5e1;
+}
+
+.login-error {
+    padding: 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.password-alert {
+    margin: 0 0 20px;
     padding: 12px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    line-height: 1.6;
+}
+
+.password-alert-error li + li {
+    margin-top: 4px;
+}
+
+/* =========================================================
+   9. 側欄個人資訊、設定與登出
+   ========================================================= */
+.sidebar-footer {
+    position: relative;
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+}
+
+.sidebar-settings {
+    position: relative;
+}
+
+.sidebar-settings-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    list-style: none;
+}
+
+.sidebar-settings-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar-settings-trigger::after {
+    color: #cbd5e1;
+    content: "+";
+}
+
+.sidebar-settings[open] > .sidebar-settings-trigger::after {
+    content: "−";
+}
+
+.sidebar-settings-panel {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 50;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 10px;
+    background: #1b2830;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+.sidebar-account-info {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.sidebar-account-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0 0 10px;
+}
+
+.sidebar-account-label,
+.sidebar-user-label,
+.sidebar-user-role {
+    color: #aebbc5;
+    font-size: 12px;
+}
+
+.sidebar-account-value {
+    color: #fff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-settings-link {
+    display: block;
+    margin-bottom: 10px;
+    color: #dbeafe;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.sidebar-settings-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.sidebar-logout-form {
+    margin: 0;
+}
+
+.sidebar-logout-button {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar-logout-button:hover {
+    background: rgba(255, 255, 255, .16);
+}
+
+/* 舊版側欄帳號樣式，供仍使用這些 class 的頁面沿用 */
+.sidebar-account {
+    margin: 18px 12px;
+    padding: 14px;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 7%);
+    color: #fff;
+}
+
+.sidebar-account-label,
+.sidebar-account-name,
+.sidebar-user-label,
+.sidebar-user-name,
+.sidebar-user-role {
+    display: block;
+}
+
+.sidebar-account-name,
+.sidebar-user-name {
+    overflow-wrap: anywhere;
+    color: #fff;
+    font-size: 16px;
+}
+
+.sidebar-account-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #bfdbfe;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.sidebar-account-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.sidebar-user {
+    margin-bottom: 12px;
+}
+
+.sidebar-user-role {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.sidebar-user-name {
+    margin: 5px 0;
+}
+
+.sidebar-account-role {
+    margin: 6px 0 14px;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.sidebar-setting-button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 10%);
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sidebar-setting-button:hover {
+    background: rgb(255 255 255 / 18%);
+}
+
+/* =========================================================
+   10. 案主管理系統首頁
+   ========================================================= */
+.sidebar nav .home-nav-current {
+    display: block;
+    padding: 12px 13px;
+    border-radius: 7px;
+    background-color: #3a535c;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-welcome {
+    margin: 18px 0 34px;
+    padding: 26px 30px;
+    border-left: 4px solid #2476cf;
+    border-radius: 9px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(26, 43, 52, .06);
+}
+
+.home-welcome h1 {
+    margin: 0 0 8px;
+    color: #172126;
+    font-size: 28px;
+}
+
+.home-welcome p {
+    margin: 0;
+    color: #68757b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.home-actions-section > h2 {
+    margin: 0 0 6px;
+    color: #172126;
+    font-size: 21px;
+}
+
+.home-actions-section > p {
+    margin: 0 0 18px;
+    color: #68757b;
+}
+
+.home-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-action {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 22px;
+    border: 1px solid #dce2e5;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #172126;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(26, 43, 52, .04);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.home-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(26, 43, 52, .10);
+}
+
+.home-action:focus-visible {
+    outline: 3px solid #2476cf;
+    outline-offset: 3px;
+}
+
+.home-action h3 {
+    margin: 0 0 9px;
+    font-size: 17px;
+}
+
+.home-action p {
+    margin: 0 0 18px;
+    color: #68757b;
+    line-height: 1.7;
+}
+
+.home-action span {
+    margin-top: auto;
+    color: #2476cf;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.home-action-add {
+    border-top: 4px solid #dc3545;
+}
+
+.home-action-add span {
+    color: #dc3545;
+}
+
+/* =========================================================
+   11. 送餐員、路線指派與地圖
+   ========================================================= */
+.delivery-route-page {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+.delivery-route-card {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #dfe3e8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(20, 35, 50, .06);
+}
+
+.delivery-route-table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+}
+
+.delivery-route-table th,
+.delivery-route-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e8eb;
+    text-align: left;
+}
+
+.delivery-route-table th {
+    background: #f1f4f7;
+}
+
+.delivery-route-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.delivery-route-form select {
+    min-width: 180px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid #cbd2d9;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+}
+
+.delivery-message-success {
+    color: #198754;
+}
+
+.delivery-staff-table {
+    background-color: #fff;
+}
+
+.delivery-route-map {
+    z-index: 1;
+    width: 100%;
+    height: 500px;
+    margin: 20px 0;
     border-radius: 8px;
 }
 
-.detail-alert-success {
-    border: 1px solid #86efac;
-    background: #f0fdf4;
-    color: #166534;
+.client-map-marker {
+    border: 0;
+    background: transparent;
 }
 
-.detail-alert-error {
-    border: 1px solid #fca5a5;
-    background: #fef2f2;
-    color: #991b1b;
+.client-map-marker span {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #1976d2;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 1px 5px #555;
+}
+
+/* 路線案主拖曳排序 */
+.sortable-client-row {
+    cursor: grab;
+}
+
+.sortable-client-row.dragging {
+    opacity: .45;
+}
+
+.drag-handle {
+    color: #666;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   12. 響應式版面
+   ========================================================= */
+@media (max-width: 800px) {
+    .delivery-route-card {
+        overflow-x: auto;
+    }
 }
 
 @media (max-width: 700px) {
+    .client-detail-page {
+        margin: 16px;
+        padding: 18px;
+    }
+
+    .client-detail-grid,
     .client-detail-form-grid {
         grid-template-columns: 1fr;
     }
@@ -1375,486 +1327,17 @@ body {
     }
 }
 
-/* 分頁設定區：每頁筆數和跳頁輸入框排列在同一列 */
-.client-pagination-toolbar {
-    margin: 18px 0 10px;
-}
-
-/* 控制項水平排列，畫面較窄時可自動換行 */
-.client-pagination-form {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end; /* 將這一列的控制項推到右側 */
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-/* 數字頁碼靠右排列 */
-.client-page-list {
-    display: flex;
-    justify-content: flex-end; /* 將頁碼按鈕推到右側 */
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin: 10px 0 0;
-    padding: 0;
-}
-
-/* 統一選單、輸入框和按鈕的外觀 */
-.client-pagination-form select,
-.client-pagination-form input[type="number"],
-.client-page-submit {
-    min-height: 38px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    padding: 7px 10px;
-    font-size: 15px;
-}
-
-/* 控制頁碼輸入框寬度 */
-.client-pagination-form input[type="number"] {
-    width: 78px;
-}
-
-/* 跳轉按鈕 */
-.client-page-submit {
-    color: #fff;
-    background: #2563eb;
-    border-color: #2563eb;
-    cursor: pointer;
-}
-
-/* 滑鼠移到跳轉按鈕時加深顏色 */
-.client-page-submit:hover {
-    background: #1d4ed8;
-}
-
-/* 數字頁碼排列 */
-.client-page-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin: 10px 0 0;
-    padding: 0;
-}
-
-/* 每一個頁碼按鈕 */
-.client-page-list a {
-    display: inline-flex;
-    min-width: 38px;
-    min-height: 38px;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    color: #2563eb;
-    background: #fff;
-    text-decoration: none;
-}
-
-/* 目前所在頁 */
-.client-page-list li.active a {
-    color: #fff;
-    background: #2563eb;
-    border-color: #2563eb;
-}
-
-/* 鍵盤操作時顯示焦點 */
-.client-page-list a:focus,
-.client-pagination-form select:focus,
-.client-pagination-form input:focus {
-    outline: 3px solid #bfdbfe;
-    outline-offset: 2px;
-}
-
-/* 列表標題靠左，新增按鈕靠右，整列位於表格上方 */
-.client-table-toolbar {
-    display: flex;
-    align-items: center;
-    
-    /* 將第一個項目推到左邊，最後一個項目推到右邊 */
-    justify-content: flex-end;
-
-    width: 100%;
-    margin: 12px 0 8px;
-}
-
-/* 移除標題預設外距，避免影響垂直對齊 */
-.client-table-toolbar h2 {
-    margin: 0;
-}
-
-/* 麵包屑整列的外觀 */
-.page-breadcrumb {
-    display: flex; /* 將路徑項目水平排列 */
-    align-items: center; /* 讓文字和分隔符垂直置中 */
-    flex-wrap: wrap; /* 空間不足時允許換行 */
-    gap: 8px; /* 路徑項目之間留出間距 */
-    margin: 0 0 12px; /* 與下方標題保留 12px 距離 */
-    color: #6b7280; /* 設定一般路徑文字顏色 */
-    font-size: 14px; /* 設定路徑文字大小 */
-}
-
-/* 可點擊的路徑連結 */
-.page-breadcrumb a {
-    color: #2563eb; /* 使用藍色提示這段文字可以點擊 */
-    text-decoration: none; /* 平時不顯示底線 */
-}
-
-/* 滑鼠移到連結上時顯示底線 */
-.page-breadcrumb a:hover {
-    text-decoration: underline; /* 提示使用者目前指向可點擊連結 */
-}
-
-/* 目前所在頁面的文字 */
-.page-breadcrumb [aria-current="page"] {
-    color: #374151; /* 讓目前頁面的文字顏色較深 */
-    font-weight: 600; /* 加粗目前頁面，方便辨認 */
-}
-
-/* 大於符號分隔線 */
-.page-breadcrumb-separator {
-    color: #9ca3af; /* 讓分隔符比連結顏色淡 */
-}
-
-/* 固定麵包屑、頁面標題、搜尋列與列表工具列 */
-.client-sticky-top {
-    position: sticky; /* 捲動時固定位置 與TOP搭配 */
-    top: 0; /* 貼齊畫面上緣 */
-    z-index: 30; /* 顯示在表格上方 */
-    background-color: #f5f6f8; /* 遮住後方捲動的內容 */
-}
-
-/* 列表標題靠左，新增按鈕靠右 */
-.client-list-heading {
-    display: flex; /* 水平排列標題和按鈕 */
-    align-items: center; /* 垂直置中 */
-    justify-content: space-between; /* 分別靠左、靠右 */
-    gap: 12px; /* 保留間距 */
-}
-
-/* 避免標題被擠窄換行 */
-.client-list-heading h2 {
-    margin: 0; /* 移除標題預設外距 */
-    white-space: nowrap; /* 保持標題在同一行 */
-}
-
-/* 表格表頭固定在上方工具列下方 */
-.client-table thead th {
-    position: sticky; /* 捲動時固定表頭 */
-    top: var(--client-sticky-top-height, 0px); /* 使用上方區塊的實際高度 */
-    z-index: 20; /* 顯示在資料列上方 */
-    background-color: #e9ecef; /* 保留表頭底色 */
-}
-
-/* ==============================
-   案主管理系統首頁：桌面版樣式
-   ============================== */
-
-/* 標示左側選單目前位於首頁 */
-.sidebar nav .home-nav-current {
-    display: block; /* 讓首頁連結佔滿選單寬度 */
-    padding: 12px 13px; /* 設定連結內距 */
-    border-radius: 7px; /* 圓角與側欄其他連結一致 */
-    background-color: #3a535c; /* 使用較亮的深色表示目前頁面 */
-    color: #ffffff; /* 讓文字在深色背景上清楚顯示 */
-    font-weight: 700; /* 加粗目前頁面的文字 */
-    text-decoration: none; /* 移除超連結底線 */
-}
-
-/* 首頁歡迎區塊 */
-.home-welcome {
-    margin: 18px 0 34px; /* 設定與上下區塊的距離 */
-    padding: 26px 30px; /* 增加白色區塊內部留白 */
-    border-left: 4px solid #2476cf; /* 用藍色線條標示歡迎區 */
-    border-radius: 9px; /* 設定區塊圓角 */
-    background-color: #ffffff; /* 使用白色背景 */
-    box-shadow: 0 2px 8px rgba(26, 43, 52, 0.06); /* 加上淡淡陰影，區分背景 */
-}
-
-/* 歡迎標題 */
-.home-welcome h1 {
-    margin: 0 0 8px; /* 移除標題上方空白，保留標題與說明間距 */
-    color: #172126; /* 設定標題文字顏色 */
-    font-size: 28px; /* 放大首頁問候語 */
-}
-
-/* 歡迎區塊的說明文字 */
-.home-welcome p {
-    margin: 0; /* 移除段落預設外距 */
-    color: #68757b; /* 使用較柔和的文字顏色 */
-    font-size: 15px; /* 設定說明文字大小 */
-    line-height: 1.7; /* 增加行距，方便閱讀 */
-}
-
-/* 常用功能區標題 */
-.home-actions-section > h2 {
-    margin: 0 0 6px; /* 設定標題下方間距 */
-    color: #172126; /* 設定標題文字顏色 */
-    font-size: 21px; /* 突顯區塊標題 */
-}
-
-/* 常用功能區說明 */
-.home-actions-section > p {
-    margin: 0 0 18px; /* 與下方功能項目保持距離 */
-    color: #68757b; /* 使用次要文字顏色 */
-}
-
-/* 將三個常用功能排成同一列 */
-.home-actions {
-    display: grid; /* 使用網格排列 */
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 平均分成三欄 */
-    gap: 18px; /* 設定功能項目之間的間距 */
-}
-
-/* 常用功能項目的外觀 */
-.home-action {
-    display: flex; /* 讓內容可以直向排列 */
-    flex-direction: column; /* 標題、說明和連結由上往下排列 */
-    min-height: 190px; /* 讓三個功能項目高度一致 */
-    padding: 22px; /* 增加項目內部留白 */
-    border: 1px solid #dce2e5; /* 加上淡色邊框 */
-    border-radius: 9px; /* 設定項目圓角 */
-    background-color: #ffffff; /* 使用白色背景 */
-    color: #172126; /* 設定項目文字顏色 */
-    text-decoration: none; /* 移除超連結底線 */
-    box-shadow: 0 2px 8px rgba(26, 43, 52, 0.04); /* 加上輕微陰影 */
-    transition: transform 0.15s ease, box-shadow 0.15s ease; /* 讓滑過效果平順 */
-}
-
-/* 滑鼠移到功能項目時稍微浮起 */
-.home-action:hover {
-    transform: translateY(-2px); /* 向上移動兩個像素 */
-    box-shadow: 0 5px 14px rgba(26, 43, 52, 0.10); /* 加強陰影表示可點擊 */
-}
-
-/* 鍵盤選取功能項目時顯示清楚的外框 */
-.home-action:focus-visible {
-    outline: 3px solid #2476cf; /* 顯示鍵盤焦點 */
-    outline-offset: 3px; /* 讓外框與項目保持距離 */
-}
-
-/* 功能項目的名稱 */
-.home-action h3 {
-    margin: 0 0 9px; /* 設定名稱和說明的間距 */
-    font-size: 17px; /* 突顯功能名稱 */
-}
-
-/* 功能項目的說明文字 */
-.home-action p {
-    margin: 0 0 18px; /* 與下方連結保持距離 */
-    color: #68757b; /* 使用次要文字顏色 */
-    line-height: 1.7; /* 增加行距 */
-}
-
-/* 功能項目下方的前往連結文字 */
-.home-action span {
-    margin-top: auto; /* 將連結推到項目底部 */
-    color: #2476cf; /* 使用藍色表示一般功能連結 */
-    font-size: 14px; /* 設定連結文字大小 */
-    font-weight: 700; /* 加粗連結文字 */
-}
-
-/* 新增案主功能使用紅色，與原本的新增按鈕顏色一致 */
-.home-action-add {
-    border-top: 4px solid #dc3545; /* 在卡片上方加紅色識別線 */
-}
-
-/* 新增案主的前往連結也使用紅色 */
-.home-action-add span {
-    color: #dc3545; /* 讓新增功能的連結與紅色識別線一致 */
-}
-
-/* 路線指派頁的主要版面 */
-.delivery-route-page {
-    max-width: 1100px;
-    margin: 32px auto;
-    padding: 0 24px;
-}
-
-/* 路線清單卡片 */
-.delivery-route-card {
-    margin-top: 24px;
-    padding: 24px;
-    background: #ffffff;
-    border: 1px solid #dfe3e8;
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(20, 35, 50, 0.06);
-}
-
-/* 路線表格 */
-.delivery-route-table {
-    width: 100%;
-    margin-top: 16px;
-    border-collapse: collapse;
-}
-
-/* 表格標題與內容儲存格 */
-.delivery-route-table th,
-.delivery-route-table td {
-    padding: 12px 14px;
-    border-bottom: 1px solid #e5e8eb;
-    text-align: left;
-}
-
-/* 表格標題列底色 */
-.delivery-route-table th {
-    background: #f1f4f7;
-}
-
-/* 指派表單中的下拉選單與按鈕並排 */
-.delivery-route-form {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-/* 下拉選單樣式 */
-.delivery-route-form select {
-    min-height: 40px;
-    min-width: 180px;
-    padding: 6px 10px;
-    border: 1px solid #cbd2d9;
-    border-radius: 8px;
-    background: #ffffff;
-    font-size: 15px;
-}
-
-/* 錯誤訊息 */
-.delivery-message-error {
-    margin-top: 16px;
-    padding: 12px 16px;
-    color: #9e2727;
-    background: #fff0f0;
-    border-radius: 8px;
-}
-
-/* 螢幕較窄時允許表格橫向捲動 */
-@media (max-width: 800px) {
-    .delivery-route-card {
-        overflow-x: auto;
+@media (max-width: 480px) {
+    .password-card,
+    .login-card {
+        padding: 26px 20px;
     }
-}
 
-/* 讓送餐員頁面的標題和新增按鈕水平排列 */
-.staff-page-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 24px;
-}
+    .password-header h1 {
+        font-size: 26px;
+    }
 
-/* 避免標題在窄空間被拆成兩行 */
-.staff-page-heading h1 {
-    margin: 0;
-    white-space: nowrap;
-}
-
-/* 列表標題靠左，新增按鈕靠右 */
-.staff-list-heading {
-    display: flex; /* 水平排列標題和按鈕 */
-    align-items: center; /* 垂直置中 */
-    justify-content: space-between; /* 分別靠左、靠右 */
-    gap: 12px; /* 保留間距 */
-}
-
-/* 避免標題被擠窄換行 */
-.staff-list-heading h2 {
-    margin: 0; /* 移除標題預設外距 */
-    white-space: nowrap; /* 保持標題在同一行 */
-}
-
-/* 標題和新增按鈕共用同一列 */
-.delivery-staff-list-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 24px 0 16px;
-}
-
-/* 標題保留文字所需寬度，不要被擠成直排 */
-.delivery-staff-list-heading h2 {
-    flex: 0 0 auto;
-    width: auto;
-    margin: 0;
-    white-space: nowrap;
-}
-
-/* 按鈕容器只占按鈕本身需要的寬度，避免把按鈕擠出標題列 */
-.delivery-staff-toolbar {
-    display: flex; /* 讓容器內按鈕使用彈性排版 */
-    flex: 0 0 auto; /* 不縮小按鈕容器 */
-    align-items: center; /* 按鈕垂直置中 */
-    justify-content: flex-end; /* 按鈕靠容器右側 */
-    width: auto; /* 不沿用舊規則的 100% 寬度 */
-    margin: 0; /* 移除舊規則上下外距 */
-}
-
-/* 送餐員資料表格基本樣式 */
-.delivery-staff-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #fff;
-}
-
-/* 表格標題與資料格共用邊框、間距 */
-.delivery-staff-table th,
-.delivery-staff-table td {
-    padding: 12px;
-    border: 1px solid #ccc;
-    text-align: left;
-}
-
-/* 表格標題列底色 */
-.delivery-staff-table thead th {
-    background-color: #e9ecef;
-}
-
-/* 路線案主地圖容器 */
-.delivery-route-map {
-    width: 100%;
-    height: 500px;
-    margin: 20px 0;
-    border-radius: 8px;
-    z-index: 1;
-}
-
-/* Leaflet 地圖上的送餐順序錨點 */
-.client-map-marker {
-    background: transparent;
-    border: 0;
-}
-
-.client-map-marker span {
-    display: flex;
-    width: 30px;
-    height: 30px;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-    background: #1976d2;
-    color: #ffffff;
-    font-weight: bold;
-    box-shadow: 0 1px 5px #555555;
-}
-
-/* 路線案主拖曳排序 */
-.sortable-client-row {
-    cursor: grab;
-}
-
-.sortable-client-row.dragging {
-    opacity: 0.45;
-}
-
-.drag-handle {
-    color: #666666;
-    white-space: nowrap;
+    .password-actions > * {
+        flex: 1;
+    }
 }

@@ -525,6 +525,7 @@ class DeliveryStaffController extends Controller
         $smarty->assign('deliveryRoutesUrl', base_url('delivery-routes'));
         $smarty->assign('changePasswordUrl', base_url('change-password'));
         $smarty->assign('logoutUrl', base_url('logout'));
+        $smarty->assign('routePlannerUrl', base_url('route-planner'));
 
         // 取得登入帳號；沒有帳號時顯示提示文字
         $currentUsername = session()->get('username') ?? '未取得帳號';
