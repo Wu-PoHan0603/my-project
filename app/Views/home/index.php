@@ -162,7 +162,6 @@ $otherCards = [
                     <h2 id="client-tools-title">案主管理</h2>
                     <p>案主名單與基本資料</p>
                 </div>
-                <a href="<?= base_url('clients') ?>" class="home-section-link">查看全部</a>
             </div>
             <div class="home-feature-grid">
                 <?php foreach ($clientCards as $card): ?>
