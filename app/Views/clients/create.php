@@ -25,7 +25,7 @@ $canManageClients = in_array(
 );
 
 // 取得 Controller 傳回的驗證錯誤
-$errors = session()->getFlashdata('error') ?? [];
+$errors = session()->getFlashdata('errors') ?? [];
 
 // 確認錯誤資料是陣列，避免 foreach 發生錯誤
 $errors = is_array($errors) ? $errors : [];

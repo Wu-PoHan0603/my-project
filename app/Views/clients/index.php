@@ -1,11 +1,10 @@
 <?php
 /**
- * 案主列表頁。
- * ClientController::index() 傳入：$clients、$keyword、$pager、$pageSize、
- * $pageSizeOptions、$currentPage、$pageCount。
-* @var array $clients
+ * 案主列表頁，由 ClientController::index() 傳入資料。
+ *
+ * @var array<int, array<string, mixed>> $clients
  * @var string $keyword
- * @var \CodeIgniter\Pager\PagerRenderer $pager
+ * @var \CodeIgniter\Pager\Pager $pager
  * @var int $pageSize
  * @var int[] $pageSizeOptions
  * @var int $currentPage

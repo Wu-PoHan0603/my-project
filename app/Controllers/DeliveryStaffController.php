@@ -77,6 +77,49 @@ class DeliveryStaffController extends Controller
             ->setBody($html);
     }
 
+    // 顯示指定送餐員的詳細資料
+    public function detail(int $id)
+    {
+        $staffModel = new DeliveryStaffModel();
+
+        // 同時查詢送餐員資料、APP 帳號與負責餐線
+        $staff = $staffModel
+            ->select(
+                'delivery_staff.*,
+                users.username AS app_account,
+                GROUP_CONCAT(
+                    delivery_routes.route_no
+                    ORDER BY delivery_routes.route_no
+                    SEPARATOR ", "
+                ) AS route_numbers'
+            )
+            ->join(
+                'users',
+                'users.id = delivery_staff.user_id',
+                'left'
+            )
+            ->join(
+                'delivery_routes',
+                'delivery_routes.delivery_staff_id = delivery_staff.id',
+                'left'
+            )
+            ->where('delivery_staff.id', $id)
+            ->groupBy('delivery_staff.id')
+            ->first();
+
+        // 找不到送餐員時顯示 404
+        if ($staff === null) {
+            throw PageNotFoundException::forPageNotFound(
+                '找不到指定送餐員'
+            );
+        }
+
+        // 載入 app/Views/delivery_staffs/details.php
+        return view('delivery_staffs/details', [
+            'staff' => $staff,
+        ]);
+    }
+
     // 顯示獨立的新增送餐員頁面
     public function create()
     {

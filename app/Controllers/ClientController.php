@@ -330,7 +330,7 @@ class ClientController extends BaseController
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('error', $this->validator->getErrors());
+                ->with('errors', $this->validator->getErrors());
         }
 
         //只取出通過驗證的欄位資料
@@ -382,120 +382,77 @@ class ClientController extends BaseController
 
     // 接收表單網址中的案主編號
     // 例如 POST /clients/update/2，$id 就是 2
+    // 更新指定案主的基本資料。
     public function update(int $id)
     {
-        //接收修改表單送來的資料，並移除文字前後的空白
+        $clientModel = new ClientModel();
+        $client = $clientModel->find($id);
+    
+        // 先確認資料存在，避免無效的更新請求。
+        if ($client === null) {
+            return redirect()
+                ->to('/clients')
+                ->with('error', '找不到指定的案主資料。');
+        }
+    
+        // 收集並整理表單欄位。
         $data = [
             'ct_name' => trim((string) $this->request->getPost('ct_name')),
+            'city' => trim((string) $this->request->getPost('city')),
             'ct_addr' => trim((string) $this->request->getPost('ct_addr')),
             'route_no' => trim((string) $this->request->getPost('route_no')),
         ];
-
-        //驗證規則：三個欄位都必填，路線編號必須是整數
+    
+        // 伺服器端驗證欄位，避免只依賴瀏覽器的 required 屬性。
         $rules = [
-            'ct_name' => 'required',
-            'ct_addr' => 'required',
-            'route_no' => 'required|integer',
+            'ct_name' => 'required|min_length[2]|max_length[100]',
+            'city' => 'required|max_length[30]',
+            'ct_addr' => 'required|max_length[255]',
+            'route_no' => 'required|is_natural_no_zero',
         ];
-
-        //每條驗證規則對應的自訂錯誤訊息
+    
         $messages = [
             'ct_name' => [
                 'required' => '請輸入案主姓名。',
+                'min_length' => '案主姓名至少需要 2 個字。',
+                'max_length' => '案主姓名不可超過 100 個字。',
+            ],
+            'city' => [
+                'required' => '請選擇縣市。',
+                'max_length' => '縣市名稱不可超過 30 個字。',
             ],
             'ct_addr' => [
                 'required' => '請輸入案主地址。',
+                'max_length' => '案主地址不可超過 255 個字。',
             ],
             'route_no' => [
                 'required' => '請輸入路線編號。',
-                'integer' => '路線編號必須是整數。',
+                'is_natural_no_zero' => '路線編號必須是大於 0 的整數。',
             ],
         ];
-
-        //驗證失敗時回到修改頁，保留使用者輸入並顯示錯誤
+    
         if (! $this->validateData($data, $rules, $messages)) {
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('error', $this->validator->getErrors());
+                ->with('errors', $this->validator->getErrors());
         }
-
-        // 建立 Model，準備操作 clients 資料表
-        $clientModel = new ClientModel();
-
-        // 先確認這筆資料確實存在
-        $client = $clientModel->find($id);
-
-        // 如果找不到資料，就停止更新
-        if ($client === null) {
-            return redirect()
-                ->to('/clients')
-                ->with('error', '找不到指定的案主資料');
-        }
-
-        // 取得表單欄位
-        // (string) 避免 null 直接傳入 trim()
-        // trim() 會移除文字前後的空白
-        $ctName = trim(
-            (string) $this->request->getPost('ct_name')
-        );
-
-        $city = trim(
-            (string) $this->request->getPost('city')
-        );
-
-        $ctAddress = trim(
-            (string) $this->request->getPost('ct_addr')
-        );
-
-        $routeNo = trim(
-            (string) $this->request->getPost('route_no')
-        );
-
-        // 只要有一個欄位空白，就停止更新
-        // 避免空字串覆蓋資料庫原本的資料
-        if (
-            $ctName === ''
-            || $city === ''
-            || $ctAddress === ''
-            || $routeNo === ''
-        ) {
+    
+        $validatedData = $this->validator->getValidated();
+        $validatedData['route_no'] = (int) $validatedData['route_no'];
+    
+        if (! $clientModel->update($id, $validatedData)) {
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('error', '姓名、縣市、地址及路線編號都不能空白');
+                ->with('error', '案主資料更新失敗，請稍後再試。');
         }
-
-        // 驗證路線編號是否為整數格式
-        // 驗證失敗時，filter_var() 會回傳 false
-        if (filter_var($routeNo, FILTER_VALIDATE_INT) === false) {
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('error', '路線編號必須是整數');
-        }
-
-        // 整理要更新到資料庫的內容
-        // 使用已經整理、驗證過的變數
-        $data = [
-            'ct_name'    => $ctName,
-            'city' => $city,
-            'ct_addr' => $ctAddress,
-            'route_no'   => (int) $routeNo,
-        ];
-
-        // 更新主鍵等於 $id 的資料
-        // 第一個參數：要修改哪一筆
-        // 第二個參數：要修改成什麼內容
-        $clientModel->update($id, $data);
-
-        // 更新完成後回到案主列表
+    
         return redirect()
             ->to('/clients')
-            ->with('success', '案主資料修改成功');
+            ->with('success', '案主資料修改成功。');
     }
 
-    // 接收 Route 傳進來的案主編號
     public function delete(int $id)
     {
         //建立ClientModel物件
