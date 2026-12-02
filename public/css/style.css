@@ -112,38 +112,36 @@ body {
     color: var(--warm-orange);
 }
 
-.sidebar-menu-group > summary {
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.care-sidebar nav a { margin-bottom: 0; }
+.sidebar-client-group > summary {
     padding: 10px 12px;
     border-radius: 4px;
-    color: #fff;
     cursor: pointer;
-    list-style: none;
 }
+.sidebar-client-group > summary:hover { background: var(--sidebar-hover); }
+.care-sidebar .sidebar-client-group > a { margin: 4px 0 0 16px; }
+.care-sidebar :focus-visible { outline: 2px solid var(--mint-green); outline-offset: 2px; }
 
-.sidebar-menu-group > summary::-webkit-details-marker {
-    display: none;
-}
-
-.sidebar-menu-group > summary::after {
-    float: right;
-    content: "+";
-}
-
-.sidebar-menu-group[open] > summary::after {
-    content: "−";
-}
-
-.sidebar-menu-group > summary:hover {
-    background-color: var(--sidebar-hover);
-}
-
-.sidebar-submenu {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 4px 0 0 14px;
-    padding-left: 10px;
-    border-left: 1px solid rgba(255, 255, 255, .28);
+@media (max-width: 760px) {
+    .layout:has(> .care-sidebar) { flex-direction: column; }
+    .layout > .care-sidebar {
+        position: relative;
+        flex: none;
+        height: auto;
+        min-height: 0;
+        width: 100%;
+        padding: 16px 20px;
+    }
+    .care-sidebar h2 { margin-bottom: 12px; }
+    .care-sidebar nav { flex-direction: row; flex-wrap: wrap; }
+    .layout > .care-sidebar .sidebar-footer { margin-top: 12px; }
 }
 
 /* =========================================================
@@ -1289,6 +1287,10 @@ body {
 @media (max-width: 700px) {
     .login-layout {
         grid-template-columns: 1fr;
+    }
+
+    .login-panel {
+        grid-row: 1;
     }
 
     .login-brand {
@@ -2641,4 +2643,156 @@ body {
         outline: 3px solid var(--mint-green);
         outline-offset: 3px;
     }
+}
+
+/* 送餐員修改頁：餐線勾選區 */
+.delivery-route-choice {
+    margin: 24px 0 0;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.delivery-route-choice legend {
+    padding: 0 8px;
+    color: var(--deep-sea-blue);
+    font-weight: 700;
+}
+
+.delivery-route-help,
+.delivery-route-empty {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+}
+
+.delivery-route-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.delivery-route-checkbox {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-soft);
+    cursor: pointer;
+}
+
+.delivery-route-checkbox:hover {
+    border-color: var(--mint-green);
+    background: var(--mint-tint);
+}
+
+.delivery-route-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand-green);
+}
+
+.delivery-route-checkbox span {
+    color: var(--deep-sea-blue);
+    font-weight: 600;
+}
+
+/* 送餐員啟用狀態：自訂開關 */
+.client-detail-form-field .staff-status-toggle {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* 隱藏原生方框，但保留鍵盤與螢幕閱讀器操作 */
+.client-detail-form-field input.staff-switch-input {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+}
+
+/* 開關軌道與狀態文字 */
+.client-detail-form-field .staff-switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.staff-switch-track {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    background: #94a3b8;
+    transition: background-color .2s ease;
+}
+
+.staff-switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+    transition: transform .2s ease;
+}
+
+.staff-switch-text {
+    min-width: 34px;
+    color: var(--deep-sea-blue);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.staff-switch-on {
+    display: none;
+}
+
+.staff-switch-off {
+    display: inline;
+}
+
+/* 勾選後切換為啟用狀態 */
+.client-detail-form-field input.staff-switch-input:checked
+    + .staff-switch-label .staff-switch-track {
+    background: var(--brand-green);
+}
+
+.client-detail-form-field input.staff-switch-input:checked
+    + .staff-switch-label .staff-switch-knob {
+    transform: translateX(22px);
+}
+
+.client-detail-form-field input.staff-switch-input:checked
+    + .staff-switch-label .staff-switch-on {
+    display: inline;
+}
+
+.client-detail-form-field input.staff-switch-input:checked
+    + .staff-switch-label .staff-switch-off {
+    display: none;
+}
+
+/* 使用鍵盤切換時顯示焦點 */
+.client-detail-form-field input.staff-switch-input:focus-visible
+    + .staff-switch-label .staff-switch-track {
+    outline: 3px solid var(--mint-green);
+    outline-offset: 3px;
 }

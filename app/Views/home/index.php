@@ -49,32 +49,22 @@ $deliveryCards = [
 if ($canManage) {
     $deliveryCards[] = [
         'icon' => '圖',
-        'title' => '地圖總覽',
-        'description' => '依縣市與餐線查看案主位置及配送路線。',
-        'url' => base_url('route-planner'),
-        'action' => '開啟地圖總覽',
+        'title' => '即時地圖',
+        'description' => '查看配送中的位置與停靠狀態。',
+        'url' => site_url('operations/map'),
+        'action' => '開啟即時地圖',
         'class' => 'home-card-map',
     ];
     $deliveryCards[] = [
         'icon' => '線',
-        'title' => '路線指派',
-        'description' => '管理送餐員負責的路線。',
-        'url' => base_url('delivery-routes'),
-        'action' => '管理路線指派',
+        'title' => '配送任務',
+        'description' => '指派並追蹤每日配送任務。',
+        'url' => site_url('operations'),
+        'action' => '開啟配送任務',
         'class' => 'home-card-route',
     ];
 }
 
-$otherCards = [
-    [
-        'icon' => '回',
-        'title' => '資源回收桶',
-        'description' => '查看已移除的案主資料，並依權限進行還原。',
-        'url' => base_url('clients/trash'),
-        'action' => '查看回收桶',
-        'class' => 'home-card-trash',
-    ],
-];
 ?>
 <!DOCTYPE html>
 <html lang="zh-TW">
@@ -86,66 +76,10 @@ $otherCards = [
 </head>
 <body>
 <div class="layout home-layout">
-    <aside class="sidebar">
-        <h2>暖途 CareRoute</h2>
-        <nav aria-label="主要導覽">
-            <a class="home-nav-current" href="<?= base_url('/') ?>" aria-current="page">首頁</a>
-
-            <details class="sidebar-menu-group">
-                <summary>案主管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="<?= base_url('clients') ?>">案主資料</a>
-                    <?php if ($canManage): ?>
-                        <a href="<?= base_url('clients/create') ?>">新增案主</a>
-                    <?php endif; ?>
-                    <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
-                </div>
-            </details>
-
-            <details class="sidebar-menu-group">
-                <summary>送餐員管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-                    <?php if ($canManage): ?>
-                        <a href="<?= base_url('delivery-routes') ?>">路線指派</a>
-                        <a href="<?= base_url('route-planner') ?>">地圖總覽</a>
-                    <?php endif; ?>
-                </div>
-            </details>
-        </nav>
-
-        <div class="sidebar-footer">
-            <details class="sidebar-settings">
-                <summary class="sidebar-settings-trigger">個人設定</summary>
-                <div class="sidebar-settings-panel">
-                    <div class="sidebar-account-info">
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">登入帳號</span>
-                            <strong class="sidebar-account-value"><?= esc($username) ?></strong>
-                        </p>
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">顯示名稱</span>
-                            <strong class="sidebar-account-value"><?= esc($displayName) ?></strong>
-                        </p>
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">角色</span>
-                            <strong class="sidebar-account-value"><?= esc($roleLabel) ?></strong>
-                        </p>
-                    </div>
-                    <a href="<?= base_url('change-password') ?>" class="sidebar-settings-link">更新密碼</a>
-                    <form action="<?= base_url('logout') ?>" method="post" class="sidebar-logout-form">
-                        <?= csrf_field() ?>
-                        <button type="submit" class="sidebar-logout-button">登出</button>
-                    </form>
-                </div>
-            </details>
-        </div>
-    </aside>
+    <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
     <main class="content home-dashboard">
-        <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-            <span aria-current="page">首頁</span>
-        </nav>
+        <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
         <section class="home-welcome">
             <div>
@@ -186,27 +120,6 @@ $otherCards = [
             </div>
             <div class="home-feature-grid">
                 <?php foreach ($deliveryCards as $card): ?>
-                    <a class="home-feature-card <?= esc($card['class'], 'attr') ?>" href="<?= esc($card['url'], 'attr') ?>">
-                        <span class="home-feature-icon" aria-hidden="true"><?= esc($card['icon']) ?></span>
-                        <span class="home-feature-card-copy">
-                            <strong><?= esc($card['title']) ?></strong>
-                            <span><?= esc($card['description']) ?></span>
-                        </span>
-                        <span class="home-feature-action"><?= esc($card['action']) ?> <span aria-hidden="true">→</span></span>
-                    </a>
-                <?php endforeach; ?>
-            </div>
-        </section>
-
-        <section class="home-feature-section" aria-labelledby="other-tools-title">
-            <div class="home-section-heading">
-                <div>
-                    <h2 id="other-tools-title">其他功能</h2>
-                    <p>資料還原與個人帳號設定</p>
-                </div>
-            </div>
-            <div class="home-feature-grid home-feature-grid-compact">
-                <?php foreach ($otherCards as $card): ?>
                     <a class="home-feature-card <?= esc($card['class'], 'attr') ?>" href="<?= esc($card['url'], 'attr') ?>">
                         <span class="home-feature-icon" aria-hidden="true"><?= esc($card['icon']) ?></span>
                         <span class="home-feature-card-copy">

@@ -15,6 +15,8 @@ class DeliveryStaffModel extends Model
 
     // 查詢結果以陣列形式回傳
     protected $returnType = 'array';
+    protected $useSoftDeletes = true;
+    protected $deletedField = 'deleted_at';
 
     // 允許新增或修改的欄位
     protected $allowedFields = [
@@ -27,6 +29,14 @@ class DeliveryStaffModel extends Model
         'hire_date',
         'is_active',
     ];
+
+    public function activeCouriers(): \CodeIgniter\Database\BaseBuilder
+    {
+        return $this->db->table('delivery_staff s')
+            ->select('s.id, s.staff_name')
+            ->join('users u', 'u.id = s.user_id')
+            ->where(['s.is_active' => 1, 's.deleted_at' => null, 'u.role' => 'courier']);
+    }
 
     // 新增或修改時自動更新時間欄位
     protected $useTimestamps = true;

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         if (rememberedUsername && usernameInput && rememberCheckbox) {
-            usernameInput.value = rememberedUsername;
+            if (!usernameInput.value) usernameInput.value = rememberedUsername;
             rememberCheckbox.checked = true;
         }
     } catch (error) {

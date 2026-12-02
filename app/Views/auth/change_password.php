@@ -12,6 +12,7 @@
 <body class="password-page">
     <main class="password-card">
         <header class="password-header">
+            <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
             <p class="password-eyebrow">帳號安全</p>
             <h1>修改密碼</h1>
             <p class="password-description">請輸入目前密碼，再設定新的登入密碼。</p>

@@ -41,82 +41,12 @@ $formatTaipeiTime = static function ($value): string {
 <body>
 <div class="layout">
     <!-- 系統共用側邊導覽 -->
-    <aside class="sidebar">
-        <h2>暖途 CareRoute</h2>
-
-        <nav aria-label="主要導覽">
-            <a href="<?= base_url('/') ?>">首頁</a>
-
-            <details class="sidebar-menu-group" open>
-                <summary>案主管理</summary>
-                <div class="sidebar-submenu">
-                    <a class="active" aria-current="page" href="<?= base_url('clients') ?>">案主資料</a>
-                </div>
-            </details>
-
-            <details class="sidebar-menu-group">
-                <summary>送餐員管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-                </div>
-            </details>
-
-            <?php if ($canManageClients): ?>
-                <a href="<?= base_url('route-planner') ?>">地圖總覽</a>
-            <?php endif; ?>
-            <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
-        </nav>
-
-        <?php
-        $currentUsername = session()->get('username') ?? '未取得帳號';
-        $currentDisplayName = session()->get('display_name') ?: $currentUsername;
-        $roleLabels = [
-            'admin' => '系統管理員',
-            'staff' => '工作人員',
-            'viewer' => '唯讀使用者',
-        ];
-        $currentRoleLabel = $roleLabels[session()->get('role') ?? ''] ?? '未設定角色';
-        ?>
-
-        <div class="sidebar-footer">
-            <details class="sidebar-settings">
-                <summary class="sidebar-settings-trigger">個人設定</summary>
-                <div class="sidebar-settings-panel">
-                    <div class="sidebar-account-info">
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">登入帳號</span>
-                            <strong class="sidebar-account-value"><?= esc($currentUsername) ?></strong>
-                        </p>
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">顯示名稱</span>
-                            <strong class="sidebar-account-value"><?= esc($currentDisplayName) ?></strong>
-                        </p>
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">角色</span>
-                            <strong class="sidebar-account-value"><?= esc($currentRoleLabel) ?></strong>
-                        </p>
-                    </div>
-
-                    <a class="sidebar-settings-link" href="<?= base_url('change-password') ?>">更新密碼</a>
-                    <form action="<?= base_url('logout') ?>" method="post" class="sidebar-logout-form">
-                        <?= csrf_field() ?>
-                        <button type="submit" class="sidebar-logout-button">登出</button>
-                    </form>
-                </div>
-            </details>
-        </div>
-    </aside>
+    <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
     <!-- 案主列表主要內容 -->
     <main class="content client-index-page">
         <div class="client-sticky-top">
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="<?= base_url('/') ?>">首頁</a>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <span>案主管理</span>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <span aria-current="page">案主資料</span>
-            </nav>
+            <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
             <div class="client-page-heading">
                 <div>
@@ -149,13 +79,13 @@ $formatTaipeiTime = static function ($value): string {
                     <h2>案主名單</h2>
                     <p>可由姓名、縣市或地址快速搜尋。</p>
                 </div>
-                <?php if ($canManageClients): ?>
-                    <div class="client-table-toolbar">
+                <div class="client-table-toolbar">
+                    <?php if ($canManageClients): ?>
                         <a href="<?= base_url('clients/import') ?>" class="btn btn-secondary">匯入 Excel</a>
                         <a href="<?= base_url('clients/export') ?>" class="btn btn-secondary">匯出 Excel</a>
                         <a href="<?= base_url('clients/create') ?>" class="btn btn-primary">新增案主</a>
-                    </div>
-                <?php endif; ?>
+                    <?php endif; ?>
+                </div>
             </section>
         </div>
 

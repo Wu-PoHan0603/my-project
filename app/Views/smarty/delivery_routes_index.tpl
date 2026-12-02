@@ -16,121 +16,17 @@
     <div class="layout">
 
         {* 左側系統導覽欄 *}
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
-
-            {* 系統主要導覽選單 *}
-            <nav aria-label="主要導覽">
-                {* 前往首頁 *}
-                <a href="{$homeUrl}">首頁</a>
-
-                {* 案主管理選單 *}
-                <details class="sidebar-menu-group">
-                    <summary>案主管理</summary>
-
-                    <div class="sidebar-submenu">
-                        <a href="{$clientListUrl}">案主資料</a>
-                    </div>
-                </details>
-
-                {* 送餐員管理選單；目前頁面預設展開 *}
-                <details class="sidebar-menu-group" open>
-                    <summary>送餐員管理</summary>
-
-                    <div class="sidebar-submenu">
-                        <a href="{$staffListUrl}">送餐員資料</a>
-                    </div>
-                </details>
-
-                {* 前往資源回收桶 *}
-                <a href="{$trashUrl}">資源回收桶</a>
-            </nav>
-
-            {* 側欄底部的個人設定區 *}
-            <div class="sidebar-footer">
-                <details class="sidebar-settings">
-                    <summary class="sidebar-settings-trigger">
-                        個人設定
-                    </summary>
-
-                    <div class="sidebar-settings-panel">
-                        {* 顯示登入者資訊 *}
-                        <div class="sidebar-account-info">
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">登入帳號</span>
-                                <strong class="sidebar-account-value">
-                                    {$currentUsername}
-                                </strong>
-                            </p>
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">顯示名稱</span>
-                                <strong class="sidebar-account-value">
-                                    {$currentDisplayName}
-                                </strong>
-                            </p>
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">角色</span>
-                                <strong class="sidebar-account-value">
-                                    {$currentRoleLabel}
-                                </strong>
-                            </p>
-                        </div>
-
-                        {* 前往修改密碼頁 *}
-                        <a
-                            href="{$changePasswordUrl}"
-                            class="sidebar-settings-link"
-                        >
-                            更新密碼
-                        </a>
-
-                        {* 登出使用 POST 表單 *}
-                        <form
-                            action="{$logoutUrl}"
-                            method="post"
-                            class="sidebar-logout-form"
-                        >
-                            {* CSRF 欄位是 HTML，使用 nofilter 輸出 *}
-                            {$logoutCsrfField nofilter}
-
-                            <button
-                                type="submit"
-                                class="sidebar-logout-button"
-                            >
-                                登出
-                            </button>
-                        </form>
-                    </div>
-                </details>
-            </div>
-        </aside>
+        {$sidebarHtml nofilter}
 
         {* 右側主要內容 *}
         <main class="content">
 
             {* 路線指派頁麵包屑 *}
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="{$homeUrl}">首頁</a>
-
-                <span
-                    class="page-breadcrumb-separator"
-                    aria-hidden="true"
-                >&gt;</span>
-
-                <span>送餐員管理</span>
-
-                <span
-                    class="page-breadcrumb-separator"
-                    aria-hidden="true"
-                >&gt;</span>
-
-                <span aria-current="page">路線指派</span>
-            </nav>
+            {$breadcrumbHtml nofilter}
 
             {* 頁面標題 *}
             <h1>路線指派</h1>
+            <div class="page-actions"><a href="{$staffListUrl}" class="btn btn-secondary">返回送餐員管理</a></div>
 
             {* 顯示指派成功訊息 *}
             {if $successMessage}

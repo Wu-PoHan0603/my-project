@@ -1,4 +1,21 @@
-# CodeIgniter 4 Application Starter
+# 暖途 CareRoute
+
+## 本機配送作業
+
+在 XAMPP 專案目錄執行 `php spark migrate` 後，管理員或調度人員可從首頁開啟「配送任務與即時定位」。先在案主詳細頁確認到訪錨點，再於配送任務頁發布餐線版本並指派已啟用且綁定帳號的送餐員。配送員須在安全來源開啟任務頁，開始配送並允許定位。操作中的網頁須保持開啟。
+
+## 道路規劃服務
+
+在部署環境的 `.env` 指定可使用的 OSRM 服務。服務須載入配送地區的道路資料，並支援設定的交通模式。請使用組織核准的端點，因為規劃會傳送起點、停靠點及選填終點的精確經緯度。
+
+```ini
+careRoute.routingBaseUrl = "http://127.0.0.1:5000"
+careRoute.routingProfile = "driving"
+```
+
+未設定端點時，地圖顯示依站序直線連接。設定端點後，新發布版本會保存道路形狀、估計里程及行車時間。服務無法規劃時，發布表單保留輸入供修正。既有版本可繼續使用，若要採用道路規劃，請重新發布餐線，再以新版本指派任務。
+
+## CodeIgniter 4 Application Starter
 
 ## What is CodeIgniter?
 

@@ -19,6 +19,10 @@ class RoleFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null)
     {
+        if ($failure = (new AuthFilter())->before($request)) {
+            return $failure;
+        }
+
         // 沒有設定允許角色時，預設拒絕請求
         $allowedRoles = is_array($arguments) ? $arguments : [];
 

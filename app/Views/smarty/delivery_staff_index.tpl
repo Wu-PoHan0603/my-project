@@ -13,98 +13,11 @@
 <div class="layout">
 
     {* 系統側邊導覽 *}
-    <aside class="sidebar">
-        <h2>案主管理系統</h2>
-
-        <nav aria-label="主要導覽">
-            <a href="{$homeUrl|escape:'html'}">首頁</a>
-
-            <details class="sidebar-menu-group">
-                <summary>案主管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="{$clientListUrl|escape:'html'}">案主資料</a>
-                </div>
-            </details>
-
-            <details class="sidebar-menu-group" open>
-                <summary>送餐員管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="{$staffListUrl|escape:'html'}" aria-current="page">
-                        送餐員資料
-                    </a>
-
-                    {* 管理員與工作人員才可使用管理功能 *}
-                    {if $canManageStaff}
-                        <a href="{$deliveryRoutesUrl|escape:'html'}">路線指派</a>
-                        <a href="{$routePlannerUrl|escape:'html'}">地圖總覽</a>
-                    {/if}
-                </div>
-            </details>
-
-            <a href="{$trashUrl|escape:'html'}">資源回收桶</a>
-        </nav>
-
-        {* 登入者資訊與帳號操作 *}
-        <div class="sidebar-footer">
-            <details class="sidebar-settings">
-                <summary class="sidebar-settings-trigger">個人設定</summary>
-
-                <div class="sidebar-settings-panel">
-                    <div class="sidebar-account-info">
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">登入帳號</span>
-                            <strong class="sidebar-account-value">
-                                {$currentUsername|escape:'html'}
-                            </strong>
-                        </p>
-
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">顯示名稱</span>
-                            <strong class="sidebar-account-value">
-                                {$currentDisplayName|escape:'html'}
-                            </strong>
-                        </p>
-
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">角色</span>
-                            <strong class="sidebar-account-value">
-                                {$currentRoleLabel|escape:'html'}
-                            </strong>
-                        </p>
-                    </div>
-
-                    <a
-                        href="{$changePasswordUrl|escape:'html'}"
-                        class="sidebar-settings-link"
-                    >
-                        更新密碼
-                    </a>
-
-                    <form
-                        action="{$logoutUrl|escape:'html'}"
-                        method="post"
-                        class="sidebar-logout-form"
-                    >
-                        {$logoutCsrfField nofilter}
-
-                        <button type="submit" class="sidebar-logout-button">
-                            登出
-                        </button>
-                    </form>
-                </div>
-            </details>
-        </div>
-    </aside>
+    {$sidebarHtml nofilter}
 
     {* 頁面主要內容 *}
     <main class="content">
-        <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-            <a href="{$homeUrl|escape:'html'}">首頁</a>
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-            <span>送餐員管理</span>
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-            <span aria-current="page">送餐員資料</span>
-        </nav>
+        {$breadcrumbHtml nofilter}
 
         <h1>送餐員資料</h1>
 
@@ -139,11 +52,11 @@
                     <p class="delivery-staff-description">查看送餐員資料與目前餐線。</p>
                 </div>
 
-                {* 新增是主要操作，使用品牌綠按鈕 *}
                 {if $canManageStaff}
-                    <a href="{$createStaffUrl|escape:'html'}" class="btn btn-primary">
-                        新增送餐員
-                    </a>
+                    <div class="page-actions">
+                        <a href="{$deliveryRoutesUrl}" class="btn btn-secondary">路線指派</a>
+                        <a href="{$createStaffUrl}" class="btn btn-primary">新增送餐員</a>
+                    </div>
                 {/if}
             </div>
 
@@ -217,12 +130,12 @@
                                                     action="{$staffListUrl|escape:'html'}/delete/{$staff.id|escape:'url'}"
                                                     method="post"
                                                     class="action-form"
-                                                    onsubmit="return confirm('確定要永久刪除這位送餐員嗎？')"
+                                                    onsubmit="return confirm('確定要將這位送餐員移至資源回收桶嗎？')"
                                                 >
                                                     {$csrfField nofilter}
 
                                                     <button type="submit" class="btn btn-danger">
-                                                        刪除
+                                                        移至回收桶
                                                     </button>
                                                 </form>
                                             {/if}

@@ -8,7 +8,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index', ['filter' => 'auth']);
 
 
-$routes->get('clients', 'ClientController::index', ['filter' => 'auth']); 
+$routes->get('clients', 'ClientController::index', ['filter' => 'role:admin,staff,viewer']);
 
 
 $routes->get('clients/create', 'ClientController::create', ['filter' => 'role:admin,staff']); 
@@ -17,7 +17,14 @@ $routes->get('clients/create', 'ClientController::create', ['filter' => 'role:ad
 $routes->get('clients/edit/(:num)','ClientController::edit/$1', ['filter' => 'role:admin,staff']);
 
 
-$routes->get('clients/trash', 'ClientController::trash', ['filter' => 'auth']);
+$routes->get('trash', 'TrashController::index', ['filter' => 'role:admin,staff,viewer']);
+$routes->addRedirect('clients/trash', 'trash');
+foreach (['clients', 'delivery_staff'] as $trashType) {
+    $manageTrash = ['filter' => 'role:admin,staff'];
+    $routes->get('trash/' . $trashType . '/(:num)/confirm', 'TrashController::confirm/' . $trashType . '/$1', $manageTrash);
+    $routes->post('trash/' . $trashType . '/(:num)/restore', 'TrashController::restore/' . $trashType . '/$1', $manageTrash);
+    $routes->post('trash/' . $trashType . '/(:num)/purge', 'TrashController::purge/' . $trashType . '/$1', $manageTrash);
+}
 
 
 $routes->get('login', 'AuthController::login');
@@ -35,7 +42,7 @@ $routes->get(
 $routes->get(
     'clients/(:num)/details',
     'ClientController::details/$1',
-    ['filter' => 'auth']
+    ['filter' => 'role:admin,staff,viewer']
 );
 
 // 登入後才能讀取案主照片
@@ -43,14 +50,14 @@ $routes->get(
 $routes->get(
     'clients/(:num)/photo-preview',
     'ClientController::photoPreview/$1',
-    ['filter' => 'auth']
+    ['filter' => 'role:admin,staff,viewer']
 );
 
 // 顯示指定案主的附件；網址中的兩個數字依序是案主編號與附件編號
 $routes->get(
     'clients/(:num)/attachments/(:num)', // 附件預覽網址
-    'ClientController::viewAttachment/$1/$2', // 將案主編號與附件編號傳給 Controller
-    ['filter' => 'auth'] // 限制已登入的使用者才能查看
+    'ClientController::viewAttachment/$1/$2',
+    ['filter' => 'role:admin,staff,viewer'] // 限制已登入的使用者才能查看
 );
 
 // 開啟 Smarty 測試頁
@@ -60,7 +67,7 @@ $routes->get('smarty-demo', 'SmartyDemoController::index');
 $routes->get(
     'delivery_staff',
     'DeliveryStaffController::index',
-    ['filter' => 'auth']
+    ['filter' => 'role:admin,staff,viewer']
 );
 
 // 新增送餐員
@@ -77,7 +84,7 @@ $routes->get(
 $routes->get(
     'delivery_staff/(:num)/detail',
     'DeliveryStaffController::detail/$1',
-    ['filter' => 'auth']
+    ['filter' => 'role:admin,staff,viewer']
 );
 
 // GET 用來開啟指定送餐員的修改表單
@@ -136,6 +143,22 @@ $routes->get(
     ['filter' => ['auth', 'role:admin,staff']]
 );
 
+$routes->group('operations', ['filter' => 'role:admin,staff,courier'], static function (RouteCollection $routes) {
+    $routes->get('', 'DeliveryOperationsController::index');
+    $routes->get('(:num)', 'DeliveryOperationsController::detail/$1');
+    foreach (['start', 'position', 'result', 'manual_arrival', 'reassign', 'cancel', 'complete'] as $action) {
+        $routes->post('(:num)/' . $action, 'DeliveryOperationsController::operate/$1/' . $action);
+    }
+});
+$routes->post('operations/collision/(:num)/review', 'DeliveryOperationsController::reviewCollision/$1', ['filter' => 'role:admin']);
+$routes->post('operations/(:num)/stop_radius', 'DeliveryOperationsController::operate/$1/stop_radius', ['filter' => 'role:admin']);
+$routes->get('operations/map', 'DeliveryOperationsController::map', ['filter' => 'role:admin,staff']);
+$routes->get('operations/live', 'DeliveryOperationsController::live', ['filter' => 'role:admin,staff']);
+foreach (['anchor', 'publish', 'assign', 'radius', 'collision'] as $action) {
+    $roles = in_array($action, ['radius', 'collision'], true) ? 'role:admin' : 'role:admin,staff';
+    $routes->post('operations/setup/' . $action, 'DeliveryOperationsController::configure/' . $action, ['filter' => $roles]);
+}
+
 // POST 操作：會新增、修改或刪除資料的請求
 
 // 新增案主
@@ -169,7 +192,7 @@ $routes->post(
 // 案主網址已有 auth Filter，這裡限制只有管理員和工作人員能還原
 $routes->post(
     'clients/restore/(:num)',
-    'ClientController::restore/$1',
+    'TrashController::restore/clients/$1',
     ['filter' => 'role:admin,staff']
 );
 
@@ -178,7 +201,7 @@ $routes->post(
 // 案主網址已有 auth Filter，這裡限制只有管理員和工作人員能永久刪除
 $routes->post(
     'clients/force-delete/(:num)',
-    'ClientController::forceDelete/$1',
+    'TrashController::purge/clients/$1',
     ['filter' => 'role:admin,staff']
 );
 

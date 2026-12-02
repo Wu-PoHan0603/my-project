@@ -1,88 +1,56 @@
+{* 新增送餐員：基本資料與登入帳號建立表單 *}
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{$cssUrl}">
-    <title>新增送餐員</title>
+    <link rel="stylesheet" href="{$cssUrl|escape:'html'}">
+    <title>新增送餐員｜暖途 CareRoute</title>
 </head>
+
 <body>
-    <div class="layout">
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
+<div class="layout">
 
-            {* 系統主要導覽選單 *}
-            <nav aria-label="主要導覽">
-                {* 前往首頁 *}
-                <a href="{$homeUrl}">首頁</a>
+    {* 系統側邊導覽 *}
+    {$sidebarHtml nofilter}
 
-                {* 案主管理選單 *}
-                <details class="sidebar-menu-group">
-                    <summary>案主管理</summary>
-                    <div class="sidebar-submenu">
-                        <a href="{$clientListUrl}">案主資料</a>
-                    </div>
-                </details>
+    {* 頁面主要內容 *}
+    <main class="content">
+        {$breadcrumbHtml nofilter}
 
-                {* 送餐員管理選單；目前頁面載入時展開 *}
-                <details class="sidebar-menu-group" open>
-                    <summary>送餐員管理</summary>
-                    <div class="sidebar-submenu">
-                        <a href="{$staffListUrl}">送餐員資料</a>
-                    </div>
-                </details>
+        <h1>新增送餐員</h1>
 
-                {* 前往資源回收桶 *}
-                <a href="{$trashUrl}">資源回收桶</a>
-            </nav>
-        </aside>
+        {* 顯示一般錯誤訊息 *}
+        {if $errorMessage}
+            <p class="delivery-message-error" role="alert">
+                {$errorMessage|escape:'html'}
+            </p>
+        {/if}
 
-        <main class="content">
-            {* 顯示新增送餐員頁面的導覽路徑 *}
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="{$homeUrl}">首頁</a>
+        {* 顯示欄位驗證錯誤 *}
+        {if !empty($errors)}
+            <div class="delivery-message-error" role="alert">
+                <p>請檢查以下欄位：</p>
+                <ul>
+                    {foreach $errors as $message}
+                        <li>{$message|escape:'html'}</li>
+                    {/foreach}
+                </ul>
+            </div>
+        {/if}
 
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
+        <section class="delivery-staff-card" aria-labelledby="create-staff-title">
+            <h2 id="create-staff-title">送餐員資料</h2>
 
-                <span>送餐員管理</span>
+            <form
+                action="{$staffListUrl|escape:'html'}"
+                method="post"
+                class="client-detail-form"
+            >
+                {$csrfField nofilter}
 
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <a href="{$staffListUrl}">送餐員資料</a>
-
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <span aria-current="page">新增送餐員</span>
-            </nav>
-
-            <h1>新增送餐員</h1>
-
-            {if !empty($errors)}
-                <div class="delivery-message-error">
-                    <p>請檢查以下欄位：</p>
-                    <ul>
-                        {foreach $errors as $message}
-                            <li>{$message}</li>
-                        {/foreach}
-                    </ul>
-                </div>
-            {/if}
-
-            {if $errorMessage}
-                <p class="delivery-message-error">
-                    {$errorMessage|escape:'html'}
-                </p>
-            {/if}
-
-            <section class="delivery-staff-card">
-                <form
-                    action="{$staffListUrl}"
-                    method="post"
-                    class="delivery-staff-form"
-                >
-                    {$csrfField nofilter}
-
-                    <div class="delivery-form-field">
+                <div class="client-detail-form-grid">
+                    <div class="client-detail-form-field">
                         <label for="staff_name">送餐員姓名</label>
                         <input
                             type="text"
@@ -90,38 +58,42 @@
                             name="staff_name"
                             value="{$oldStaffName|escape:'html'}"
                             maxlength="100"
+                            autocomplete="name"
                             required
                         >
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="username">APP 帳號</label>
                         <input
                             type="text"
                             id="username"
                             name="username"
                             value="{$oldUsername|escape:'html'}"
-                            pattern="A[0-9][0-9]-[0-9][0-9][0-9]"
+                            pattern="A[0-9]{2}-[0-9]{3}"
                             maxlength="7"
                             placeholder="例如：A10-111"
-                            title="格式範例：A10-111"
+                            title="帳號格式範例：A10-111"
+                            autocomplete="username"
                             required
                         >
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="password">初始密碼</label>
                         <input
                             type="password"
                             id="password"
                             name="password"
                             minlength="8"
+                            maxlength="255"
                             autocomplete="new-password"
                             required
                         >
+                        <small>密碼至少需要 8 個字元。</small>
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="gender">性別</label>
                         <select id="gender" name="gender">
                             <option value="">請選擇</option>
@@ -131,7 +103,7 @@
                         </select>
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="age">年齡</label>
                         <input
                             type="number"
@@ -140,10 +112,11 @@
                             value="{$oldAge|escape:'html'}"
                             min="0"
                             max="120"
+                            inputmode="numeric"
                         >
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="phone">執行手機</label>
                         <input
                             type="tel"
@@ -151,10 +124,11 @@
                             name="phone"
                             value="{$oldPhone|escape:'html'}"
                             maxlength="30"
+                            autocomplete="tel"
                         >
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="address">地址</label>
                         <input
                             type="text"
@@ -162,10 +136,11 @@
                             name="address"
                             value="{$oldAddress|escape:'html'}"
                             maxlength="255"
+                            autocomplete="street-address"
                         >
                     </div>
 
-                    <div class="delivery-form-field">
+                    <div class="client-detail-form-field">
                         <label for="hire_date">到職日</label>
                         <input
                             type="date"
@@ -174,17 +149,23 @@
                             value="{$oldHireDate|escape:'html'}"
                         >
                     </div>
+                </div>
 
+                <div class="client-detail-form-actions">
                     <button type="submit" class="btn btn-primary">
                         儲存送餐員
                     </button>
 
-                    <a href="{$staffListUrl}" class="btn btn-secondary">
+                    <a
+                        href="{$staffListUrl|escape:'html'}"
+                        class="btn btn-secondary"
+                    >
                         取消
                     </a>
-                </form>
-            </section>
-        </main>
-    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
 </body>
 </html>

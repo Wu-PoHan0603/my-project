@@ -41,72 +41,12 @@ $errorMessage = session()->getFlashdata('error');
 <body>
 <div class="layout">
     <!-- 系統側邊導覽 -->
-    <aside class="sidebar">
-        <h2>暖途 CareRoute</h2>
-        <nav aria-label="主要導覽">
-            <a href="<?= base_url('/') ?>">首頁</a>
-            <details class="sidebar-menu-group" open>
-                <summary>案主管理</summary>
-                <div class="sidebar-submenu">
-                    <a class="active" href="<?= base_url('clients') ?>">案主資料</a>
-                    <?php if ($canManageClients): ?>
-                        <a href="<?= base_url('clients/create') ?>">新增案主</a>
-                    <?php endif; ?>
-                </div>
-            </details>
-            <details class="sidebar-menu-group">
-                <summary>送餐員管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-                    <?php if ($canManageClients): ?>
-                        <a href="<?= base_url('delivery-routes') ?>">路線指派</a>
-                    <?php endif; ?>
-                </div>
-            </details>
-            <?php if ($canManageClients): ?>
-                <a href="<?= base_url('route-planner') ?>">地圖總覽</a>
-            <?php endif; ?>
-            <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <details class="sidebar-settings">
-                <summary class="sidebar-settings-trigger">個人設定</summary>
-                <div class="sidebar-settings-panel">
-                    <div class="sidebar-account-info">
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">登入帳號</span>
-                            <strong class="sidebar-account-value"><?= esc($currentUsername) ?></strong>
-                        </p>
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">顯示名稱</span>
-                            <strong class="sidebar-account-value"><?= esc($currentDisplayName) ?></strong>
-                        </p>
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">角色</span>
-                            <strong class="sidebar-account-value"><?= esc($currentRoleLabel) ?></strong>
-                        </p>
-                    </div>
-                    <a class="sidebar-settings-link" href="<?= base_url('change-password') ?>">更新密碼</a>
-                    <form action="<?= base_url('logout') ?>" method="post" class="sidebar-logout-form">
-                        <?= csrf_field() ?>
-                        <button type="submit" class="sidebar-logout-button">登出</button>
-                    </form>
-                </div>
-            </details>
-        </div>
-    </aside>
+    <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
     <!-- 修改案主表單 -->
     <main class="content">
         <section class="client-detail-page client-edit-page">
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="<?= base_url('/') ?>">首頁</a>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <a href="<?= base_url('clients') ?>">案主資料</a>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <span aria-current="page">修改案主</span>
-            </nav>
+            <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
             <p class="client-page-eyebrow">CLIENT PROFILE</p>
             <h1>修改案主資料</h1>

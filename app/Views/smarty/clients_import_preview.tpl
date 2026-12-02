@@ -16,26 +16,13 @@
     <div class="layout">
 
         {* 左側導覽欄 *}
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
-
-            <nav>
-                <a href="{$homeUrl}">首頁</a>
-                <a href="{$clientListUrl}">案主資料</a>
-            </nav>
-        </aside>
+        {$sidebarHtml nofilter}
 
         {* 右側主要內容 *}
         <main class="content">
 
             {* 麵包屑導覽 *}
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="{$homeUrl}">首頁</a>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <a href="{$clientListUrl}">案主資料</a>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <span aria-current="page">Excel 匯入預覽</span>
-            </nav>
+            {$breadcrumbHtml nofilter}
 
             {* 頁面標題 *}
             <h1>Excel 匯入預覽</h1>

@@ -5,6 +5,9 @@ namespace App\Controllers;
 class Home extends BaseController
 {
     public function index() {
+        if (session()->get('role') === 'courier') {
+            return redirect()->to(site_url('operations'));
+        }
         
         // 使用台灣時區 UTC
         // format('G') 會取得0~23的小時

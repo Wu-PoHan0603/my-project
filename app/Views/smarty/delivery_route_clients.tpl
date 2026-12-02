@@ -18,49 +18,10 @@
 
 <body>
     <div class="layout">
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
-
-            <nav aria-label="主要導覽">
-                <a href="{$homeUrl}">首頁</a>
-
-                <details class="sidebar-menu-group">
-                    <summary>案主管理</summary>
-                    <div class="sidebar-submenu">
-                        <a href="{$clientListUrl}">案主資料</a>
-                    </div>
-                </details>
-
-                <details class="sidebar-menu-group" open>
-                    <summary>送餐員管理</summary>
-                    <div class="sidebar-submenu">
-                        <a href="{$staffListUrl}">送餐員資料</a>
-                    </div>
-                </details>
-
-                <a href="{$deliveryRoutesUrl}">路線指派</a>
-                <a href="{$trashUrl}">資源回收桶</a>
-            </nav>
-        </aside>
+        {$sidebarHtml nofilter}
 
         <main class="content">
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="{$homeUrl}">首頁</a>
-
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <a href="{$staffListUrl}">送餐員資料</a>
-
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <a href="{$deliveryRoutesUrl}">路線指派</a>
-
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <span aria-current="page">
-                    路線 {$route.route_no|escape:'html'} 案主排序
-                </span>
-            </nav>
+            {$breadcrumbHtml nofilter}
 
             <h1>路線 {$route.route_no|escape:'html'} 案主與送餐順序</h1>
 

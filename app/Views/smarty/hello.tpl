@@ -7,6 +7,7 @@
 </head>
 <body>
     {* 顯示 Controller 傳入的標題 *}
+    {$breadcrumbHtml nofilter}
     <h1>{$title}</h1>
 
     <table>

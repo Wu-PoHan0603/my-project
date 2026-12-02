@@ -50,46 +50,13 @@ $canManageRoutes = in_array(
     <div class="layout">
 
         <!-- 左側系統導覽欄 -->
-        <aside class="sidebar">
-
-            <!-- 顯示系統名稱 -->
-            <h2>案主管理系統</h2>
-
-            <!-- 系統導覽選單 -->
-            <nav>
-
-                <!-- 前往系統首頁 -->
-                <a href="<?= base_url('/') ?>">首頁</a>
-
-                <!-- 前往案主資料列表 -->
-                <a href="<?= base_url('clients') ?>">案主資料</a>
-
-                <!-- 前往送餐員資料列表 -->
-                <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-
-                <!-- 前往資源回收桶 -->
-                <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
-            </nav>
-        </aside>
+        <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
         <!-- 網頁右側主要內容 -->
         <main class="content">
 
             <!-- 麵包屑：顯示目前頁面所在位置 -->
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-
-                <!-- 點擊後回到首頁 -->
-                <a href="<?= base_url('/') ?>">首頁</a>
-
-                <!-- 麵包屑分隔符號 -->
-                <span
-                    class="page-breadcrumb-separator"
-                    aria-hidden="true"
-                >&gt;</span>
-
-                <!-- 標示目前所在頁面 -->
-                <span aria-current="page">路線指派</span>
-            </nav>
+            <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
             <!-- 頁面標題 -->
             <h1>路線指派</h1>

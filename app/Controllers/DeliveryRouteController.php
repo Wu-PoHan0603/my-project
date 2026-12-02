@@ -29,7 +29,7 @@ class DeliveryRouteController extends Controller
             )
             ->join(
                 'delivery_staff',
-                'delivery_staff.id = delivery_routes.delivery_staff_id',
+                'delivery_staff.id = delivery_routes.delivery_staff_id AND delivery_staff.deleted_at IS NULL',
                 'left'
             )
             ->orderBy('delivery_routes.route_no', 'ASC')
@@ -136,6 +136,7 @@ class DeliveryRouteController extends Controller
         $this->assignCommonData($smarty);
 
         $smarty->assign('routePlannerUrl', base_url('route-planner'));
+        $smarty->assign('liveMapUrl', site_url('operations/map'));
         $smarty->assign('cities', $cities);
         $smarty->assign('selectedCity', $selectedCity);
         $smarty->assign('plannerRoutes', $plannerRoutes);

@@ -76,106 +76,11 @@ $staffName = $displayValue($staff['staff_name'] ?? null, '未命名送餐員');
 <div class="layout">
 
     <!-- 系統側邊導覽 -->
-    <aside class="sidebar">
-        <h2>案主管理系統</h2>
-
-        <nav aria-label="主要導覽">
-            <a href="<?= esc(base_url('/')) ?>">首頁</a>
-
-            <details class="sidebar-menu-group">
-                <summary>案主管理</summary>
-                <div class="sidebar-submenu">
-                    <a href="<?= esc(base_url('clients')) ?>">案主資料</a>
-                </div>
-            </details>
-
-            <details class="sidebar-menu-group" open>
-                <summary>送餐員管理</summary>
-                <div class="sidebar-submenu">
-                    <a
-                        href="<?= esc(base_url('delivery_staff')) ?>"
-                        aria-current="page"
-                    >
-                        送餐員資料
-                    </a>
-
-                    <?php if ($canManageStaff): ?>
-                        <a href="<?= esc(base_url('delivery-routes')) ?>">
-                            路線指派
-                        </a>
-                        <a href="<?= esc(base_url('route-planner')) ?>">
-                            地圖總覽
-                        </a>
-                    <?php endif; ?>
-                </div>
-            </details>
-
-            <a href="<?= esc(base_url('clients/trash')) ?>">資源回收桶</a>
-        </nav>
-
-        <!-- 登入者資訊與帳號操作 -->
-        <div class="sidebar-footer">
-            <details class="sidebar-settings">
-                <summary class="sidebar-settings-trigger">個人設定</summary>
-
-                <div class="sidebar-settings-panel">
-                    <div class="sidebar-account-info">
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">登入帳號</span>
-                            <strong class="sidebar-account-value">
-                                <?= esc($currentUsername) ?>
-                            </strong>
-                        </p>
-
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">顯示名稱</span>
-                            <strong class="sidebar-account-value">
-                                <?= esc($currentDisplayName) ?>
-                            </strong>
-                        </p>
-
-                        <p class="sidebar-account-row">
-                            <span class="sidebar-account-label">角色</span>
-                            <strong class="sidebar-account-value">
-                                <?= esc($currentRoleLabel) ?>
-                            </strong>
-                        </p>
-                    </div>
-
-                    <a
-                        href="<?= esc(base_url('change-password')) ?>"
-                        class="sidebar-settings-link"
-                    >
-                        更新密碼
-                    </a>
-
-                    <form
-                        action="<?= esc(base_url('logout')) ?>"
-                        method="post"
-                        class="sidebar-logout-form"
-                    >
-                        <?= csrf_field() ?>
-
-                        <button type="submit" class="sidebar-logout-button">
-                            登出
-                        </button>
-                    </form>
-                </div>
-            </details>
-        </div>
-    </aside>
+    <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
     <!-- 頁面主要內容 -->
     <main class="content">
-        <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-            <a href="<?= esc(base_url('/')) ?>">首頁</a>
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-            <span>送餐員管理</span>
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-            <a href="<?= esc(base_url('delivery_staff')) ?>">送餐員資料</a>
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-            <span aria-current="page">詳細資料</span>
-        </nav>
+        <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
         <h1>送餐員詳細資料：<?= esc($staffName) ?></h1>
 

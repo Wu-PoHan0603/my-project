@@ -244,7 +244,7 @@ class DeliveryStaffController extends Controller
             'username'      => $data['username'],
             'password_hash' => password_hash($data['password'], PASSWORD_DEFAULT),
             'display_name'  => $data['staff_name'],
-            'role'          => 'staff',
+            'role'          => 'courier',
             'created_at'    => date('Y-m-d H:i:s'),
         ]);
 
@@ -331,9 +331,11 @@ class DeliveryStaffController extends Controller
             }
         }
 
-        // 將送餐員、餐線清單和目前選取的餐線交給修改頁
+        // 將送餐員資料、可選餐線及目前已選餐線傳給修改頁
         return view('delivery_staffs/edit', [
             'staff'            => $staff,
+            'routes'           => $routes,
+            'selectedRouteIds' => $selectedRouteIds,
         ]);
     }
 
@@ -539,18 +541,18 @@ class DeliveryStaffController extends Controller
             );
         }
 
-        // 刪除送餐員資料
-        // 資料表外鍵會將相關路線的送餐員指派清空
         if (! $staffModel->delete($id)) {
             return redirect()
                 ->to('/delivery_staff')
                 ->with('error', '送餐員刪除失敗。');
         }
 
+        log_message('notice', 'Trash archive delivery_staff {id} by {actor}', ['id' => $id, 'actor' => session()->get('user_id')]);
+
         // 刪除成功後回到列表並顯示訊息
         return redirect()
             ->to('/delivery_staff')
-            ->with('success', '送餐員已刪除。');
+            ->with('success', '送餐員已移至資源回收桶。請檢查待執行或配送中的任務。')->withCookies();
     }
 
     // 將共用資料交給 Smarty 模板

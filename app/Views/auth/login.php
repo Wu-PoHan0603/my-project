@@ -20,7 +20,7 @@
             <!-- 背景使用沒有文字與表單的純背景圖 -->
             <img
                 class="login-brand-background"
-                src="<?= base_url('images/login-background.png') ?>"
+                src="<?= base_url('images/login-background.webp') ?>"
                 alt=""
                 aria-hidden="true"
             >
@@ -31,7 +31,7 @@
             <div class="login-brand-content">
 
                 <!-- 暖途品牌識別 -->
-                <div class="login-brand-logo" href="<?= base_url('/') ?>" aria-label="暖途 CareRoute">
+                <div class="login-brand-logo" aria-label="暖途 CareRoute">
                     <span class="login-brand-symbol" aria-hidden="true">
                         <svg viewBox="0 0 64 64" focusable="false">
                             <path
@@ -80,7 +80,7 @@
             <div class="login-card">
 
                 <header class="login-card-header">
-                    <p class="login-eyebrow">CareRoute</p>
+                    <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
                     <h1 id="login-title">系統登入</h1>
                     <p class="login-description">
                         請輸入帳號與密碼以登入系統。
@@ -89,7 +89,7 @@
 
                 <!-- 顯示登入失敗訊息 -->
                 <?php if ($error = session()->getFlashdata('error')): ?>
-                    <div class="login-error" role="alert">
+                    <div id="login-error" class="login-error" role="alert">
                         <?= esc($error) ?>
                     </div>
                 <?php endif; ?>
@@ -109,8 +109,9 @@
                             type="text"
                             id="username"
                             name="username"
-                            value="<?= esc(old('username') ?? '', 'attr') ?>"
+                            value="<?= esc(session()->getFlashdata('login_username') ?? '', 'attr') ?>"
                             autocomplete="username"
+                            <?= $error ? 'aria-invalid="true" aria-describedby="login-error"' : '' ?>
                             placeholder="請輸入登入帳號"
                             required
                             autofocus
@@ -126,6 +127,7 @@
                                 id="password"
                                 name="password"
                                 autocomplete="current-password"
+                                <?= $error ? 'aria-invalid="true" aria-describedby="login-error"' : '' ?>
                                 placeholder="請輸入密碼"
                                 required
                             >
@@ -182,7 +184,7 @@
                 </form>
 
                 <footer class="login-footer">
-                    <p>系統版本：開發版</p>
+                    <p>系統版本：<?= esc((string) env('careRoute.version', '開發版')) ?></p>
                     <p>&copy; <?= date('Y') ?> 暖途 CareRoute</p>
                 </footer>
             </div>

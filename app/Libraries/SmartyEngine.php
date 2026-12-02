@@ -27,6 +27,8 @@ class SmartyEngine extends Smarty // 建立專案自己的 Smarty 元件
         $this->setTemplateDir($templateDirectory); // 告訴 Smarty 到哪裡尋找 .tpl 模板
         $this->setCompileDir($compileDirectory); // 告訴 Smarty 把編譯結果放在哪裡
         $this->setCacheDir($cacheDirectory); // 告訴 Smarty 把快取放在哪裡
+        $this->assign('sidebarHtml', session()->get('isLoggedIn') ? view('layout/sidebar', [], ['saveData' => false]) : '');
+        $this->assign('breadcrumbHtml', view('layout/breadcrumb', [], ['saveData' => false]));
         $this->setEscapeHtml(true); // 預設跳脫模板輸出中的 HTML 特殊字元
     }
 }

@@ -62,7 +62,9 @@ $profileFields = [
 </head>
 
 <body>
-    <main class="client-detail-page">
+<div class="layout">
+    <?= view('layout/sidebar', [], ['saveData' => false]) ?>
+    <main class="content client-detail-page">
 
         <!-- 返回案主列表 -->
         <a href="<?= base_url('clients') ?>" class="btn btn-secondary">
@@ -70,37 +72,16 @@ $profileFields = [
         </a>
 
         <!-- 案主詳細資料頁的麵包屑導覽 -->
-        <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-
-            <!-- 點擊後回首頁 -->
-            <a href="<?= base_url('/') ?>">首頁</a>
-
-            <!-- 路徑分隔符 -->
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-            <!-- 點擊後回到案主列表 -->
-            <span>案主管理</span>
-            
-            <!-- 路徑分隔符 -->
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-            <!-- 點擊後回到案主列表 -->
-            <a href="<?= base_url('/clients') ?>">案主資料</a>
-
-            <!-- 路徑分隔符 -->
-            <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-            <!-- 顯示目前案主姓名；若沒有姓名就顯示預設文字 -->
-            <span aria-current="page">
-                <?= esc($client['ct_name'] ?? '案主詳細資料') ?>
-            </span>
-
-        </nav>
+        <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
         <!-- 顯示案主姓名 -->
         <h1>
             案主詳細資料：<?= esc($client['ct_name'] ?? '未命名案主') ?>
         </h1>
+
+        <?php if (in_array(session()->get('role'), ['admin', 'staff'], true)): ?>
+            <div class="page-actions"><a href="<?= site_url('operations') . '?client=' . (int) $client['id'] ?>" class="btn btn-secondary">確認到訪錨點與打卡距離</a></div>
+        <?php endif ?>
 
         <!-- 六個資料分頁 -->
         <nav class="client-detail-tabs" role="tablist">
@@ -447,6 +428,7 @@ $profileFields = [
             <p>目前尚無資料可顯示。</p>
         </section>
     </main>
+</div>
 
     <script>
         // 點選分頁時，只顯示對應的資料區塊

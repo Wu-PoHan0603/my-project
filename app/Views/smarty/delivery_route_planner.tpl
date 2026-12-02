@@ -15,40 +15,13 @@
 </head>
 <body>
     <div class="layout">
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
-
-            <nav aria-label="主要導覽">
-                <a href="{$homeUrl}">首頁</a>
-
-                <details class="sidebar-menu-group">
-                    <summary>案主管理</summary>
-                    <div class="sidebar-submenu">
-                        <a href="{$clientListUrl}">案主資料</a>
-                    </div>
-                </details>
-
-                <details class="sidebar-menu-group" open>
-                    <summary>送餐員管理</summary>
-                    <div class="sidebar-submenu">
-                        <a href="{$staffListUrl}">送餐員資料</a>
-                        <a href="{$deliveryRoutesUrl}">路線指派</a>
-                        <a href="{$routePlannerUrl}">地圖總覽</a>
-                    </div>
-                </details>
-
-                <a href="{$trashUrl}">資源回收桶</a>
-            </nav>
-        </aside>
+        {$sidebarHtml nofilter}
 
         <main class="content">
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <a href="{$homeUrl}">首頁</a>
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <span aria-current="page">地圖總覽</span>
-            </nav>
+            {$breadcrumbHtml nofilter}
 
-            <h1>地圖總覽</h1>
+            <h1>餐線規劃地圖</h1>
+            <div class="page-actions"><a href="{$liveMapUrl}" class="btn btn-secondary">返回即時地圖</a></div>
 
             <section class="delivery-staff-card">
                 <h2>選擇縣市與餐線</h2>

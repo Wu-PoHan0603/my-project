@@ -473,112 +473,16 @@ class ClientController extends BaseController
         //軟刪除指定的案主
         //因為Model已啟用 useSoftDeletes
         //所以這邊只會寫入 d_date
-        $clientModel->delete($id);
+        if (!$clientModel->delete($id)) {
+            return redirect()->to(site_url('clients'))->with('error', '案主移至資源回收桶失敗。')->withCookies();
+        }
+        log_message('notice', 'Trash archive clients {id} by {actor}', ['id' => $id, 'actor' => session()->get('user_id')]);
 
         //刪除完成後返回案主列表
         //success是一次性的Flashdata訊息
         return redirect()
             ->to('/clients')
-            ->with('success', '案主已移至資源回收桶');
-    }
-
-    // 顯示資源回收桶
-    public function trash()
-    {
-        //建立ClientModel物件
-        //用來查詢clients資料表
-        $clientModel = new ClientModel();
-
-        // 1.onlyDeleted() 只查詢已軟刪除的資料 也就是 d_date 有刪除時間的資料
-        // 2.orderBy() 依照刪除時間倒序排列最新刪除的資料會顯示在最上方
-        // 3.findAll() 執行查詢並取得全部結果
-        $deletedClients = $clientModel
-            ->onlyDeleted()
-            ->orderBy('d_date', 'DESC')
-            ->findAll();
-
-        //將查詢結果放入$data
-        //deletedClients會成為View裡的$deletedClients
-        $data = [
-            'deletedClients' => $deletedClients,
-        ];
-
-        //載入資源回收桶View
-        //對應app/View/clients/trash.php
-        return view('clients/trash', $data);
-    }
-
-    //接收Route傳來的案主編號
-    public function restore(int $id)
-    {
-        //建立ClinetModel物件
-        $clientModel = new ClientModel();
-
-        //onlyDeleted()表示只搜尋已軟刪除的資料
-        //避免把原本就正常的資料當成回收桶資料
-        // 只查詢回收桶中編號符合 $id 的案主
-        $deletedClient = $clientModel
-            ->onlyDeleted()
-            ->find($id);
-
-        //如果回收桶裡找不到這筆資料
-        if (null === $deletedClient) {
-            //回到資源回收桶並顯示錯誤訊息
-            return redirect()
-                ->to('clients/trash')
-                ->with('error', '找不到指定的已刪除案主');
-        }
-
-        //呼叫Model自訂的還原方式
-        $restore = $clientModel->restoreClient($id);
-
-        //如果資料庫更新失敗
-        if (! $restore) {
-            //回到資源回收桶並顯示錯誤訊息
-            return redirect()
-                ->to('clients/trash')
-                ->with('error', '案主資料還原失敗');
-        }
-
-        return redirect()
-            ->to('clients/trash')
-            ->with('success', '案主資料還原成功');
-    }
-
-    public function forceDelete(int $id)
-    {
-        //建立ClientModel物件
-        $clientModel = new ClientModel();
-
-        //只從已軟刪除的資料中尋找指定編號
-        //避免直接永久刪除一般列表中的正常資料
-        $deletedClients = $clientModel
-            ->onlyDeleted()
-            ->find($id);
-
-        //如果資源回收桶找不到這筆資料
-        if (null === $deletedClients) {
-            //回到資源回收桶並顯示錯誤訊息
-            return redirect()
-                ->to('clients/trash')
-                ->with('error', '找不到指定的已刪除案主');
-        }
-
-        //第二個參數true代表永久刪除
-        //這會真正移除資料列,不是更新 d_date
-        $deleted = $clientModel->delete($id, true);
-
-        //如果資料庫刪除失敗
-        if (! $deleted) {
-            return redirect()
-                ->to('clients/trash')
-                ->with('error', '案主資料永久刪除失敗');
-        }
-
-        //永久刪除成功後回到資源回收桶
-        return redirect()
-            ->to('clients/trash')
-            ->with('success', '案主資料已永久刪除');
+            ->with('success', '案主已移至資源回收桶')->withCookies();
     }
 
     // 接收指定案主上傳的人物照片

@@ -44,122 +44,13 @@ $errors = is_array($errors) ? $errors : [];
     <div class="layout">
 
         <!-- 系統左側導覽欄 -->
-        <aside class="sidebar">
-            <h2>案主管理系統</h2>
-
-            <!-- 系統主要導覽連結 -->
-            <nav>
-                <!-- 前往系統首頁 -->
-                <a href="<?= base_url('/') ?>">首頁</a>
-
-                <!-- 案主管理選單預設展開 -->
-                <details class="sidebar-menu-group" open>
-                    <summary>案主管理</summary>
-
-                    <div class="sidebar-submenu">
-                        <!-- 前往案主列表 -->
-                        <a href="<?= base_url('clients') ?>">案主資料</a>
-                    </div>
-                </details>
-
-                <!-- 送餐員管理選單 -->
-                <details class="sidebar-menu-group">
-                    <summary>送餐員管理</summary>
-
-                    <div class="sidebar-submenu">
-                        <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-                    </div>
-                </details>
-
-                <!-- 前往資源回收桶 -->
-                <a href="<?= base_url('clients/trash') ?>">資源回收桶</a>
-            </nav>
-
-            <!-- 側欄底部的個人設定入口 -->
-            <div class="sidebar-footer">
-                <details class="sidebar-settings">
-                    <!-- 點擊後展開個人設定內容 -->
-                    <summary class="sidebar-settings-trigger">個人設定</summary>
-
-                    <!-- 個人設定展開內容 -->
-                    <div class="sidebar-settings-panel">
-                        <!-- 顯示目前登入者資訊 -->
-                        <div class="sidebar-account-info">
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">登入帳號</span>
-                                <strong class="sidebar-account-value">
-                                    <?= esc($currentUsername) ?>
-                                </strong>
-                            </p>
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">顯示名稱</span>
-                                <strong class="sidebar-account-value">
-                                    <?= esc($currentDisplayName) ?>
-                                </strong>
-                            </p>
-
-                            <p class="sidebar-account-row">
-                                <span class="sidebar-account-label">角色</span>
-                                <strong class="sidebar-account-value">
-                                    <?= esc($currentRoleLabel) ?>
-                                </strong>
-                            </p>
-                        </div>
-
-                        <!-- 前往修改密碼頁 -->
-                        <a
-                            href="<?= base_url('change-password') ?>"
-                            class="sidebar-settings-link"
-                        >
-                            更新密碼
-                        </a>
-
-                        <!-- 登出會改變登入狀態，因此使用 POST 表單 -->
-                        <form
-                            action="<?= base_url('logout') ?>"
-                            method="post"
-                            class="sidebar-logout-form"
-                        >
-                            <!-- 產生 CSRF 欄位供系統驗證表單來源 -->
-                            <?= csrf_field() ?>
-
-                            <!-- 送出登出請求 -->
-                            <button type="submit" class="sidebar-logout-button">
-                                登出
-                            </button>
-                        </form>
-                    </div>
-                </details>
-            </div>
-        </aside>
+        <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
         <!-- 網頁右側的主要內容 -->
         <main class="content">
 
             <!-- 新增頁的麵包屑導覽 -->
-            <nav class="page-breadcrumb" aria-label="麵包屑導覽">
-                <!-- 點擊後回到首頁 -->
-                <a href="<?= base_url('/') ?>">首頁</a>
-
-                <!-- 路徑分隔符號 -->
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <!-- 顯示目前管理分類 -->
-                <span>送餐員管理</span>
-
-                <!-- 路徑分隔符號 -->
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <!-- 點擊後回到送餐員列表 -->
-                <a href="<?= base_url('delivery_staff') ?>">送餐員資料</a>
-
-                <!-- 路徑分隔符號 -->
-                <span class="page-breadcrumb-separator" aria-hidden="true">&gt;</span>
-
-                <!-- 標示目前所在頁面 -->
-                <span aria-current="page">新增送餐員</span>
-            </nav>
+            <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
             <!-- 頁面主標題 -->
             <h1>新增送餐員</h1>
