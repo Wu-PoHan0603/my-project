@@ -4,7 +4,9 @@
 /**@var array $attachments */
 // 確保 Controller 傳入的資料是陣列
 $client = is_array($client ?? null) ? $client : [];
+// 有值時沿用原資料，缺值時才以預設值填入案主詳細資料。
 $profile = is_array($profile ?? null) ? $profile : [];
+// 有值時沿用原資料，缺值時才以預設值填入 $attachments。
 $attachments = is_array($attachments ?? null) ? $attachments : [];
 
 // 設定案主詳細資料表的欄位名稱、標籤和輸入方式
@@ -59,11 +61,14 @@ $profileFields = [
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 
     <title>案主詳細資料</title>
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
+    <script src="<?= base_url('js/client-geocode.js') ?>" defer></script>
 </head>
 
 <body>
 <div class="layout">
     <?= view('layout/sidebar', [], ['saveData' => false]) ?>
+<?php /* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 */ ?>
     <main class="content client-detail-page">
 
         <!-- 返回案主列表 -->
@@ -85,26 +90,32 @@ $profileFields = [
 
         <!-- 六個資料分頁 -->
         <nav class="client-detail-tabs" role="tablist">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
             <button type="button" role="tab"
                     data-detail-tab="detail-basic" aria-selected="true">
                 案主資料
             </button>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
             <button type="button" role="tab"
                     data-detail-tab="detail-history" aria-selected="false">
                 歷程資料
             </button>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
             <button type="button" role="tab"
                     data-detail-tab="detail-identity" aria-selected="false">
                 身分別資料
             </button>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
             <button type="button" role="tab"
                     data-detail-tab="detail-opening" aria-selected="false">
                 開案資料
             </button>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
             <button type="button" role="tab"
                     data-detail-tab="detail-route" aria-selected="false">
                 路徑資料
             </button>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
             <button type="button" role="tab"
                     data-detail-tab="detail-care" aria-selected="false">
                 關懷紀錄
@@ -157,7 +168,9 @@ $profileFields = [
 
                     <!-- 案主姓名儲存在 clients 資料表 -->
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="ct_name">案主姓名</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="text"
                             id="ct_name"
@@ -170,20 +183,28 @@ $profileFields = [
 
                     <!-- 聯絡地址在資料庫的欄位名稱是 ct_addr -->
                     <div class="client-detail-form-field is-wide">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="ct_addr">案主聯絡地址</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="text"
                             id="ct_addr"
+                            data-geocode-url="<?= esc(site_url('clients/geocode'), 'attr') ?>"
+                            data-geocode-token="<?= esc(csrf_token(), 'attr') ?>"
+                            data-geocode-city="<?= esc($client['city'] ?? '', 'attr') ?>"
                             name="ct_addr"
                             value="<?= esc(old('ct_addr', $client['ct_addr'] ?? ''), 'attr') ?>"
                             required
                             maxlength="255"
                         >
+                            <output data-geocode-status aria-live="polite"><?php if (isset($client['latitude'], $client['longitude'])): ?>緯度 <?= esc($client['latitude']) ?>，經度 <?= esc($client['longitude']) ?><?php endif ?></output>
                     </div>
 
                     <!-- 路線編號儲存在clients資料表 -->
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="route_no">路線編號</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input 
                             type="number"
                             id="route_no"
@@ -219,6 +240,7 @@ $profileFields = [
                         ?>
 
                         <div class="client-detail-form-field <?= esc($wideClass, 'attr') ?>">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="profile-<?= esc($fieldName, 'attr') ?>">
                                 <?= esc($field['label']) ?>
                             </label>
@@ -265,6 +287,7 @@ $profileFields = [
 
                 <!-- 按下按鈕後送出表單，Controller 會驗證並儲存 -->
                 <div class="client-detail-form-actions">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                     <button type="submit" class="btn btn-primary">
                         儲存案主資料
                     </button>
@@ -408,21 +431,25 @@ $profileFields = [
             <p>目前尚無資料可顯示。</p>
         </section>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section id="detail-identity" class="client-detail-panel" role="tabpanel" hidden>
             <h2>身分別資料</h2>
             <p>目前尚無資料可顯示。</p>
         </section>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section id="detail-opening" class="client-detail-panel" role="tabpanel" hidden>
             <h2>開案資料</h2>
             <p>目前尚無資料可顯示。</p>
         </section>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section id="detail-route" class="client-detail-panel" role="tabpanel" hidden>
             <h2>路徑資料</h2>
             <p>目前尚無資料可顯示。</p>
         </section>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section id="detail-care" class="client-detail-panel" role="tabpanel" hidden>
             <h2>關懷紀錄</h2>
             <p>目前尚無資料可顯示。</p>
@@ -430,6 +457,7 @@ $profileFields = [
     </main>
 </div>
 
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
     <script>
         // 點選分頁時，只顯示對應的資料區塊
         document.querySelectorAll('[data-detail-tab]').forEach((button) => {

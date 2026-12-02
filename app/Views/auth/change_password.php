@@ -10,6 +10,7 @@
 </head>
 
 <body class="password-page">
+<?php /* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 */ ?>
     <main class="password-card">
         <header class="password-header">
             <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
@@ -44,7 +45,9 @@
             <?= csrf_field() ?>
 
             <div class="password-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                 <label for="current_password">目前密碼</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                 <input
                     type="password"
                     id="current_password"
@@ -55,7 +58,9 @@
             </div>
 
             <div class="password-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                 <label for="new_password">新密碼</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                 <input
                     type="password"
                     id="new_password"
@@ -67,7 +72,9 @@
             </div>
 
             <div class="password-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                 <label for="confirm_password">再次輸入新密碼</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                 <input
                     type="password"
                     id="confirm_password"
@@ -78,6 +85,7 @@
             </div>
 
             <div class="password-actions">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                 <button type="submit" class="password-button password-button-primary">
                     更新密碼
                 </button>

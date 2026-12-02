@@ -4,14 +4,20 @@ namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 
+// 宣告 CreateDeliveryOperations 類別，將此元件的設定與操作集中在同一處。
 class CreateDeliveryOperations extends Migration
 {
+    // 套用這份資料庫遷移定義的結構變更。
     public function up()
     {
+        // 整理記錄識別碼使用的欄位與值。
         $id = ['type' => 'INT', 'unsigned' => true];
+        // 整理 $text使用的欄位與值。
         $text = ['type' => 'MEDIUMTEXT'];
         $optional = $text + ['null' => true];
+        // 整理 $time使用的欄位與值。
         $time = ['type' => 'BIGINT', 'unsigned' => true];
+        // 整理目前狀態使用的欄位與值。
         $status = ['type' => 'VARCHAR', 'constraint' => 20];
 
         $this->create('care_anchors', [
@@ -63,26 +69,34 @@ class CreateDeliveryOperations extends Migration
             'setting' => $status,
             'value' => $id,
         ], [['setting']]);
+        // 指定本次查詢需要的欄位。
         $linkedAccounts = $this->db->table('delivery_staff')->select('user_id')->where('user_id !=', null);
+        // 追加查詢條件，縮小符合的記錄範圍。
         $this->db->table('users')->where('role', 'staff')->whereIn('id', $linkedAccounts)->update(['role' => 'courier']);
+        // 新增符合欄位規則的記錄。
         $this->db->table('care_settings')->insert(['setting' => 'radius', 'value' => 50]);
     }
 
+    // 回復這份遷移所建立的結構。
     public function down()
     {
+        // 指定本次查詢需要的欄位。
         $linkedAccounts = $this->db->table('delivery_staff')->select('user_id')->where('user_id !=', null);
+        // 追加查詢條件，縮小符合的記錄範圍。
         $this->db->table('users')->where('role', 'courier')->whereIn('id', $linkedAccounts)->update(['role' => 'staff']);
         foreach (['care_settings', 'care_events', 'care_positions', 'care_stops', 'care_tasks', 'care_route_versions', 'care_anchors'] as $table) {
             $this->forge->dropTable($table, true);
         }
     }
 
+    // 定義 create 操作，這裡的參數描述呼叫時要提供的輸入。
     private function create(string $table, array $fields, array $uniqueKeys = []): void
     {
         $this->forge->addField([
             'id' => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
         ] + $fields);
         $this->forge->addPrimaryKey('id');
+        // 依序處理 $uniqueKeys 中的資料。
         foreach ($uniqueKeys as $key) {
             $this->forge->addUniqueKey($key);
         }

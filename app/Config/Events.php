@@ -28,6 +28,7 @@ Events::on('pre_system', static function (): void {
         $value = ini_get('zlib.output_compression');
 
         if (filter_var($value, FILTER_VALIDATE_BOOLEAN) || (int) $value > 0) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw FrameworkException::forEnabledZlibOutputCompression();
         }
 
@@ -49,6 +50,7 @@ Events::on('pre_system', static function (): void {
         service('toolbar')->respond();
         // Hot Reload route - for framework use on the hot reloader.
         if (ENVIRONMENT === 'development') {
+            // 執行組好的查詢。
             service('routes')->get('__hot-reload', static function (): void {
                 (new HotReloader())->run();
             });

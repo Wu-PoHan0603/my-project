@@ -14,6 +14,7 @@ use League\Uri\BaseUri;
 
 // 管理員與工作人員可以新增、匯入及匯出案主資料
 $canManageClients = in_array(
+    // 執行組好的查詢。
     session()->get('role'),
     ['admin', 'staff'],
     true
@@ -40,6 +41,7 @@ $roleLabels = [
 
 // 取得目前角色；未知角色顯示預設文字
 $currentRole = session()->get('role') ?? '';
+// 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
 $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 ?>
 
@@ -110,7 +112,9 @@ $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
                 <!-- 有送餐員資料時顯示表格 -->
                 <?php if (! empty($staffList)): ?>
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table class="delivery-staff-table">
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                             <tr>
                                 <th>編號</th>
@@ -124,6 +128,7 @@ $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
                             </tr>
                         </thead>
 
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                             <!-- 逐筆輸出 Controller 傳入的送餐員資料 -->
                             <?php foreach ($staffList as $staff): ?>

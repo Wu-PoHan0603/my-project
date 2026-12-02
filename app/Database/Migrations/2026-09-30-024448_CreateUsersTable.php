@@ -4,8 +4,10 @@ namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 
+// 宣告 CreateUsersTable 類別，將此元件的設定與操作集中在同一處。
 class CreateUsersTable extends Migration
 {
+    // 套用這份資料庫遷移定義的結構變更。
     public function up()
     {
         //建立 users 資料表欄位
@@ -55,6 +57,7 @@ class CreateUsersTable extends Migration
         $this->forge->createTable('users');
     }
 
+    // 回復這份遷移所建立的結構。
     public function down()
     {
         //回復這次 Migration 時刪除 users 資料表

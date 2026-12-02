@@ -1,12 +1,16 @@
+// 在 DOMContentLoaded 事件發生時執行下列回呼。
 document.addEventListener('DOMContentLoaded', () => {
+    // 取得或初始化帳號欄位。
     const usernameInput = document.getElementById('username');
     const rememberCheckbox = document.getElementById('remember-username');
+    // 取得或初始化密碼欄位。
     const passwordInput = document.getElementById('password');
     const passwordToggle = document.querySelector('[data-password-toggle]');
     const passwordToggleLabel = document.querySelector(
         '[data-password-toggle-label]'
     );
 
+    // 只用這個鍵保存使用者同意記住的帳號。
     const rememberedUsernameKey = 'careroute_remembered_username';
 
     // 讀取先前由使用者選擇記住的帳號。
@@ -27,7 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.querySelector('.login-form');
 
     if (loginForm && usernameInput && rememberCheckbox) {
+        // 在 submit 事件發生時執行下列回呼。
         loginForm.addEventListener('submit', () => {
+            // 此操作可能因網路或資料格式失敗，由例外分支接手。
             try {
                 if (rememberCheckbox.checked) {
                     localStorage.setItem(
@@ -49,7 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
         && passwordToggle
         && passwordToggleLabel
     ) {
+        // 在 click 事件發生時執行下列回呼。
         passwordToggle.addEventListener('click', () => {
+            // 同時切換輸入型態與無障礙狀態，讓鍵盤和螢幕閱讀器可以操作。
             const isPasswordHidden = passwordInput.type === 'password';
 
             passwordInput.type = isPasswordHidden ? 'text' : 'password';

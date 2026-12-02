@@ -15,6 +15,7 @@ $roleLabels = [
 
 // 取得目前角色；未知角色顯示預設文字
 $currentRole = session()->get('role') ?? '';
+// 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
 $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
 // 取得 Controller 傳回的驗證錯誤；沒有錯誤時使用空陣列
@@ -84,8 +85,10 @@ $errors = is_array($errors) ? $errors : [];
                     <div class="client-detail-form-grid">
                         <!-- 送餐員姓名欄位 -->
                         <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="staff_name">送餐員姓名</label>
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="text"
                                 id="staff_name"
@@ -98,8 +101,10 @@ $errors = is_array($errors) ? $errors : [];
 
                         <!-- 聯絡電話欄位；電話可以留空 -->
                         <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="phone">聯絡電話</label>
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="tel"
                                 id="phone"

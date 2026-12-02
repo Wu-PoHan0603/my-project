@@ -15,6 +15,7 @@ $errorId = uniqid('error', true);
         <?= preg_replace('#[\r\n\t ]+#', ' ', file_get_contents(__DIR__ . DIRECTORY_SEPARATOR . 'debug.css')) ?>
     </style>
 
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
     <script>
         <?= file_get_contents(__DIR__ . DIRECTORY_SEPARATOR . 'debug.js') ?>
     </script>
@@ -115,6 +116,7 @@ $errorId = uniqid('error', true);
                                     <?php $argsId = $errorId . 'args' . $index ?>
                                     ( <a href="#" onclick="return toggle('<?= esc($argsId, 'attr') ?>');">arguments</a> )
                                     <div class="args" id="<?= esc($argsId, 'attr') ?>">
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                                         <table cellspacing="0">
 
                                         <?php
@@ -167,13 +169,16 @@ $errorId = uniqid('error', true);
 
                     <h3>$<?= esc($var) ?></h3>
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table>
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                             <tr>
                                 <th>Key</th>
                                 <th>Value</th>
                             </tr>
                         </thead>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                         <?php foreach ($GLOBALS[$var] as $key => $value) : ?>
                             <tr>
@@ -197,13 +202,16 @@ $errorId = uniqid('error', true);
                 <?php if (! empty($constants['user'])) : ?>
                     <h3>Constants</h3>
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table>
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                             <tr>
                                 <th>Key</th>
                                 <th>Value</th>
                             </tr>
                         </thead>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                         <?php foreach ($constants['user'] as $key => $value) : ?>
                             <tr>
@@ -226,7 +234,9 @@ $errorId = uniqid('error', true);
             <div class="content" id="request">
                 <?php $request = service('request'); ?>
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                 <table>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                     <tbody>
                         <tr>
                             <td style="width: 10em">Path</td>
@@ -272,13 +282,16 @@ $errorId = uniqid('error', true);
 
                     <h3>$<?= esc($var) ?></h3>
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table style="width: 100%">
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                             <tr>
                                 <th>Key</th>
                                 <th>Value</th>
                             </tr>
                         </thead>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                         <?php foreach ($GLOBALS[$var] as $key => $value) : ?>
                             <tr>
@@ -310,13 +323,16 @@ $errorId = uniqid('error', true);
 
                     <h3>Headers</h3>
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table>
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                             <tr>
                                 <th>Header</th>
                                 <th>Value</th>
                             </tr>
                         </thead>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                         <?php foreach ($headers as $name => $value) : ?>
                             <tr>
@@ -346,6 +362,7 @@ $errorId = uniqid('error', true);
                 $response->setStatusCode(http_response_code());
             ?>
             <div class="content" id="response">
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                 <table>
                     <tr>
                         <td style="width: 15em">Response Status</td>
@@ -357,13 +374,16 @@ $errorId = uniqid('error', true);
                 <?php if (! empty($headers)) : ?>
                     <h3>Headers</h3>
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table>
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                             <tr>
                                 <th>Header</th>
                                 <th>Value</th>
                             </tr>
                         </thead>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                         <?php foreach ($headers as $name => $value) : ?>
                             <tr>
@@ -401,7 +421,9 @@ $errorId = uniqid('error', true);
             <!-- Memory -->
             <div class="content" id="memory">
 
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                 <table>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                     <tbody>
                         <tr>
                             <td>Memory Usage</td>

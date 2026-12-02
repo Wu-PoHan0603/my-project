@@ -20,10 +20,11 @@
     <div class="layout">
         {$sidebarHtml nofilter}
 
+        {* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 *}
         <main class="content">
             {$breadcrumbHtml nofilter}
 
-            <h1>路線 {$route.route_no|escape:'html'} 案主與送餐順序</h1>
+            <h1>路線 {$route.route_name|default:$route.route_no} 案主與送餐順序</h1>
 
             {* 地圖顯示區 *}
             <div
@@ -45,20 +46,25 @@
                 </p>
             {/if}
 
+            {* 用區段整理同一主題的內容，與相鄰的操作區分開。 *}
             <section class="delivery-staff-card">
                 <p>可拖曳案主列調整送餐順序；地圖錨點會依序編號。</p>
 
                 {if !empty($clients)}
+                    {* 此動作會修改資料，使用 POST 並在表單內附上防偽權杖。 *}
                     <form action="{$routeOrderUrl}" method="post">
                         {$csrfField nofilter}
 
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="hidden"
                             name="city"
                             value="{$selectedCity|escape:'html'}"
                         >
 
+                        {* 使用表格呈現可按欄位對照的資料。 *}
                         <table class="delivery-staff-table">
+                            {* 表頭定義各欄位名稱，供視覺及輔助工具識別。 *}
                             <thead>
                                 <tr>
                                     <th>順序</th>
@@ -68,12 +74,15 @@
                                 </tr>
                             </thead>
 
+                            {* 表身放置查詢結果或空資料提示。 *}
                             <tbody id="client-sort-list">
+                                {* 遍歷控制器傳來的 clients，每筆使用同一個模板區塊。 *}
                                 {foreach $clients as $client}
                                     <tr class="sortable-client-row" draggable="true">
                                         <td class="order-number"></td>
                                         <td>
                                             {$client.ct_name|escape:'html'}
+                                            {* 輸入欄位使用 name 作為提交的鍵名。 *}
                                             <input
                                                 type="hidden"
                                                 name="client_ids[]"
@@ -88,6 +97,7 @@
                         </table>
 
                         <div class="client-detail-form-actions">
+                            {* 按鈕提供可用鍵盤操作的動作。 *}
                             <button type="submit" class="btn btn-primary">
                                 儲存送餐順序
                             </button>

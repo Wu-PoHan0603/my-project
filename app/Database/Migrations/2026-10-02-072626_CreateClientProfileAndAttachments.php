@@ -4,8 +4,10 @@ namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 
+// 宣告 CreateClientProfileAndAttachments 類別，將此元件的設定與操作集中在同一處。
 class CreateClientProfileAndAttachments extends Migration
 {
+    // 套用這份資料庫遷移定義的結構變更。
     public function up()
     {
         // 建立每位案主的詳細資料表
@@ -288,6 +290,7 @@ class CreateClientProfileAndAttachments extends Migration
         );
     }
 
+    // 回復這份遷移所建立的結構。
     public function down()
     {
         // 先移除附件表，再移除案主明細表

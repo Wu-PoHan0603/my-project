@@ -15,6 +15,7 @@ $staff = is_array($staff ?? null) ? $staff : [];
 
 // 統一處理空值，避免頁面出現空白欄位。
 $displayValue = static function ($value, string $fallback = '尚未填寫'): string {
+    // 透過 trim 統一 $value的型態或寫法。
     $value = trim((string) ($value ?? ''));
 
     return $value !== '' ? $value : $fallback;
@@ -22,15 +23,19 @@ $displayValue = static function ($value, string $fallback = '尚未填寫'): str
 
 // 取得登入者資訊。
 $currentUsername = session()->get('username') ?? '未取得帳號';
+// 執行組好的查詢。
 $currentDisplayName = session()->get('display_name') ?: $currentUsername;
 
+// 整理 $roleLabels使用的欄位與值。
 $roleLabels = [
     'admin'  => '系統管理員',
     'staff'  => '工作人員',
     'viewer' => '唯讀使用者',
 ];
 
+// 執行組好的查詢。
 $currentRole = session()->get('role') ?? '';
+// 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
 $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
 // 只有管理員與工作人員可以使用管理操作。
@@ -38,10 +43,12 @@ $canManageStaff = in_array($currentRole, ['admin', 'staff'], true);
 
 // 將資料庫時間轉換成台灣時間。
 $formatTaipeiTime = static function ($value): string {
+    // 用 empty 檢查資料是否符合接下來操作需要的條件。
     if (empty($value)) {
         return '尚未記錄';
     }
 
+    // 此區段可能失敗，由對應的例外分支處理。
     try {
         return \CodeIgniter\I18n\Time::parse((string) $value, 'UTC')
             ->setTimezone('Asia/Taipei')
@@ -51,7 +58,9 @@ $formatTaipeiTime = static function ($value): string {
     }
 };
 
+// 有值時沿用原資料，缺值時才以預設值填入 $createdAtTaipei。
 $createdAtTaipei = $formatTaipeiTime($staff['created_at'] ?? null);
+// 有值時沿用原資料，缺值時才以預設值填入 $updatedAtTaipei。
 $updatedAtTaipei = $formatTaipeiTime($staff['updated_at'] ?? null);
 
 // 將資料庫狀態轉成中文。
@@ -68,6 +77,7 @@ $staffName = $displayValue($staff['staff_name'] ?? null, '未命名送餐員');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="stylesheet" href="<?= esc(base_url('css/style.css')) ?>">
     <title>送餐員詳細資料｜暖途 CareRoute</title>
 </head>
@@ -84,6 +94,7 @@ $staffName = $displayValue($staff['staff_name'] ?? null, '未命名送餐員');
 
         <h1>送餐員詳細資料：<?= esc($staffName) ?></h1>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section class="delivery-staff-card" aria-labelledby="staff-detail-title">
             <h2 id="staff-detail-title">基本資料</h2>
 

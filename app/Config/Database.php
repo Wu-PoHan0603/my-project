@@ -190,6 +190,7 @@ class Database extends Config
         ],
     ];
 
+    // 建立元件時初始化必要的依賴與設定。
     public function __construct()
     {
         parent::__construct();

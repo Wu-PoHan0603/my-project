@@ -13,6 +13,7 @@ use CodeIgniter\Filters\PageCache;
 use CodeIgniter\Filters\PerformanceMetrics;
 use CodeIgniter\Filters\SecureHeaders;
 
+// 宣告 Filters 類別，將此元件的設定與操作集中在同一處。
 class Filters extends BaseFilters
 {
     /**
@@ -47,6 +48,7 @@ class Filters extends BaseFilters
      *
      * @var array{before: list<string>, after: list<string>}
      */
+    // 必要過濾器在整個框架請求流程中執行。
     public array $required = [
         'before' => [
             'forcehttps',
@@ -67,6 +69,7 @@ class Filters extends BaseFilters
      *     after: array<string, array{except: list<string>|string}>|list<string>
      * }
      */
+    // 全站共用的 CSRF 保護集中設定，避免每條表單路由各自處理。
     public array $globals = [
         'before' => [
             // 所有請求都先執行 CSRF 驗證

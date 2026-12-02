@@ -8,6 +8,7 @@ use CodeIgniter\Validation\StrictRules\FileRules;
 use CodeIgniter\Validation\StrictRules\FormatRules;
 use CodeIgniter\Validation\StrictRules\Rules;
 
+// 宣告 Validation 類別，將此元件的設定與操作集中在同一處。
 class Validation extends BaseConfig
 {
     // --------------------------------------------------------------------

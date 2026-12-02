@@ -30,100 +30,100 @@
 }
 
 body {
-    margin: 0;
-    background-color: var(--background-white);
-    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    background-color: var(--background-white); /* 設定底色。 */
+    font-family: Arial, "Microsoft JhengHei", sans-serif; /* 設定字體及備用順序。 */
 }
 
 .layout {
-    display: flex;
-    min-height: 100vh;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    min-height: 100vh; /* 保留最小高度。 */
 }
 
 .content {
     flex: 1;
-    min-width: 0;
-    padding: 36px 32px;
+    min-width: 0; /* 限制可縮小的寬度。 */
+    padding: 36px 32px; /* 在內容與邊框之間保留內距。 */
 }
 
 .content h1 {
-    margin: 0 0 16px;
+    margin: 0 0 16px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .content > p {
-    margin: 0 0 24px;
-    color: var(--text-secondary);
+    margin: 0 0 24px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 /* =========================================================
    2. 側邊導覽與收合選單
    ========================================================= */
 .sidebar {
-    display: flex;
+    display: flex; /* 指定元素採用的版面配置方式。 */
     flex: 0 0 220px;
-    flex-direction: column;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    min-height: 100vh;
-    padding: 24px;
-    background-color: var(--deep-sea-blue);
-    color: #fff;
+    flex-direction: column; /* 設定 Flex 容器的排列方向。 */
+    position: sticky; /* 設定元素定位及其參照方式。 */
+    top: 0; /* 指定上方定位距離。 */
+    height: 100vh; /* 設定元素高度。 */
+    min-height: 100vh; /* 保留最小高度。 */
+    padding: 24px; /* 在內容與邊框之間保留內距。 */
+    background-color: var(--deep-sea-blue); /* 設定底色。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .sidebar h2 {
-    margin: 0 0 24px;
+    margin: 0 0 24px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-direction: column; /* 設定 Flex 容器的排列方向。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
 }
 
 .sidebar nav a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 4px;
-    color: #fff;
+    display: block; /* 指定元素採用的版面配置方式。 */
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 4px; /* 設定邊角圓弧大小。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
     text-decoration: none;
 }
 
 .sidebar nav a:hover {
-    background-color: var(--sidebar-hover);
+    background-color: var(--sidebar-hover); /* 設定底色。 */
 }
 
 .sidebar nav a.active {
-    background-color: var(--warm-orange);
-    color: var(--deep-sea-blue);
+    background-color: var(--warm-orange); /* 設定底色。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
 }
 
 .sidebar a {
-    display: block;
+    display: block; /* 指定元素採用的版面配置方式。 */
     margin-bottom: 6px;
-    padding: 10px 12px;
-    border-radius: 4px;
-    color: #fff;
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 4px; /* 設定邊角圓弧大小。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
     text-decoration: none;
 }
 
 .sidebar a:hover {
-    background-color: rgba(255, 255, 255, .12);
-    color: var(--warm-orange);
+    background-color: rgba(255, 255, 255, .12); /* 設定底色。 */
+    color: var(--warm-orange); /* 指定文字或圖示的前景色。 */
 }
 
 .page-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 16px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 16px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .care-sidebar nav a { margin-bottom: 0; }
 .sidebar-client-group > summary {
-    padding: 10px 12px;
-    border-radius: 4px;
-    cursor: pointer;
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 4px; /* 設定邊角圓弧大小。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 .sidebar-client-group > summary:hover { background: var(--sidebar-hover); }
 .care-sidebar .sidebar-client-group > a { margin: 4px 0 0 16px; }
@@ -132,12 +132,12 @@ body {
 @media (max-width: 760px) {
     .layout:has(> .care-sidebar) { flex-direction: column; }
     .layout > .care-sidebar {
-        position: relative;
+        position: relative; /* 設定元素定位及其參照方式。 */
         flex: none;
-        height: auto;
-        min-height: 0;
-        width: 100%;
-        padding: 16px 20px;
+        height: auto; /* 設定元素高度。 */
+        min-height: 0; /* 保留最小高度。 */
+        width: 100%; /* 設定元素寬度。 */
+        padding: 16px 20px; /* 在內容與邊框之間保留內距。 */
     }
     .care-sidebar h2 { margin-bottom: 12px; }
     .care-sidebar nav { flex-direction: row; flex-wrap: wrap; }
@@ -148,17 +148,17 @@ body {
    3. 麵包屑、頁面標題與列表工具列
    ========================================================= */
 .page-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 12px;
-    color: #6b7280;
-    font-size: 14px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 12px; /* 在元素與周圍內容之間保留外距。 */
+    color: #6b7280; /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
 }
 
 .page-breadcrumb a {
-    color: var(--brand-green);
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
     text-decoration: none;
 }
 
@@ -167,107 +167,107 @@ body {
 }
 
 .page-breadcrumb [aria-current="page"] {
-    color: #374151;
-    font-weight: 600;
+    color: #374151; /* 指定文字或圖示的前景色。 */
+    font-weight: 600; /* 設定文字字重。 */
 }
 
 .page-breadcrumb-separator {
-    color: #9ca3af;
+    color: #9ca3af; /* 指定文字或圖示的前景色。 */
 }
 
 .client-page-heading,
 .staff-page-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: flex-start; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
     margin-bottom: 20px;
 }
 
 .client-page-heading h1,
 .staff-page-heading h1 {
-    margin: 0;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .staff-page-heading {
-    align-items: center;
-    gap: 24px;
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 24px; /* 控制相鄰子元素的間距。 */
     margin-bottom: 24px;
 }
 
 .staff-page-heading h1 {
-    white-space: nowrap;
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .client-list-heading,
 .staff-list-heading,
 .delivery-staff-list-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 12px; /* 控制相鄰子元素的間距。 */
 }
 
 .client-list-heading h2,
 .staff-list-heading h2,
 .delivery-staff-list-heading h2 {
     flex: 0 0 auto;
-    width: auto;
-    margin: 0;
-    white-space: nowrap;
+    width: auto; /* 設定元素寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .delivery-staff-list-heading {
-    width: 100%;
-    margin: 24px 0 16px;
-    gap: 16px;
+    width: 100%; /* 設定元素寬度。 */
+    margin: 24px 0 16px; /* 在元素與周圍內容之間保留外距。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
 }
 
 .delivery-staff-toolbar {
-    display: flex;
+    display: flex; /* 指定元素採用的版面配置方式。 */
     flex: 0 0 auto;
-    align-items: center;
-    justify-content: flex-end;
-    width: auto;
-    margin: 0;
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: flex-end; /* 控制子項目沿主要方向的對齊方式。 */
+    width: auto; /* 設定元素寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-table-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    margin: 12px 0 8px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    justify-content: flex-end; /* 控制子項目沿主要方向的對齊方式。 */
+    width: 100%; /* 設定元素寬度。 */
+    margin: 12px 0 8px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-table-toolbar h2 {
-    margin: 0;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-sticky-top {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background-color: var(--background-white);
+    position: sticky; /* 設定元素定位及其參照方式。 */
+    top: 0; /* 指定上方定位距離。 */
+    z-index: 30; /* 設定重疊元素的顯示順序。 */
+    background-color: var(--background-white); /* 設定底色。 */
 }
 
 /* =========================================================
    4. 表格、搜尋與分頁
    ========================================================= */
 .client-table-section {
-    width: 100%;
-    max-width: none;
+    width: 100%; /* 設定元素寬度。 */
+    max-width: none; /* 限制元素或區塊的最大寬度。 */
     margin-top: 30px;
 }
 
 .client-table,
 .delivery-staff-table {
-    width: 100%;
+    width: 100%; /* 設定元素寬度。 */
     border-collapse: collapse;
-    background-color: var(--surface);
+    background-color: var(--surface); /* 設定底色。 */
 }
 
 .client-table {
-    max-width: none;
+    max-width: none; /* 限制元素或區塊的最大寬度。 */
     margin-top: 20px;
 }
 
@@ -275,154 +275,154 @@ body {
 .client-table td,
 .delivery-staff-table th,
 .delivery-staff-table td {
-    padding: 12px;
-    border: 1px solid #ccc;
-    text-align: left;
+    padding: 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #ccc; /* 設定區塊邊框。 */
+    text-align: left; /* 控制文字水平對齊。 */
 }
 
 .client-table th,
 .delivery-staff-table thead th {
-    background-color: var(--table-header);
-    font-weight: 700;
+    background-color: var(--table-header); /* 設定底色。 */
+    font-weight: 700; /* 設定文字字重。 */
 }
 
 .client-table tbody tr:hover {
-    background-color: var(--background-white);
+    background-color: var(--background-white); /* 設定底色。 */
 }
 
 .client-table th:last-child,
 .client-table td:last-child {
-    min-width: 200px;
+    min-width: 200px; /* 限制可縮小的寬度。 */
 }
 
 .client-table thead th {
-    position: sticky;
-    top: var(--client-sticky-top-height, 0px);
-    z-index: 20;
+    position: sticky; /* 設定元素定位及其參照方式。 */
+    top: var(--client-sticky-top-height, 0px); /* 指定上方定位距離。 */
+    z-index: 20; /* 設定重疊元素的顯示順序。 */
 }
 
 .search-form {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
     margin-bottom: 28px;
 }
 
 .search-form input {
-    width: 240px;
-    padding: 7px 10px;
-    border: 1px solid #bbb;
-    border-radius: 4px;
+    width: 240px; /* 設定元素寬度。 */
+    padding: 7px 10px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #bbb; /* 設定區塊邊框。 */
+    border-radius: 4px; /* 設定邊角圓弧大小。 */
 }
 
 .client-table-section .pagination,
 .client-page-list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: 10px 0 0;
-    padding: 0;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: flex-end; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
+    margin: 10px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 0; /* 在內容與邊框之間保留內距。 */
     list-style: none;
 }
 
 .client-table-section .pagination {
-    justify-content: flex-start;
+    justify-content: flex-start; /* 控制子項目沿主要方向的對齊方式。 */
     margin-top: 20px;
 }
 
 .client-table-section .pagination a,
 .client-table-section .pagination span {
-    display: inline-block;
-    min-width: 38px;
-    padding: 8px 12px;
-    border: 1px solid #ced4da;
-    border-radius: 6px;
-    background-color: var(--surface);
-    color: var(--brand-green);
-    text-align: center;
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
+    min-width: 38px; /* 限制可縮小的寬度。 */
+    padding: 8px 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #ced4da; /* 設定區塊邊框。 */
+    border-radius: 6px; /* 設定邊角圓弧大小。 */
+    background-color: var(--surface); /* 設定底色。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    text-align: center; /* 控制文字水平對齊。 */
     text-decoration: none;
 }
 
 .client-table-section .pagination a:hover {
-    background-color: var(--mint-tint);
+    background-color: var(--mint-tint); /* 設定底色。 */
 }
 
 .client-table-section .pagination .active a,
 .client-table-section .pagination .active span {
     border-color: var(--brand-green);
-    background-color: var(--brand-green);
-    color: #fff;
+    background-color: var(--brand-green); /* 設定底色。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .client-table-section .pagination .disabled a,
 .client-table-section .pagination .disabled span {
-    color: #999;
-    cursor: not-allowed;
+    color: #999; /* 指定文字或圖示的前景色。 */
+    cursor: not-allowed; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .client-pagination-toolbar {
-    margin: 18px 0 10px;
+    margin: 18px 0 10px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-pagination-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: flex-end; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
 }
 
 .client-pagination-form select,
 .client-pagination-form input[type="number"],
 .client-page-submit {
-    min-height: 38px;
-    padding: 7px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
+    min-height: 38px; /* 保留最小高度。 */
+    padding: 7px 10px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #cbd5e1; /* 設定區塊邊框。 */
+    border-radius: 7px; /* 設定邊角圓弧大小。 */
+    font-size: 15px; /* 設定文字大小。 */
 }
 
 .client-pagination-form input[type="number"] {
-    width: 78px;
+    width: 78px; /* 設定元素寬度。 */
 }
 
 .client-page-submit {
     border-color: var(--brand-green);
-    background: var(--brand-green);
-    color: #fff;
-    cursor: pointer;
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .client-page-submit:hover {
-    background: var(--brand-green-hover);
+    background: var(--brand-green-hover); /* 設定區塊底色或背景內容。 */
 }
 
 .client-page-list a {
-    display: inline-flex;
-    min-width: 38px;
-    min-height: 38px;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    background: var(--surface);
-    color: var(--brand-green);
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    min-width: 38px; /* 限制可縮小的寬度。 */
+    min-height: 38px; /* 保留最小高度。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: center; /* 控制子項目沿主要方向的對齊方式。 */
+    padding: 6px 10px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #cbd5e1; /* 設定區塊邊框。 */
+    border-radius: 7px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
     text-decoration: none;
 }
 
 .client-page-list li.active a {
     border-color: var(--brand-green);
-    background: var(--brand-green);
-    color: #fff;
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .client-page-list a:focus,
 .client-pagination-form select:focus,
 .client-pagination-form input:focus {
-    outline: 3px solid var(--mint-tint);
+    outline: 3px solid var(--mint-tint); /* 設定聚焦或選取時的外框。 */
     outline-offset: 2px;
 }
 
@@ -430,186 +430,186 @@ body {
    5. 共用按鈕、操作列與訊息
    ========================================================= */
 .btn {
-    display: inline-block;
-    padding: 6px 12px;
-    border: 0;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 14px;
-    line-height: 1.2;
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
+    padding: 6px 12px; /* 在內容與邊框之間保留內距。 */
+    border: 0; /* 設定區塊邊框。 */
+    border-radius: 4px; /* 設定邊角圓弧大小。 */
+    font-family: inherit; /* 設定字體及備用順序。 */
+    font-size: 14px; /* 設定文字大小。 */
+    line-height: 1.2; /* 設定每行文字的高度與閱讀間距。 */
     text-decoration: none;
-    cursor: pointer;
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .btn-primary {
     border-color: var(--brand-green);
-    background-color: var(--brand-green);
-    color: #fff;
+    background-color: var(--brand-green); /* 設定底色。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .btn-primary:hover {
     border-color: var(--brand-green-hover);
-    background-color: var(--brand-green-hover);
+    background-color: var(--brand-green-hover); /* 設定底色。 */
 }
 
 .btn-secondary {
     border-color: #6c757d;
-    background-color: #6c757d;
-    color: #fff;
+    background-color: #6c757d; /* 設定底色。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .btn-secondary:hover {
     border-color: #565e64;
-    background-color: #565e64;
+    background-color: #565e64; /* 設定底色。 */
 }
 
 .btn-warning {
-    background-color: var(--warm-orange);
-    color: #212529;
+    background-color: var(--warm-orange); /* 設定底色。 */
+    color: #212529; /* 指定文字或圖示的前景色。 */
 }
 
 .btn-warning:hover {
-    background-color: var(--warm-orange-hover);
+    background-color: var(--warm-orange-hover); /* 設定底色。 */
 }
 
 .btn-danger {
-    background-color: #dc3545;
-    color: #fff;
+    background-color: #dc3545; /* 設定底色。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .btn-danger:hover {
-    background-color: #bb2d3b;
+    background-color: #bb2d3b; /* 設定底色。 */
 }
 
 .btn-success {
-    background-color: #198754;
-    color: #fff;
+    background-color: #198754; /* 設定底色。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .btn-success:hover {
-    background-color: #157347;
+    background-color: #157347; /* 設定底色。 */
 }
 
 .action-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
 }
 
 .action-buttons form,
 .action-form {
-    display: inline-block;
-    margin: 0;
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .action-buttons .btn {
-    white-space: nowrap;
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .delete-form {
-    display: inline-block;
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
     margin-left: 6px;
 }
 
 .message-success {
-    color: #198754;
+    color: #198754; /* 指定文字或圖示的前景色。 */
 }
 
 .message-error {
-    color: #dc3545;
+    color: #dc3545; /* 指定文字或圖示的前景色。 */
 }
 
 .detail-alert {
-    margin: 14px 0;
-    padding: 12px 16px;
-    border-radius: 8px;
+    margin: 14px 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 12px 16px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
 }
 
 .detail-alert-success {
-    border: 1px solid #86efac;
-    background: #f0fdf4;
-    color: #166534;
+    border: 1px solid #86efac; /* 設定區塊邊框。 */
+    background: #f0fdf4; /* 設定區塊底色或背景內容。 */
+    color: #166534; /* 指定文字或圖示的前景色。 */
 }
 
 .detail-alert-error {
-    border: 1px solid #fca5a5;
-    background: #fef2f2;
-    color: #991b1b;
+    border: 1px solid #fca5a5; /* 設定區塊邊框。 */
+    background: #fef2f2; /* 設定區塊底色或背景內容。 */
+    color: #991b1b; /* 指定文字或圖示的前景色。 */
 }
 
 .delivery-message-error {
     margin-top: 16px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    background: #fff0f0;
-    color: #9e2727;
+    padding: 12px 16px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: #fff0f0; /* 設定區塊底色或背景內容。 */
+    color: #9e2727; /* 指定文字或圖示的前景色。 */
 }
 
 /* =========================================================
    6. 案主詳細資料、分頁與編輯表單
    ========================================================= */
 .client-detail-page {
-    max-width: 1200px;
-    margin: 32px auto;
-    padding: 28px;
-    border: 1px solid #d9e0e7;
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(31, 45, 61, .08);
+    max-width: 1200px; /* 限制元素或區塊的最大寬度。 */
+    margin: 32px auto; /* 在元素與周圍內容之間保留外距。 */
+    padding: 28px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #d9e0e7; /* 設定區塊邊框。 */
+    border-radius: 14px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 8px 24px rgba(31, 45, 61, .08); /* 以陰影區分面板層次。 */
 }
 
 .client-detail-page h1 {
-    margin: 24px 0;
+    margin: 24px 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-detail-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
     margin-bottom: 24px;
     padding-bottom: 12px;
     border-bottom: 1px solid #d9e0e7;
 }
 
 .client-detail-tabs button {
-    padding: 10px 16px;
-    border: 1px solid #d9e0e7;
-    border-radius: 8px;
-    background: var(--surface-soft);
-    color: var(--text-secondary);
-    cursor: pointer;
+    padding: 10px 16px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #d9e0e7; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .client-detail-tabs button[aria-selected="true"] {
     border-color: var(--brand-green);
-    background: var(--brand-green);
-    color: #fff;
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .client-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 指定格線欄位的數量及尺寸。 */
+    gap: 12px; /* 控制相鄰子元素的間距。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-detail-item {
-    padding: 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background: var(--surface-soft);
+    padding: 14px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #e2e8f0; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
 }
 
 .client-detail-item dt {
     margin-bottom: 6px;
-    color: var(--text-muted);
-    font-size: 14px;
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
 }
 
 .client-detail-item dd {
-    margin: 0;
-    color: var(--deep-sea-blue);
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     overflow-wrap: anywhere;
 }
 
@@ -618,13 +618,13 @@ body {
 }
 
 .client-detail-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 指定格線欄位的數量及尺寸。 */
+    gap: 18px; /* 控制相鄰子元素的間距。 */
 }
 
 .client-detail-form-field {
-    min-width: 0;
+    min-width: 0; /* 限制可縮小的寬度。 */
 }
 
 .client-detail-form-field.is-wide {
@@ -632,41 +632,41 @@ body {
 }
 
 .client-detail-form-field label {
-    display: block;
+    display: block; /* 指定元素採用的版面配置方式。 */
     margin-bottom: 7px;
-    color: var(--text-secondary);
-    font-weight: 600;
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-weight: 600; /* 設定文字字重。 */
 }
 
 .client-detail-form-field input,
 .client-detail-form-field select,
 .client-detail-form-field textarea {
-    width: 100%;
-    min-height: 42px;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--deep-sea-blue);
+    width: 100%; /* 設定元素寬度。 */
+    min-height: 42px; /* 保留最小高度。 */
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #cbd5e1; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     font: inherit;
 }
 
 .client-detail-form-field textarea {
-    min-height: 110px;
+    min-height: 110px; /* 保留最小高度。 */
     resize: vertical;
 }
 
 .client-detail-form-field input:focus,
 .client-detail-form-field select:focus,
 .client-detail-form-field textarea:focus {
-    outline: 3px solid rgba(99, 102, 241, .18);
+    outline: 3px solid rgba(99, 102, 241, .18); /* 設定聚焦或選取時的外框。 */
     border-color: var(--brand-green);
 }
 
 .client-detail-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
     margin-top: 22px;
 }
 
@@ -674,110 +674,110 @@ body {
    7. 案主姓名照片預覽
    ========================================================= */
 .client-name-photo-trigger {
-    position: relative;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--brand-green);
+    position: relative; /* 設定元素定位及其參照方式。 */
+    padding: 0; /* 在內容與邊框之間保留內距。 */
+    border: 0; /* 設定區塊邊框。 */
+    background: transparent; /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
     font: inherit;
     text-decoration: underline;
-    cursor: pointer;
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .client-name-photo-trigger:hover,
 .client-name-photo-trigger:focus-visible {
-    color: var(--brand-green-hover);
+    color: var(--brand-green-hover); /* 指定文字或圖示的前景色。 */
 }
 
 .client-photo-popover {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    z-index: 100;
-    display: grid;
-    width: 250px;
-    min-height: 150px;
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    top: calc(100% + 8px); /* 指定上方定位距離。 */
+    left: 0; /* 指定左側定位距離。 */
+    z-index: 100; /* 設定重疊元素的顯示順序。 */
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    width: 250px; /* 設定元素寬度。 */
+    min-height: 150px; /* 保留最小高度。 */
     align-content: center;
     justify-items: center;
-    padding: 10px;
-    border: 1px solid #d8dee4;
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
-    opacity: 0;
+    padding: 10px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #d8dee4; /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%); /* 以陰影區分面板層次。 */
+    opacity: 0; /* 設定透明程度。 */
     visibility: hidden;
-    transition: opacity .15s ease;
+    transition: opacity .15s ease; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .client-name-photo-trigger:hover .client-photo-popover,
 .client-name-photo-trigger:focus-visible .client-photo-popover {
-    opacity: 1;
+    opacity: 1; /* 設定透明程度。 */
     visibility: visible;
 }
 
 .client-photo-image {
-    display: block;
-    width: 230px;
-    height: 150px;
-    border-radius: 6px;
-    background: #f1f4f6;
+    display: block; /* 指定元素採用的版面配置方式。 */
+    width: 230px; /* 設定元素寬度。 */
+    height: 150px; /* 設定元素高度。 */
+    border-radius: 6px; /* 設定邊角圓弧大小。 */
+    background: #f1f4f6; /* 設定區塊底色或背景內容。 */
     object-fit: contain;
 }
 
 .client-photo-image[hidden],
 .client-photo-message[hidden] {
-    display: none;
+    display: none; /* 指定元素採用的版面配置方式。 */
 }
 
 .client-photo-message {
-    padding: 16px;
-    color: #64727b;
-    font-size: .9rem;
+    padding: 16px; /* 在內容與邊框之間保留內距。 */
+    color: #64727b; /* 指定文字或圖示的前景色。 */
+    font-size: .9rem; /* 設定文字大小。 */
 }
 
 /* =========================================================
    8. 修改密碼頁面
    ========================================================= */
 .password-page {
-    display: grid;
-    min-height: 100vh;
-    margin: 0;
-    padding: 24px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    min-height: 100vh; /* 保留最小高度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 24px; /* 在內容與邊框之間保留內距。 */
     place-items: center;
-    background: var(--surface-soft);
-    color: var(--deep-sea-blue);
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
 }
 
 .password-page {
-    padding: 32px 16px;
+    padding: 32px 16px; /* 在內容與邊框之間保留內距。 */
 }
 
 .password-card {
-    width: min(100%, 420px);
-    padding: 36px;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: 0 16px 40px rgb(15 23 42 / 8%);
+    width: min(100%, 420px); /* 設定元素寬度。 */
+    padding: 36px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #e2e8f0; /* 設定區塊邊框。 */
+    border-radius: 16px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 16px 40px rgb(15 23 42 / 8%); /* 以陰影區分面板層次。 */
 }
 
 .password-card {
-    width: min(100%, 460px);
+    width: min(100%, 460px); /* 設定元素寬度。 */
 }
 
 .password-header h1 {
-    margin: 0;
-    color: var(--deep-sea-blue);
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
 }
 
 
 
 .password-header h1 {
-    font-size: 30px;
+    font-size: 30px; /* 設定文字大小。 */
 }
 
 .password-description {
-    color: var(--text-muted);
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
 }
 
 
@@ -787,66 +787,66 @@ body {
 }
 
 .password-eyebrow {
-    margin: 0 0 8px;
-    color: var(--brand-green);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    margin: 0 0 8px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    letter-spacing: 1px; /* 控制字元間距。 */
 }
 
 .password-description {
-    margin: 10px 0 0;
-    line-height: 1.6;
+    margin: 10px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    line-height: 1.6; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .password-form {
-    display: grid;
-    gap: 20px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    gap: 20px; /* 控制相鄰子元素的間距。 */
 }
 
 .password-field {
-    display: grid;
-    gap: 8px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
 }
 
 .password-field label {
-    color: var(--text-secondary);
-    font-weight: 600;
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-weight: 600; /* 設定文字字重。 */
 }
 
 .password-field input {
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--deep-sea-blue);
+    width: 100%; /* 設定元素寬度。 */
+    min-height: 46px; /* 保留最小高度。 */
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #cbd5e1; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     font: inherit;
 }
 
 .password-field input {
-    transition: border-color .2s, box-shadow .2s;
+    transition: border-color .2s, box-shadow .2s; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .password-field input:focus {
-    outline: none;
+    outline: none; /* 設定聚焦或選取時的外框。 */
     border-color: var(--brand-green);
-    box-shadow: 0 0 0 4px rgb(37 99 235 / 14%);
+    box-shadow: 0 0 0 4px rgb(37 99 235 / 14%); /* 以陰影區分面板層次。 */
 }
 
 .password-field small {
-    color: var(--text-muted);
-    font-size: 13px;
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
 }
 
 .password-button {
-    min-height: 46px;
-    border: 0;
-    border-radius: 8px;
+    min-height: 46px; /* 保留最小高度。 */
+    border: 0; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
     font: inherit;
-    font-weight: 700;
-    cursor: pointer;
+    font-weight: 700; /* 設定文字字重。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 
@@ -854,55 +854,55 @@ body {
 
 
 .password-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    gap: 12px; /* 控制相鄰子元素的間距。 */
     margin-top: 4px;
 }
 
 .password-button {
-    display: inline-flex;
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
     box-sizing: border-box;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 18px;
-    font-weight: 600;
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: center; /* 控制子項目沿主要方向的對齊方式。 */
+    padding: 11px 18px; /* 在內容與邊框之間保留內距。 */
+    font-weight: 600; /* 設定文字字重。 */
     text-decoration: none;
-    transition: background-color .2s, transform .2s;
+    transition: background-color .2s, transform .2s; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .password-button:hover {
-    transform: translateY(-1px);
+    transform: translateY(-1px); /* 調整視覺位置、旋轉或縮放。 */
 }
 
 .password-button-primary {
-    background: var(--brand-green);
-    color: #fff;
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .password-button-primary:hover {
-    background: var(--brand-green-hover);
+    background: var(--brand-green-hover); /* 設定區塊底色或背景內容。 */
 }
 
 .password-button-secondary {
-    background: #e2e8f0;
-    color: var(--text-secondary);
+    background: #e2e8f0; /* 設定區塊底色或背景內容。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 .password-button-secondary:hover {
-    background: #cbd5e1;
+    background: #cbd5e1; /* 設定區塊底色或背景內容。 */
 }
 
 
 
 .password-alert {
-    margin: 0 0 20px;
-    padding: 12px 16px;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    background: #fef2f2;
-    color: #b91c1c;
-    line-height: 1.6;
+    margin: 0 0 20px; /* 在元素與周圍內容之間保留外距。 */
+    padding: 12px 16px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #fecaca; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: #fef2f2; /* 設定區塊底色或背景內容。 */
+    color: #b91c1c; /* 指定文字或圖示的前景色。 */
+    line-height: 1.6; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .password-alert-error li + li {
@@ -913,52 +913,52 @@ body {
    9. 暖途 CareRoute 登入頁
    ========================================================= */
 .login-page {
-    display: block;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    background-color: var(--background-white);
+    display: block; /* 指定元素採用的版面配置方式。 */
+    min-height: 100vh; /* 保留最小高度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 0; /* 在內容與邊框之間保留內距。 */
+    background-color: var(--background-white); /* 設定底色。 */
     background-image:
         linear-gradient(90deg, rgba(244, 247, 248, .16), rgba(244, 247, 248, .24)),
         url("../images/login-background.png");
-    background-position: center;
+    background-position: center; /* 指定背景對齊位置。 */
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: cover; /* 控制背景如何縮放。 */
     background-attachment: scroll;
-    color: var(--deep-sea-blue);
-    font-family: Inter, "Noto Sans TC", Arial, "Microsoft JhengHei", sans-serif;
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-family: Inter, "Noto Sans TC", Arial, "Microsoft JhengHei", sans-serif; /* 設定字體及備用順序。 */
 }
 
 .login-layout {
-    position: relative;
-    display: grid;
-    width: 100%;
-    grid-template-columns: minmax(0, 3fr) minmax(400px, 2fr);
-    min-height: 100vh;
-    min-height: 100svh;
-    background: transparent;
+    position: relative; /* 設定元素定位及其參照方式。 */
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    width: 100%; /* 設定元素寬度。 */
+    grid-template-columns: minmax(0, 3fr) minmax(400px, 2fr); /* 指定格線欄位的數量及尺寸。 */
+    min-height: 100vh; /* 保留最小高度。 */
+    min-height: 100svh; /* 保留最小高度。 */
+    background: transparent; /* 設定區塊底色或背景內容。 */
 }
 
 /* 左側品牌展示：背景圖、識別標誌與品牌文字 */
 .login-brand {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    align-items: flex-start;
-    overflow: visible;
-    padding: clamp(24px, 5.2vw, 88px);
-    background: transparent;
+    position: relative; /* 設定元素定位及其參照方式。 */
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    min-width: 0; /* 限制可縮小的寬度。 */
+    min-height: 100vh; /* 保留最小高度。 */
+    min-height: 100svh; /* 保留最小高度。 */
+    align-items: flex-start; /* 控制子項目沿交叉方向的對齊方式。 */
+    overflow: visible; /* 決定超出容器的內容如何處理。 */
+    padding: clamp(24px, 5.2vw, 88px); /* 在內容與邊框之間保留內距。 */
+    background: transparent; /* 設定區塊底色或背景內容。 */
 }
 
 .login-brand-background,
 .login-brand-overlay {
-    display: none;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    display: none; /* 指定元素採用的版面配置方式。 */
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    inset: 0; /* 一起指定四側定位距離。 */
+    width: 100%; /* 設定元素寬度。 */
+    height: 100%; /* 設定元素高度。 */
 }
 
 .login-brand-background {
@@ -967,123 +967,123 @@ body {
 }
 
 .login-brand-overlay {
-    background: linear-gradient(90deg, rgba(244, 247, 248, .35), rgba(244, 247, 248, .08));
+    background: linear-gradient(90deg, rgba(244, 247, 248, .35), rgba(244, 247, 248, .08)); /* 設定區塊底色或背景內容。 */
 }
 
 .login-brand-content {
-    position: relative;
-    z-index: 1;
-    width: min(100%, clamp(280px, 34vw, 480px));
-    margin: clamp(0px, 2vh, 20px) 0 0 auto;
+    position: relative; /* 設定元素定位及其參照方式。 */
+    z-index: 1; /* 設定重疊元素的顯示順序。 */
+    width: min(100%, clamp(280px, 34vw, 480px)); /* 設定元素寬度。 */
+    margin: clamp(0px, 2vh, 20px) 0 0 auto; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .login-brand-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    color: var(--deep-sea-blue);
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 18px; /* 控制相鄰子元素的間距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     text-decoration: none;
 }
 
 .login-brand-symbol {
-    display: grid;
-    width: 84px;
-    height: 84px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    width: 84px; /* 設定元素寬度。 */
+    height: 84px; /* 設定元素高度。 */
     flex: 0 0 84px;
     place-items: center;
-    color: var(--warm-orange);
+    color: var(--warm-orange); /* 指定文字或圖示的前景色。 */
 }
 
 .login-brand-symbol svg {
-    display: block;
-    width: 100%;
-    height: 100%;
+    display: block; /* 指定元素採用的版面配置方式。 */
+    width: 100%; /* 設定元素寬度。 */
+    height: 100%; /* 設定元素高度。 */
 }
 
 .login-brand-name-group {
-    display: flex;
-    flex-direction: column;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-direction: column; /* 設定 Flex 容器的排列方向。 */
 }
 
 .login-brand-name {
-    color: var(--brand-green);
-    font-size: clamp(42px, 5vw, 76px);
-    font-weight: 800;
-    letter-spacing: .08em;
-    line-height: 1.1;
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(42px, 5vw, 76px); /* 設定文字大小。 */
+    font-weight: 800; /* 設定文字字重。 */
+    letter-spacing: .08em; /* 控制字元間距。 */
+    line-height: 1.1; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .login-brand-english {
     margin-top: 4px;
-    color: var(--brand-green);
-    font-size: clamp(18px, 2vw, 28px);
-    font-weight: 700;
-    letter-spacing: .2em;
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(18px, 2vw, 28px); /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    letter-spacing: .2em; /* 控制字元間距。 */
 }
 
 .login-brand-system-name {
-    margin: 30px 0 10px;
-    color: var(--deep-sea-blue);
-    font-size: clamp(22px, 2.5vw, 34px);
-    font-weight: 700;
-    letter-spacing: .12em;
+    margin: 30px 0 10px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(22px, 2.5vw, 34px); /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    letter-spacing: .12em; /* 控制字元間距。 */
 }
 
 .login-brand-tagline {
-    margin: 22px 0 8px;
-    color: var(--deep-sea-blue);
-    font-size: clamp(20px, 2vw, 28px);
-    font-weight: 700;
+    margin: 22px 0 8px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(20px, 2vw, 28px); /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
 }
 
 .login-brand-description {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 15px;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-size: 15px; /* 設定文字大小。 */
 }
 
 .login-brand-features {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 30px 0 0;
-    padding: 0;
-    color: var(--text-secondary);
-    font-size: 17px;
-    font-weight: 600;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    margin: 30px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 0; /* 在內容與邊框之間保留內距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-size: 17px; /* 設定文字大小。 */
+    font-weight: 600; /* 設定文字字重。 */
     list-style: none;
 }
 
 .login-brand-features li {
-    display: inline-flex;
-    align-items: center;
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
 }
 
 .login-brand-features li + li::before {
-    margin: 0 18px;
-    color: var(--brand-green);
+    margin: 0 18px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
     content: "|";
 }
 
 /* 右側登入表單、輸入欄位與錯誤訊息 */
 .login-panel {
-    display: grid;
-    min-width: 0;
-    min-height: 100vh;
-    min-height: 100svh;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    min-width: 0; /* 限制可縮小的寬度。 */
+    min-height: 100vh; /* 保留最小高度。 */
+    min-height: 100svh; /* 保留最小高度。 */
     place-items: center;
-    padding: clamp(20px, 4vw, 64px);
-    background: rgba(244, 247, 248, .28);
+    padding: clamp(20px, 4vw, 64px); /* 在內容與邊框之間保留內距。 */
+    background: rgba(244, 247, 248, .28); /* 設定區塊底色或背景內容。 */
     backdrop-filter: blur(3px);
 }
 
 .login-page .login-card {
     box-sizing: border-box;
-    width: min(100%, 460px);
-    padding: clamp(28px, 4vw, 46px);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    background: var(--surface);
-    box-shadow: 0 18px 48px rgba(16, 44, 60, .12);
+    width: min(100%, 460px); /* 設定元素寬度。 */
+    padding: clamp(28px, 4vw, 46px); /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 20px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 18px 48px rgba(16, 44, 60, .12); /* 以陰影區分面板層次。 */
 }
 
 .login-card-header {
@@ -1091,77 +1091,77 @@ body {
 }
 
 .login-eyebrow {
-    margin: 0 0 8px;
-    color: var(--brand-green);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .16em;
+    margin: 0 0 8px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    letter-spacing: .16em; /* 控制字元間距。 */
     text-transform: uppercase;
 }
 
 .login-page .login-card h1 {
-    margin: 0;
-    color: var(--deep-sea-blue);
-    font-size: 30px;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: 30px; /* 設定文字大小。 */
 }
 
 .login-page .login-description {
-    margin: 10px 0 0;
-    color: var(--text-muted);
-    font-size: 15px;
-    line-height: 1.7;
+    margin: 10px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 15px; /* 設定文字大小。 */
+    line-height: 1.7; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .login-page .login-error {
-    margin: 0 0 20px;
-    padding: 12px 14px;
-    border: 1px solid #f2b8b5;
-    border-radius: 10px;
-    background: #fff2f1;
-    color: #a8322b;
-    font-size: 14px;
-    line-height: 1.6;
+    margin: 0 0 20px; /* 在元素與周圍內容之間保留外距。 */
+    padding: 12px 14px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #f2b8b5; /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
+    background: #fff2f1; /* 設定區塊底色或背景內容。 */
+    color: #a8322b; /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    line-height: 1.6; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .login-page .login-form {
-    display: grid;
-    gap: 20px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    gap: 20px; /* 控制相鄰子元素的間距。 */
 }
 
 .login-page .login-field {
-    display: grid;
-    gap: 8px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
 }
 
 .login-page .login-field label {
-    color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 700;
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
 }
 
 .login-page .login-field input {
     box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    min-height: 50px;
-    padding: 12px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    background: var(--surface);
-    color: var(--deep-sea-blue);
+    width: 100%; /* 設定元素寬度。 */
+    min-width: 0; /* 限制可縮小的寬度。 */
+    min-height: 50px; /* 保留最小高度。 */
+    padding: 12px 14px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     font: inherit;
-    font-size: 15px;
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
+    font-size: 15px; /* 設定文字大小。 */
+    outline: none; /* 設定聚焦或選取時的外框。 */
+    transition: border-color .2s, box-shadow .2s; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .login-page .login-field input:focus {
     border-color: var(--brand-green);
-    box-shadow: 0 0 0 4px rgba(20, 107, 102, .14);
+    box-shadow: 0 0 0 4px rgba(20, 107, 102, .14); /* 以陰影區分面板層次。 */
 }
 
 .login-password-wrapper {
-    position: relative;
+    position: relative; /* 設定元素定位及其參照方式。 */
 }
 
 .login-page .login-password-wrapper input {
@@ -1169,124 +1169,124 @@ body {
 }
 
 .login-password-toggle {
-    position: absolute;
-    top: 50%;
-    right: 10px;
-    display: grid;
-    width: 36px;
-    height: 36px;
-    transform: translateY(-50%);
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    top: 50%; /* 指定上方定位距離。 */
+    right: 10px; /* 指定右側定位距離。 */
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    width: 36px; /* 設定元素寬度。 */
+    height: 36px; /* 設定元素高度。 */
+    transform: translateY(-50%); /* 調整視覺位置、旋轉或縮放。 */
     place-items: center;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
+    border: 0; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: transparent; /* 設定區塊底色或背景內容。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .login-password-toggle:hover {
-    background: var(--mint-tint);
-    color: var(--brand-green);
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
 }
 
 .login-password-eye {
-    width: 22px;
-    height: 22px;
+    width: 22px; /* 設定元素寬度。 */
+    height: 22px; /* 設定元素高度。 */
 }
 
 .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    width: 1px; /* 設定元素寬度。 */
+    height: 1px; /* 設定元素高度。 */
+    padding: 0; /* 在內容與邊框之間保留內距。 */
+    overflow: hidden; /* 決定超出容器的內容如何處理。 */
     clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
     clip-path: inset(50%);
 }
 
 .login-remember {
-    display: inline-flex;
-    width: fit-content;
-    align-items: center;
-    gap: 9px;
-    color: var(--text-secondary);
-    font-size: 14px;
-    cursor: pointer;
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    width: fit-content; /* 設定元素寬度。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 9px; /* 控制相鄰子元素的間距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .login-remember input {
-    width: 17px;
-    height: 17px;
-    margin: 0;
+    width: 17px; /* 設定元素寬度。 */
+    height: 17px; /* 設定元素高度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
     accent-color: var(--brand-green);
 }
 
 .login-page .login-button {
-    width: 100%;
-    min-height: 50px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--brand-green);
-    color: #fff;
+    width: 100%; /* 設定元素寬度。 */
+    min-height: 50px; /* 保留最小高度。 */
+    border: 0; /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
     font: inherit;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color .2s, transform .15s;
+    font-size: 16px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
+    transition: background-color .2s, transform .15s; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .login-page .login-button:hover {
-    background: var(--brand-green-hover);
+    background: var(--brand-green-hover); /* 設定區塊底色或背景內容。 */
 }
 
 .login-page .login-button:active {
-    transform: translateY(1px);
+    transform: translateY(1px); /* 調整視覺位置、旋轉或縮放。 */
 }
 
 .login-page .login-button:disabled {
-    background: var(--mint-green);
-    cursor: not-allowed;
+    background: var(--mint-green); /* 設定區塊底色或背景內容。 */
+    cursor: not-allowed; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .login-footer {
     margin-top: 28px;
     padding-top: 18px;
     border-top: 1px solid #e8eeee;
-    color: var(--text-muted);
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: center;
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 12px; /* 設定文字大小。 */
+    line-height: 1.8; /* 設定每行文字的高度與閱讀間距。 */
+    text-align: center; /* 控制文字水平對齊。 */
 }
 
 .login-footer p {
-    margin: 0;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 /* 登入頁平板與手機版 */
 @media (max-width: 900px) {
     .login-layout {
-        grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr);
+        grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr); /* 指定格線欄位的數量及尺寸。 */
     }
 
     .login-brand {
-        padding: 36px;
+        padding: 36px; /* 在內容與邊框之間保留內距。 */
     }
 
     .login-brand-symbol {
-        width: 64px;
-        height: 64px;
+        width: 64px; /* 設定元素寬度。 */
+        height: 64px; /* 設定元素高度。 */
         flex-basis: 64px;
     }
 
     .login-panel {
-        padding: 28px;
+        padding: 28px; /* 在內容與邊框之間保留內距。 */
     }
 }
 
 @media (max-width: 700px) {
     .login-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 指定格線欄位的數量及尺寸。 */
     }
 
     .login-panel {
@@ -1294,19 +1294,19 @@ body {
     }
 
     .login-brand {
-        min-height: 280px;
-        align-items: center;
-        padding: 32px 24px;
+        min-height: 280px; /* 保留最小高度。 */
+        align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+        padding: 32px 24px; /* 在內容與邊框之間保留內距。 */
     }
 
     .login-brand-content {
-        width: 100%;
-        margin: 0;
+        width: 100%; /* 設定元素寬度。 */
+        margin: 0; /* 在元素與周圍內容之間保留外距。 */
     }
 
     .login-brand-symbol {
-        width: 56px;
-        height: 56px;
+        width: 56px; /* 設定元素寬度。 */
+        height: 56px; /* 設定元素高度。 */
         flex-basis: 56px;
     }
 
@@ -1320,56 +1320,56 @@ body {
 
     .login-brand-features {
         margin-top: 18px;
-        font-size: 14px;
+        font-size: 14px; /* 設定文字大小。 */
     }
 
     .login-brand-features li + li::before {
-        margin: 0 10px;
+        margin: 0 10px; /* 在元素與周圍內容之間保留外距。 */
     }
 
     .login-panel {
-        min-height: auto;
-        padding: 28px 20px 36px;
+        min-height: auto; /* 保留最小高度。 */
+        padding: 28px 20px 36px; /* 在內容與邊框之間保留內距。 */
     }
 }
 
 @media (max-width: 420px) {
     .login-brand {
-        min-height: 240px;
-        align-items: center;
-        padding: 24px 18px;
+        min-height: 240px; /* 保留最小高度。 */
+        align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+        padding: 24px 18px; /* 在內容與邊框之間保留內距。 */
     }
 
     .login-brand-content {
-        width: 100%;
-        margin: 0;
+        width: 100%; /* 設定元素寬度。 */
+        margin: 0; /* 在元素與周圍內容之間保留外距。 */
     }
 
     .login-brand-logo {
-        gap: 10px;
+        gap: 10px; /* 控制相鄰子元素的間距。 */
     }
 
     .login-brand-symbol {
-        width: 46px;
-        height: 46px;
+        width: 46px; /* 設定元素寬度。 */
+        height: 46px; /* 設定元素高度。 */
         flex-basis: 46px;
     }
 
     .login-brand-features {
-        gap: 8px;
-        font-size: 12px;
+        gap: 8px; /* 控制相鄰子元素的間距。 */
+        font-size: 12px; /* 設定文字大小。 */
     }
 
     .login-brand-features li + li::before {
-        margin: 0 6px 0 0;
+        margin: 0 6px 0 0; /* 在元素與周圍內容之間保留外距。 */
     }
 
     .login-panel {
-        padding: 20px 14px 28px;
+        padding: 20px 14px 28px; /* 在內容與邊框之間保留內距。 */
     }
 
     .login-page .login-card {
-        padding: 26px 20px;
+        padding: 26px 20px; /* 在內容與邊框之間保留內距。 */
     }
 }
 
@@ -1377,33 +1377,33 @@ body {
    10. 側欄個人資訊、設定與登出
    ========================================================= */
 .sidebar-footer {
-    position: relative;
+    position: relative; /* 設定元素定位及其參照方式。 */
     margin-top: auto;
-    padding: 12px;
+    padding: 12px; /* 在內容與邊框之間保留內距。 */
     border-top: 1px solid rgb(255 255 255 / 15%);
 }
 
 .sidebar-settings {
-    position: relative;
+    position: relative; /* 設定元素定位及其參照方式。 */
 }
 
 .sidebar-settings-trigger {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 14px;
-    border-radius: 8px;
-    color: #fff;
-    cursor: pointer;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    padding: 11px 14px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
     list-style: none;
 }
 
 .sidebar-settings-trigger::-webkit-details-marker {
-    display: none;
+    display: none; /* 指定元素採用的版面配置方式。 */
 }
 
 .sidebar-settings-trigger::after {
-    color: #cbd5e1;
+    color: #cbd5e1; /* 指定文字或圖示的前景色。 */
     content: "+";
 }
 
@@ -1412,16 +1412,16 @@ body {
 }
 
 .sidebar-settings-panel {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 0;
-    z-index: 50;
-    width: 100%;
-    padding: 14px;
-    border: 1px solid rgba(255, 255, 255, .14);
-    border-radius: 10px;
-    background: #1b2830;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    bottom: calc(100% + 8px); /* 指定下方定位距離。 */
+    left: 0; /* 指定左側定位距離。 */
+    z-index: 50; /* 設定重疊元素的顯示順序。 */
+    width: 100%; /* 設定元素寬度。 */
+    padding: 14px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid rgba(255, 255, 255, .14); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
+    background: #1b2830; /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28); /* 以陰影區分面板層次。 */
 }
 
 .sidebar-account-info {
@@ -1431,66 +1431,66 @@ body {
 }
 
 .sidebar-account-row {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin: 0 0 10px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-direction: column; /* 設定 Flex 容器的排列方向。 */
+    gap: 3px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 10px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .sidebar-account-label,
 .sidebar-user-label,
 .sidebar-user-role {
-    color: #aebbc5;
-    font-size: 12px;
+    color: #aebbc5; /* 指定文字或圖示的前景色。 */
+    font-size: 12px; /* 設定文字大小。 */
 }
 
 .sidebar-account-value {
-    color: #fff;
-    font-size: 14px;
+    color: #fff; /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
     overflow-wrap: anywhere;
 }
 
 .sidebar-settings-link {
-    display: block;
+    display: block; /* 指定元素採用的版面配置方式。 */
     margin-bottom: 10px;
-    color: var(--mint-tint);
-    font-size: 14px;
+    color: var(--mint-tint); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
     text-decoration: none;
 }
 
 .sidebar-settings-link:hover {
-    color: #fff;
+    color: #fff; /* 指定文字或圖示的前景色。 */
     text-decoration: underline;
 }
 
 .sidebar-logout-form {
-    margin: 0;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .sidebar-logout-button {
-    width: 100%;
-    padding: 9px 12px;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 7px;
-    background: rgba(255, 255, 255, .08);
-    color: #fff;
+    width: 100%; /* 設定元素寬度。 */
+    padding: 9px 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid rgba(255, 255, 255, .25); /* 設定區塊邊框。 */
+    border-radius: 7px; /* 設定邊角圓弧大小。 */
+    background: rgba(255, 255, 255, .08); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
     font: inherit;
-    text-align: left;
-    cursor: pointer;
+    text-align: left; /* 控制文字水平對齊。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .sidebar-logout-button:hover {
-    background: rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .16); /* 設定區塊底色或背景內容。 */
 }
 
 /* 舊版側欄帳號樣式，供仍使用這些 class 的頁面沿用 */
 .sidebar-account {
-    margin: 18px 12px;
-    padding: 14px;
-    border: 1px solid rgb(255 255 255 / 12%);
-    border-radius: 10px;
-    background: rgb(255 255 255 / 7%);
-    color: #fff;
+    margin: 18px 12px; /* 在元素與周圍內容之間保留外距。 */
+    padding: 14px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid rgb(255 255 255 / 12%); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
+    background: rgb(255 255 255 / 7%); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
 }
 
 .sidebar-account-label,
@@ -1498,26 +1498,26 @@ body {
 .sidebar-user-label,
 .sidebar-user-name,
 .sidebar-user-role {
-    display: block;
+    display: block; /* 指定元素採用的版面配置方式。 */
 }
 
 .sidebar-account-name,
 .sidebar-user-name {
     overflow-wrap: anywhere;
-    color: #fff;
-    font-size: 16px;
+    color: #fff; /* 指定文字或圖示的前景色。 */
+    font-size: 16px; /* 設定文字大小。 */
 }
 
 .sidebar-account-link {
-    display: inline-block;
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
     margin-top: 10px;
-    color: var(--mint-tint);
-    font-size: 13px;
+    color: var(--mint-tint); /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
     text-decoration: none;
 }
 
 .sidebar-account-link:hover {
-    color: #fff;
+    color: #fff; /* 指定文字或圖示的前景色。 */
     text-decoration: underline;
 }
 
@@ -1526,54 +1526,54 @@ body {
 }
 
 .sidebar-user-role {
-    color: #cbd5e1;
-    font-size: 12px;
+    color: #cbd5e1; /* 指定文字或圖示的前景色。 */
+    font-size: 12px; /* 設定文字大小。 */
 }
 
 .sidebar-user-name {
-    margin: 5px 0;
+    margin: 5px 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .sidebar-account-role {
-    margin: 6px 0 14px;
-    color: #cbd5e1;
-    font-size: 13px;
+    margin: 6px 0 14px; /* 在元素與周圍內容之間保留外距。 */
+    color: #cbd5e1; /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
 }
 
 .sidebar-setting-button {
     box-sizing: border-box;
-    width: 100%;
-    min-height: 42px;
+    width: 100%; /* 設定元素寬度。 */
+    min-height: 42px; /* 保留最小高度。 */
     margin-top: 8px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    border: 0;
-    border-radius: 8px;
-    background: rgb(255 255 255 / 10%);
-    color: #fff;
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    border: 0; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: rgb(255 255 255 / 10%); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
     font: inherit;
-    text-align: left;
+    text-align: left; /* 控制文字水平對齊。 */
     text-decoration: none;
-    cursor: pointer;
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .sidebar-setting-button:hover {
-    background: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 18%); /* 設定區塊底色或背景內容。 */
 }
 
 /* =========================================================
    11. 首頁工作台與功能入口
    ========================================================= */
 .home-layout {
-    min-width: 0;
+    min-width: 0; /* 限制可縮小的寬度。 */
 }
 
 .home-dashboard {
-    width: 100%;
-    max-width: 1600px;
+    width: 100%; /* 設定元素寬度。 */
+    max-width: 1600px; /* 限制元素或區塊的最大寬度。 */
     margin-inline: auto;
-    padding: clamp(24px, 3vw, 44px);
+    padding: clamp(24px, 3vw, 44px); /* 在內容與邊框之間保留內距。 */
 }
 
 .home-dashboard .page-breadcrumb {
@@ -1581,173 +1581,173 @@ body {
 }
 
 .home-welcome {
-    position: relative;
-    display: flex;
-    min-height: 190px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    margin: 0 0 34px;
-    padding: clamp(26px, 4vw, 46px);
-    overflow: hidden;
-    border: 1px solid #d5e5e2;
+    position: relative; /* 設定元素定位及其參照方式。 */
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    min-height: 190px; /* 保留最小高度。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 28px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 34px; /* 在元素與周圍內容之間保留外距。 */
+    padding: clamp(26px, 4vw, 46px); /* 在內容與邊框之間保留內距。 */
+    overflow: hidden; /* 決定超出容器的內容如何處理。 */
+    border: 1px solid #d5e5e2; /* 設定區塊邊框。 */
     border-left: 6px solid var(--brand-green);
-    border-radius: 18px;
-    background: linear-gradient(115deg, #fff 0%, #f1f8f6 68%, #e3f2ef 100%);
-    box-shadow: 0 10px 28px rgba(16, 44, 60, .07);
+    border-radius: 18px; /* 設定邊角圓弧大小。 */
+    background: linear-gradient(115deg, #fff 0%, #f1f8f6 68%, #e3f2ef 100%); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 10px 28px rgba(16, 44, 60, .07); /* 以陰影區分面板層次。 */
 }
 
 .home-welcome-eyebrow {
-    margin: 0 0 10px !important;
-    color: var(--brand-green) !important;
-    font-size: 12px !important;
-    font-weight: 800;
-    letter-spacing: .2em;
+    margin: 0 0 10px !important; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--brand-green) !important; /* 指定文字或圖示的前景色。 */
+    font-size: 12px !important; /* 設定文字大小。 */
+    font-weight: 800; /* 設定文字字重。 */
+    letter-spacing: .2em; /* 控制字元間距。 */
 }
 
 .home-welcome h1 {
-    margin: 0 0 10px;
-    color: var(--deep-sea-blue);
-    font-size: clamp(26px, 3vw, 38px);
-    line-height: 1.3;
+    margin: 0 0 10px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(26px, 3vw, 38px); /* 設定文字大小。 */
+    line-height: 1.3; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .home-welcome p:last-child {
-    max-width: 680px;
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 15px;
-    line-height: 1.8;
+    max-width: 680px; /* 限制元素或區塊的最大寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-size: 15px; /* 設定文字大小。 */
+    line-height: 1.8; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .home-welcome-mark {
-    display: grid;
-    width: clamp(86px, 12vw, 140px);
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    width: clamp(86px, 12vw, 140px); /* 設定元素寬度。 */
     aspect-ratio: 1;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid rgba(20, 107, 102, .12);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .74);
-    color: var(--brand-green);
-    font-size: clamp(24px, 3vw, 36px);
-    font-weight: 800;
-    letter-spacing: .08em;
-    box-shadow: 0 10px 28px rgba(16, 44, 60, .08);
+    border: 1px solid rgba(20, 107, 102, .12); /* 設定區塊邊框。 */
+    border-radius: 50%; /* 設定邊角圓弧大小。 */
+    background: rgba(255, 255, 255, .74); /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(24px, 3vw, 36px); /* 設定文字大小。 */
+    font-weight: 800; /* 設定文字字重。 */
+    letter-spacing: .08em; /* 控制字元間距。 */
+    box-shadow: 0 10px 28px rgba(16, 44, 60, .08); /* 以陰影區分面板層次。 */
 }
 
 .home-feature-section {
-    margin: 0 0 34px;
+    margin: 0 0 34px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .home-section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 16px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: end; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
     margin-bottom: 16px;
 }
 
 .home-section-heading h2 {
-    margin: 0 0 5px;
-    color: var(--deep-sea-blue);
-    font-size: 22px;
+    margin: 0 0 5px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: 22px; /* 設定文字大小。 */
 }
 
 .home-section-heading p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 14px;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
 }
 
 .home-section-link {
     flex: 0 0 auto;
-    color: var(--brand-green);
-    font-size: 14px;
-    font-weight: 700;
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
     text-decoration: none;
 }
 
 .home-section-link:hover {
-    color: var(--brand-green-hover);
+    color: var(--brand-green-hover); /* 指定文字或圖示的前景色。 */
     text-decoration: underline;
 }
 
 .home-feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 指定格線欄位的數量及尺寸。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
 }
 
 .home-feature-grid-compact {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 指定格線欄位的數量及尺寸。 */
 }
 
 .home-feature-card {
-    display: grid;
-    min-width: 0;
-    min-height: 190px;
-    grid-template-columns: 48px minmax(0, 1fr);
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    min-width: 0; /* 限制可縮小的寬度。 */
+    min-height: 190px; /* 保留最小高度。 */
+    grid-template-columns: 48px minmax(0, 1fr); /* 指定格線欄位的數量及尺寸。 */
     grid-template-rows: 1fr auto;
-    gap: 12px 14px;
-    padding: 20px;
-    border: 1px solid var(--border-color);
+    gap: 12px 14px; /* 控制相鄰子元素的間距。 */
+    padding: 20px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
     border-top: 3px solid var(--mint-green);
-    border-radius: 14px;
-    background: var(--surface);
-    color: var(--deep-sea-blue);
+    border-radius: 14px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     text-decoration: none;
-    box-shadow: 0 4px 14px rgba(16, 44, 60, .045);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    box-shadow: 0 4px 14px rgba(16, 44, 60, .045); /* 以陰影區分面板層次。 */
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .home-feature-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px); /* 調整視覺位置、旋轉或縮放。 */
     border-color: rgba(20, 107, 102, .45);
-    box-shadow: 0 12px 24px rgba(16, 44, 60, .10);
+    box-shadow: 0 12px 24px rgba(16, 44, 60, .10); /* 以陰影區分面板層次。 */
 }
 
 .home-feature-card:focus-visible {
-    outline: 3px solid var(--brand-green);
+    outline: 3px solid var(--brand-green); /* 設定聚焦或選取時的外框。 */
     outline-offset: 3px;
 }
 
 .home-feature-icon {
-    display: grid;
-    width: 48px;
-    height: 48px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    width: 48px; /* 設定元素寬度。 */
+    height: 48px; /* 設定元素高度。 */
     place-items: center;
-    border-radius: 13px;
-    background: var(--mint-tint);
-    color: var(--brand-green);
-    font-size: 18px;
-    font-weight: 800;
+    border-radius: 13px; /* 設定邊角圓弧大小。 */
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 18px; /* 設定文字大小。 */
+    font-weight: 800; /* 設定文字字重。 */
 }
 
 .home-feature-card-copy {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 8px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    min-width: 0; /* 限制可縮小的寬度。 */
+    flex-direction: column; /* 設定 Flex 容器的排列方向。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
 }
 
 .home-feature-card-copy strong {
-    color: var(--deep-sea-blue);
-    font-size: 17px;
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: 17px; /* 設定文字大小。 */
 }
 
 .home-feature-card-copy > span {
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.7;
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    line-height: 1.7; /* 設定每行文字的高度與閱讀間距。 */
 }
 
 .home-feature-action {
     grid-column: 2;
     align-self: end;
-    color: var(--brand-green);
-    font-size: 13px;
-    font-weight: 700;
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
 }
 
 .home-card-create {
@@ -1755,118 +1755,118 @@ body {
 }
 
 .home-card-create .home-feature-icon {
-    background: #fff4e5;
-    color: #9a5b12;
+    background: #fff4e5; /* 設定區塊底色或背景內容。 */
+    color: #9a5b12; /* 指定文字或圖示的前景色。 */
 }
 
 .home-page-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 0 6px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 12px; /* 控制相鄰子元素的間距。 */
+    padding: 18px 0 6px; /* 在內容與邊框之間保留內距。 */
     border-top: 1px solid var(--border-color);
-    color: var(--text-muted);
-    font-size: 12px;
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 12px; /* 設定文字大小。 */
 }
 
 /* =========================================================
    12. 送餐員、路線指派與地圖
    ========================================================= */
 .delivery-route-page {
-    max-width: 1100px;
-    margin: 32px auto;
-    padding: 0 24px;
+    max-width: 1100px; /* 限制元素或區塊的最大寬度。 */
+    margin: 32px auto; /* 在元素與周圍內容之間保留外距。 */
+    padding: 0 24px; /* 在內容與邊框之間保留內距。 */
 }
 
 .delivery-route-card {
     margin-top: 24px;
-    padding: 24px;
-    border: 1px solid #dfe3e8;
-    border-radius: 12px;
-    background: var(--surface);
-    box-shadow: 0 4px 14px rgba(20, 35, 50, .06);
+    padding: 24px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #dfe3e8; /* 設定區塊邊框。 */
+    border-radius: 12px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 4px 14px rgba(20, 35, 50, .06); /* 以陰影區分面板層次。 */
 }
 
 .delivery-route-table {
-    width: 100%;
+    width: 100%; /* 設定元素寬度。 */
     margin-top: 16px;
     border-collapse: collapse;
 }
 
 .delivery-route-table th,
 .delivery-route-table td {
-    padding: 12px 14px;
+    padding: 12px 14px; /* 在內容與邊框之間保留內距。 */
     border-bottom: 1px solid #e5e8eb;
-    text-align: left;
+    text-align: left; /* 控制文字水平對齊。 */
 }
 
 .delivery-route-table th {
-    background: var(--table-header);
+    background: var(--table-header); /* 設定區塊底色或背景內容。 */
 }
 
 .delivery-route-form {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
 }
 
 .delivery-route-form select {
-    min-width: 180px;
-    min-height: 40px;
-    padding: 6px 10px;
-    border: 1px solid #cbd2d9;
-    border-radius: 8px;
-    background: var(--surface);
-    font-size: 15px;
+    min-width: 180px; /* 限制可縮小的寬度。 */
+    min-height: 40px; /* 保留最小高度。 */
+    padding: 6px 10px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid #cbd2d9; /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    font-size: 15px; /* 設定文字大小。 */
 }
 
 .delivery-message-success {
-    color: #198754;
+    color: #198754; /* 指定文字或圖示的前景色。 */
 }
 
 .delivery-staff-table {
-    background-color: var(--surface);
+    background-color: var(--surface); /* 設定底色。 */
 }
 
 .delivery-route-map {
-    z-index: 1;
-    width: 100%;
-    height: 500px;
-    margin: 20px 0;
-    border-radius: 8px;
+    z-index: 1; /* 設定重疊元素的顯示順序。 */
+    width: 100%; /* 設定元素寬度。 */
+    height: 500px; /* 設定元素高度。 */
+    margin: 20px 0; /* 在元素與周圍內容之間保留外距。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
 }
 
 .client-map-marker {
-    border: 0;
-    background: transparent;
+    border: 0; /* 設定區塊邊框。 */
+    background: transparent; /* 設定區塊底色或背景內容。 */
 }
 
 .client-map-marker span {
-    display: flex;
-    width: 30px;
-    height: 30px;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: var(--brand-green);
-    color: #fff;
-    font-weight: 700;
-    box-shadow: 0 1px 5px #555;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    width: 30px; /* 設定元素寬度。 */
+    height: 30px; /* 設定元素高度。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: center; /* 控制子項目沿主要方向的對齊方式。 */
+    border: 2px solid #fff; /* 設定區塊邊框。 */
+    border-radius: 50%; /* 設定邊角圓弧大小。 */
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
+    color: #fff; /* 指定文字或圖示的前景色。 */
+    font-weight: 700; /* 設定文字字重。 */
+    box-shadow: 0 1px 5px #555; /* 以陰影區分面板層次。 */
 }
 
 /* 路線案主拖曳排序 */
 .sortable-client-row {
-    cursor: grab;
+    cursor: grab; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .sortable-client-row.dragging {
-    opacity: .45;
+    opacity: .45; /* 設定透明程度。 */
 }
 
 .drag-handle {
-    color: var(--text-muted);
-    white-space: nowrap;
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 /* =========================================================
@@ -1875,21 +1875,21 @@ body {
 @media (max-width: 1050px) {
     .home-feature-grid,
     .home-feature-grid-compact {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* 指定格線欄位的數量及尺寸。 */
     }
 }
 
 @media (max-width: 760px) {
     .home-layout {
-        display: block;
+        display: block; /* 指定元素採用的版面配置方式。 */
     }
 
     .home-layout > .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        min-height: auto;
-        padding: 18px 20px;
+        position: relative; /* 設定元素定位及其參照方式。 */
+        width: 100%; /* 設定元素寬度。 */
+        height: auto; /* 設定元素高度。 */
+        min-height: auto; /* 保留最小高度。 */
+        padding: 18px 20px; /* 在內容與邊框之間保留內距。 */
     }
 
     .home-layout > .sidebar h2 {
@@ -1897,7 +1897,7 @@ body {
     }
 
     .home-layout > .sidebar nav {
-        gap: 4px;
+        gap: 4px; /* 控制相鄰子元素的間距。 */
     }
 
     .home-layout > .sidebar .sidebar-footer {
@@ -1907,45 +1907,45 @@ body {
 
 @media (max-width: 800px){
     .delivery-route-card {
-        overflow-x: auto;
+        overflow-x: auto; /* 處理水平方向超出的內容。 */
     }
 }
 
 @media (max-width: 600px) {
     .home-dashboard {
-        padding: 22px 16px;
+        padding: 22px 16px; /* 在內容與邊框之間保留內距。 */
     }
 
     .home-feature-grid,
     .home-feature-grid-compact {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 指定格線欄位的數量及尺寸。 */
     }
 
     .home-welcome {
-        min-height: 0;
-        align-items: flex-start;
-        padding: 24px 20px;
+        min-height: 0; /* 保留最小高度。 */
+        align-items: flex-start; /* 控制子項目沿交叉方向的對齊方式。 */
+        padding: 24px 20px; /* 在內容與邊框之間保留內距。 */
     }
 
     .home-welcome-mark {
-        width: 64px;
-        font-size: 20px;
+        width: 64px; /* 設定元素寬度。 */
+        font-size: 20px; /* 設定文字大小。 */
     }
 
     .home-page-footer {
-        flex-direction: column;
+        flex-direction: column; /* 設定 Flex 容器的排列方向。 */
     }
 }
 
 @media (max-width: 700px){
     .client-detail-page {
-        margin: 16px;
-        padding: 18px;
+        margin: 16px; /* 在元素與周圍內容之間保留外距。 */
+        padding: 18px; /* 在內容與邊框之間保留內距。 */
     }
 
     .client-detail-grid,
 .client-detail-form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 指定格線欄位的數量及尺寸。 */
     }
 
     .client-detail-form-field.is-wide {
@@ -1955,11 +1955,11 @@ body {
 
 @media (max-width: 480px){
     .password-card {
-        padding: 26px 20px;
+        padding: 26px 20px; /* 在內容與邊框之間保留內距。 */
     }
 
     .password-header h1 {
-        font-size: 26px;
+        font-size: 26px; /* 設定文字大小。 */
     }
 
     .password-actions > * {
@@ -1970,54 +1970,54 @@ body {
    14.案主列表頁：標題、搜尋列與操作工具列
    ========================================================= */
 .client-index-page {
-    min-width: 0;
+    min-width: 0; /* 限制可縮小的寬度。 */
 }
 
 .client-index-page .client-sticky-top {
-    padding: 0 0 14px;
+    padding: 0 0 14px; /* 在內容與邊框之間保留內距。 */
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 8px 14px -14px rgba(16, 44, 60, .45);
+    box-shadow: 0 8px 14px -14px rgba(16, 44, 60, .45); /* 以陰影區分面板層次。 */
 }
 
 .client-index-page .client-page-heading {
-    margin: 18px 0;
+    margin: 18px 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-page-eyebrow {
-    margin: 0 0 6px;
-    color: var(--brand-green);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .16em;
+    margin: 0 0 6px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 12px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    letter-spacing: .16em; /* 控制字元間距。 */
 }
 
 .client-page-heading h1 {
-    margin: 0;
-    color: var(--deep-sea-blue);
-    font-size: clamp(26px, 3vw, 34px);
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(26px, 3vw, 34px); /* 設定文字大小。 */
 }
 
 .client-page-description {
-    margin: 8px 0 0;
-    color: var(--text-secondary);
+    margin: 8px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 .client-search-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 20px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 20px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-search-form input[type="search"] {
-    width: min(100%, 420px);
-    min-height: 42px;
-    padding: 9px 13px;
-    border: 1px solid var(--border-color);
-    border-radius: 9px;
-    background: var(--surface);
-    color: var(--deep-sea-blue);
+    width: min(100%, 420px); /* 設定元素寬度。 */
+    min-height: 42px; /* 保留最小高度。 */
+    padding: 9px 13px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 9px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     font: inherit;
 }
 
@@ -2026,36 +2026,36 @@ body {
 .client-search-form a:focus-visible,
 .client-index-page .btn:focus-visible,
 .client-pagination-form :focus-visible {
-    outline: 3px solid rgba(101, 184, 166, .45);
+    outline: 3px solid rgba(101, 184, 166, .45); /* 設定聚焦或選取時的外框。 */
     outline-offset: 2px;
 }
 
 .client-list-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
 }
 
 .client-list-toolbar h2 {
-    margin: 0;
-    color: var(--deep-sea-blue);
-    font-size: 20px;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: 20px; /* 設定文字大小。 */
 }
 
 .client-list-toolbar p {
-    margin: 5px 0 0;
-    color: var(--text-muted);
-    font-size: 14px;
+    margin: 5px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
 }
 
 .client-index-page .client-table-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-    width: auto;
-    margin: 0;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    justify-content: flex-end; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
+    width: auto; /* 設定元素寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 /* =========================================================
@@ -2063,75 +2063,75 @@ body {
    ========================================================= */
 .client-index-page .client-table-section {
     margin-top: 22px;
-    padding: 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(16, 44, 60, .05);
+    padding: 18px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 14px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 8px 24px rgba(16, 44, 60, .05); /* 以陰影區分面板層次。 */
 }
 
 .client-table-scroll {
-    width: 100%;
-    max-height: min(68vh, 680px);
-    overflow: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
+    width: 100%; /* 設定元素寬度。 */
+    max-height: min(68vh, 680px); /* 限制最大高度。 */
+    overflow: auto; /* 決定超出容器的內容如何處理。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
     overscroll-behavior-x: contain;
 }
 
 .client-index-page .client-table {
-    min-width: 1060px;
-    margin: 0;
+    min-width: 1060px; /* 限制可縮小的寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-index-page .client-table th,
 .client-index-page .client-table td {
-    padding: 12px 14px;
+    padding: 12px 14px; /* 在內容與邊框之間保留內距。 */
     border-color: var(--border-color);
     vertical-align: middle;
 }
 
 .client-index-page .client-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--table-header);
-    color: var(--deep-sea-blue);
-    white-space: nowrap;
+    position: sticky; /* 設定元素定位及其參照方式。 */
+    top: 0; /* 指定上方定位距離。 */
+    z-index: 5; /* 設定重疊元素的顯示順序。 */
+    background: var(--table-header); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .client-index-page .client-table tbody tr:nth-child(even) {
-    background: #fbfdfd;
+    background: #fbfdfd; /* 設定區塊底色或背景內容。 */
 }
 
 .client-index-page .client-table tbody tr:hover {
-    background: var(--mint-tint);
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
 }
 
 .client-index-page .client-address-cell {
-    max-width: 280px;
+    max-width: 280px; /* 限制元素或區塊的最大寬度。 */
     overflow-wrap: anywhere;
 }
 
 .client-route-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 9px;
-    border: 1px solid rgba(20, 107, 102, .18);
-    border-radius: 999px;
-    background: var(--mint-tint);
-    color: var(--brand-green);
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    padding: 4px 9px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid rgba(20, 107, 102, .18); /* 設定區塊邊框。 */
+    border-radius: 999px; /* 設定邊角圓弧大小。 */
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .client-muted {
-    color: var(--text-muted);
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
 }
 
 .client-index-page .action-buttons {
-    flex-wrap: nowrap;
+    flex-wrap: nowrap; /* 控制空間不足時子項目是否換列。 */
 }
 
 .client-index-page .client-pagination-toolbar {
@@ -2139,49 +2139,49 @@ body {
 }
 
 .client-empty-state {
-    padding: 42px 20px;
-    border: 1px dashed var(--border-color);
-    border-radius: 12px;
-    background: var(--surface-soft);
-    text-align: center;
+    padding: 42px 20px; /* 在內容與邊框之間保留內距。 */
+    border: 1px dashed var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 12px; /* 設定邊角圓弧大小。 */
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
+    text-align: center; /* 控制文字水平對齊。 */
 }
 
 .client-empty-state h3 {
-    margin: 0 0 8px;
-    color: var(--deep-sea-blue);
+    margin: 0 0 8px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
 }
 
 .client-empty-state p {
-    margin: 0 0 18px;
-    color: var(--text-secondary);
+    margin: 0 0 18px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 .client-notice {
-    margin: 18px 0 0;
-    padding: 12px 16px;
-    border: 1px solid transparent;
-    border-radius: 9px;
+    margin: 18px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 12px 16px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid transparent; /* 設定區塊邊框。 */
+    border-radius: 9px; /* 設定邊角圓弧大小。 */
 }
 
 .client-notice-success {
     border-color: #a7d9c8;
-    background: #edf8f3;
-    color: #176b4d;
+    background: #edf8f3; /* 設定區塊底色或背景內容。 */
+    color: #176b4d; /* 指定文字或圖示的前景色。 */
 }
 
 .client-notice-error {
     border-color: #f1b5b5;
-    background: #fff3f2;
-    color: #9f2f2b;
+    background: #fff3f2; /* 設定區塊底色或背景內容。 */
+    color: #9f2f2b; /* 指定文字或圖示的前景色。 */
 }
 
 .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    width: 1px; /* 設定元素寬度。 */
+    height: 1px; /* 設定元素高度。 */
+    overflow: hidden; /* 決定超出容器的內容如何處理。 */
     clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
     clip-path: inset(50%);
 }
 
@@ -2190,40 +2190,40 @@ body {
    ========================================================= */
 @media (max-width: 760px) {
     .client-index-page {
-        padding: 22px 16px;
+        padding: 22px 16px; /* 在內容與邊框之間保留內距。 */
     }
 
     .client-index-page .client-sticky-top {
-        position: static;
+        position: static; /* 設定元素定位及其參照方式。 */
     }
 
     .client-list-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
+        align-items: flex-start; /* 控制子項目沿交叉方向的對齊方式。 */
+        flex-direction: column; /* 設定 Flex 容器的排列方向。 */
     }
 
     .client-index-page .client-table-toolbar {
-        justify-content: flex-start;
+        justify-content: flex-start; /* 控制子項目沿主要方向的對齊方式。 */
     }
 
     .client-index-page .client-table-section {
-        padding: 12px;
+        padding: 12px; /* 在內容與邊框之間保留內距。 */
     }
 
     .client-pagination-form {
-        justify-content: flex-start;
+        justify-content: flex-start; /* 控制子項目沿主要方向的對齊方式。 */
     }
 }
 
 @media (max-width: 480px) {
     .client-search-form input[type="search"] {
         flex: 1 1 100%;
-        width: 100%;
+        width: 100%; /* 設定元素寬度。 */
     }
 
     .client-index-page .client-table-toolbar .btn {
         flex: 1 1 auto;
-        text-align: center;
+        text-align: center; /* 控制文字水平對齊。 */
     }
 }
 
@@ -2231,54 +2231,54 @@ body {
    17.案主列表頁：標題、搜尋列與操作工具列
    ========================================================= */
 .client-index-page {
-    min-width: 0;
+    min-width: 0; /* 限制可縮小的寬度。 */
 }
 
 .client-index-page .client-sticky-top {
-    padding: 0 0 14px;
+    padding: 0 0 14px; /* 在內容與邊框之間保留內距。 */
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 8px 14px -14px rgba(16, 44, 60, .45);
+    box-shadow: 0 8px 14px -14px rgba(16, 44, 60, .45); /* 以陰影區分面板層次。 */
 }
 
 .client-index-page .client-page-heading {
-    margin: 18px 0;
+    margin: 18px 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-page-eyebrow {
-    margin: 0 0 6px;
-    color: var(--brand-green);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .16em;
+    margin: 0 0 6px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 12px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    letter-spacing: .16em; /* 控制字元間距。 */
 }
 
 .client-page-heading h1 {
-    margin: 0;
-    color: var(--deep-sea-blue);
-    font-size: clamp(26px, 3vw, 34px);
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: clamp(26px, 3vw, 34px); /* 設定文字大小。 */
 }
 
 .client-page-description {
-    margin: 8px 0 0;
-    color: var(--text-secondary);
+    margin: 8px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 .client-search-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 20px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 20px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-search-form input[type="search"] {
-    width: min(100%, 420px);
-    min-height: 42px;
-    padding: 9px 13px;
-    border: 1px solid var(--border-color);
-    border-radius: 9px;
-    background: var(--surface);
-    color: var(--deep-sea-blue);
+    width: min(100%, 420px); /* 設定元素寬度。 */
+    min-height: 42px; /* 保留最小高度。 */
+    padding: 9px 13px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 9px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
     font: inherit;
 }
 
@@ -2287,36 +2287,36 @@ body {
 .client-search-form a:focus-visible,
 .client-index-page .btn:focus-visible,
 .client-pagination-form :focus-visible {
-    outline: 3px solid rgba(101, 184, 166, .45);
+    outline: 3px solid rgba(101, 184, 166, .45); /* 設定聚焦或選取時的外框。 */
     outline-offset: 2px;
 }
 
 .client-list-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
 }
 
 .client-list-toolbar h2 {
-    margin: 0;
-    color: var(--deep-sea-blue);
-    font-size: 20px;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: 20px; /* 設定文字大小。 */
 }
 
 .client-list-toolbar p {
-    margin: 5px 0 0;
-    color: var(--text-muted);
-    font-size: 14px;
+    margin: 5px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
 }
 
 .client-index-page .client-table-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-    width: auto;
-    margin: 0;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
+    justify-content: flex-end; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 8px; /* 控制相鄰子元素的間距。 */
+    width: auto; /* 設定元素寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 /* =========================================================
@@ -2324,75 +2324,75 @@ body {
    ========================================================= */
 .client-index-page .client-table-section {
     margin-top: 22px;
-    padding: 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(16, 44, 60, .05);
+    padding: 18px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 14px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 8px 24px rgba(16, 44, 60, .05); /* 以陰影區分面板層次。 */
 }
 
 .client-table-scroll {
-    width: 100%;
-    max-height: min(68vh, 680px);
-    overflow: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
+    width: 100%; /* 設定元素寬度。 */
+    max-height: min(68vh, 680px); /* 限制最大高度。 */
+    overflow: auto; /* 決定超出容器的內容如何處理。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
     overscroll-behavior-x: contain;
 }
 
 .client-index-page .client-table {
-    min-width: 1060px;
-    margin: 0;
+    min-width: 1060px; /* 限制可縮小的寬度。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .client-index-page .client-table th,
 .client-index-page .client-table td {
-    padding: 12px 14px;
+    padding: 12px 14px; /* 在內容與邊框之間保留內距。 */
     border-color: var(--border-color);
     vertical-align: middle;
 }
 
 .client-index-page .client-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--table-header);
-    color: var(--deep-sea-blue);
-    white-space: nowrap;
+    position: sticky; /* 設定元素定位及其參照方式。 */
+    top: 0; /* 指定上方定位距離。 */
+    z-index: 5; /* 設定重疊元素的顯示順序。 */
+    background: var(--table-header); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .client-index-page .client-table tbody tr:nth-child(even) {
-    background: #fbfdfd;
+    background: #fbfdfd; /* 設定區塊底色或背景內容。 */
 }
 
 .client-index-page .client-table tbody tr:hover {
-    background: var(--mint-tint);
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
 }
 
 .client-index-page .client-address-cell {
-    max-width: 280px;
+    max-width: 280px; /* 限制元素或區塊的最大寬度。 */
     overflow-wrap: anywhere;
 }
 
 .client-route-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 9px;
-    border: 1px solid rgba(20, 107, 102, .18);
-    border-radius: 999px;
-    background: var(--mint-tint);
-    color: var(--brand-green);
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    padding: 4px 9px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid rgba(20, 107, 102, .18); /* 設定區塊邊框。 */
+    border-radius: 999px; /* 設定邊角圓弧大小。 */
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
+    color: var(--brand-green); /* 指定文字或圖示的前景色。 */
+    font-size: 13px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .client-muted {
-    color: var(--text-muted);
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
 }
 
 .client-index-page .action-buttons {
-    flex-wrap: nowrap;
+    flex-wrap: nowrap; /* 控制空間不足時子項目是否換列。 */
 }
 
 .client-index-page .client-pagination-toolbar {
@@ -2400,36 +2400,36 @@ body {
 }
 
 .client-empty-state {
-    padding: 42px 20px;
-    border: 1px dashed var(--border-color);
-    border-radius: 12px;
-    background: var(--surface-soft);
-    text-align: center;
+    padding: 42px 20px; /* 在內容與邊框之間保留內距。 */
+    border: 1px dashed var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 12px; /* 設定邊角圓弧大小。 */
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
+    text-align: center; /* 控制文字水平對齊。 */
 }
 
 .client-empty-state h3 {
-    margin: 0 0 8px;
-    color: var(--deep-sea-blue);
+    margin: 0 0 8px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
 }
 
 .client-empty-state p {
-    margin: 0 0 18px;
-    color: var(--text-secondary);
+    margin: 0 0 18px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 /* =========================================================
    19.案主修改表單：資料編號與手機版版面
    ========================================================= */
 .client-edit-id {
-    margin: 18px 0 0;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: var(--surface-soft);
-    color: var(--text-secondary);
+    margin: 18px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
+    color: var(--text-secondary); /* 指定文字或圖示的前景色。 */
 }
 
 .client-edit-id strong {
-    color: var(--deep-sea-blue);
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
 }
 
 .client-edit-page .client-detail-form {
@@ -2437,37 +2437,37 @@ body {
 }
 
 .client-edit-page .client-detail-form-actions .btn {
-    min-height: 40px;
-    align-items: center;
-    justify-content: center;
+    min-height: 40px; /* 保留最小高度。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: center; /* 控制子項目沿主要方向的對齊方式。 */
 }
 
 .client-notice {
-    margin: 18px 0 0;
-    padding: 12px 16px;
-    border: 1px solid transparent;
-    border-radius: 9px;
+    margin: 18px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 12px 16px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid transparent; /* 設定區塊邊框。 */
+    border-radius: 9px; /* 設定邊角圓弧大小。 */
 }
 
 .client-notice-success {
     border-color: #a7d9c8;
-    background: #edf8f3;
-    color: #176b4d;
+    background: #edf8f3; /* 設定區塊底色或背景內容。 */
+    color: #176b4d; /* 指定文字或圖示的前景色。 */
 }
 
 .client-notice-error {
     border-color: #f1b5b5;
-    background: #fff3f2;
-    color: #9f2f2b;
+    background: #fff3f2; /* 設定區塊底色或背景內容。 */
+    color: #9f2f2b; /* 指定文字或圖示的前景色。 */
 }
 
 .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    width: 1px; /* 設定元素寬度。 */
+    height: 1px; /* 設定元素高度。 */
+    overflow: hidden; /* 決定超出容器的內容如何處理。 */
     clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
     clip-path: inset(50%);
 }
 
@@ -2476,33 +2476,33 @@ body {
    ========================================================= */
 @media (max-width: 760px) {
     .client-index-page {
-        padding: 22px 16px;
+        padding: 22px 16px; /* 在內容與邊框之間保留內距。 */
     }
 
     .client-index-page .client-sticky-top {
-        position: static;
+        position: static; /* 設定元素定位及其參照方式。 */
     }
 
     .client-list-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
+        align-items: flex-start; /* 控制子項目沿交叉方向的對齊方式。 */
+        flex-direction: column; /* 設定 Flex 容器的排列方向。 */
     }
 
     .client-index-page .client-table-toolbar {
-        justify-content: flex-start;
+        justify-content: flex-start; /* 控制子項目沿主要方向的對齊方式。 */
     }
 
     .client-index-page .client-table-section {
-        padding: 12px;
+        padding: 12px; /* 在內容與邊框之間保留內距。 */
     }
 
     .client-edit-page {
-        margin: 12px auto;
-        padding: 20px;
+        margin: 12px auto; /* 在元素與周圍內容之間保留外距。 */
+        padding: 20px; /* 在內容與邊框之間保留內距。 */
     }
 
     .client-edit-page .client-detail-form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 指定格線欄位的數量及尺寸。 */
     }
 
     .client-edit-page .client-detail-form-field.is-wide {
@@ -2510,19 +2510,19 @@ body {
     }
 
     .client-pagination-form {
-        justify-content: flex-start;
+        justify-content: flex-start; /* 控制子項目沿主要方向的對齊方式。 */
     }
 }
 
 @media (max-width: 480px) {
     .client-search-form input[type="search"] {
         flex: 1 1 100%;
-        width: 100%;
+        width: 100%; /* 設定元素寬度。 */
     }
 
     .client-index-page .client-table-toolbar .btn {
         flex: 1 1 auto;
-        text-align: center;
+        text-align: center; /* 控制文字水平對齊。 */
     }
 }
 /* =========================================================
@@ -2530,269 +2530,269 @@ body {
    ========================================================= */
 
 .delivery-staff-card {
-    width: 100%;
-    min-width: 0;
+    width: 100%; /* 設定元素寬度。 */
+    min-width: 0; /* 限制可縮小的寬度。 */
     margin-top: 24px;
-    padding: 20px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 6px 20px rgb(16 44 60 / 6%);
+    padding: 20px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 14px; /* 設定邊角圓弧大小。 */
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 6px 20px rgb(16 44 60 / 6%); /* 以陰影區分面板層次。 */
 }
 
 .delivery-staff-list-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 0 0 16px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    justify-content: space-between; /* 控制子項目沿主要方向的對齊方式。 */
+    gap: 16px; /* 控制相鄰子元素的間距。 */
+    margin: 0 0 16px; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .delivery-staff-list-heading h2,
 .delivery-staff-description {
-    margin: 0;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
 }
 
 .delivery-staff-description {
     margin-top: 6px;
-    color: var(--text-muted);
-    font-size: 14px;
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
 }
 
 .delivery-staff-table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
+    width: 100%; /* 設定元素寬度。 */
+    overflow-x: auto; /* 處理水平方向超出的內容。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
     -webkit-overflow-scrolling: touch;
 }
 
 .delivery-staff-table {
-    width: 100%;
-    min-width: 1100px;
+    width: 100%; /* 設定元素寬度。 */
+    min-width: 1100px; /* 限制可縮小的寬度。 */
     border-collapse: collapse;
-    background: var(--surface);
+    background: var(--surface); /* 設定區塊底色或背景內容。 */
 }
 
 .delivery-staff-table th,
 .delivery-staff-table td {
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    text-align: left;
+    padding: 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    text-align: left; /* 控制文字水平對齊。 */
     vertical-align: middle;
 }
 
 .delivery-staff-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: var(--table-header);
-    color: var(--deep-sea-blue);
-    white-space: nowrap;
+    position: sticky; /* 設定元素定位及其參照方式。 */
+    top: 0; /* 指定上方定位距離。 */
+    z-index: 1; /* 設定重疊元素的顯示順序。 */
+    background: var(--table-header); /* 設定區塊底色或背景內容。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .delivery-staff-table tbody tr:nth-child(even) {
-    background: var(--surface-soft);
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
 }
 
 .delivery-staff-table tbody tr:hover {
-    background: var(--mint-tint);
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
 }
 
 .delivery-staff-table td:last-child {
-    min-width: 280px;
+    min-width: 280px; /* 限制可縮小的寬度。 */
 }
 
 .staff-status {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
+    padding: 4px 10px; /* 在內容與邊框之間保留內距。 */
+    border-radius: 999px; /* 設定邊角圓弧大小。 */
+    font-size: 13px; /* 設定文字大小。 */
+    font-weight: 700; /* 設定文字字重。 */
+    white-space: nowrap; /* 控制空白保留及文字換行情形。 */
 }
 
 .staff-status-active {
-    background: #e5f4ed;
-    color: #176b45;
+    background: #e5f4ed; /* 設定區塊底色或背景內容。 */
+    color: #176b45; /* 指定文字或圖示的前景色。 */
 }
 
 .staff-status-inactive {
-    background: #fce8e8;
-    color: #a12828;
+    background: #fce8e8; /* 設定區塊底色或背景內容。 */
+    color: #a12828; /* 指定文字或圖示的前景色。 */
 }
 
 .delivery-staff-empty {
-    margin: 0;
-    padding: 24px 12px;
-    color: var(--text-muted);
-    text-align: center;
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 24px 12px; /* 在內容與邊框之間保留內距。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
+    text-align: center; /* 控制文字水平對齊。 */
 }
 
 @media (max-width: 768px) {
     .delivery-staff-card {
-        padding: 14px;
+        padding: 14px; /* 在內容與邊框之間保留內距。 */
     }
 
     .delivery-staff-list-heading {
-        align-items: flex-start;
-        flex-wrap: wrap;
+        align-items: flex-start; /* 控制子項目沿交叉方向的對齊方式。 */
+        flex-wrap: wrap; /* 控制空間不足時子項目是否換列。 */
     }
 
     .delivery-staff-table-wrap:focus-visible {
-        outline: 3px solid var(--mint-green);
+        outline: 3px solid var(--mint-green); /* 設定聚焦或選取時的外框。 */
         outline-offset: 3px;
     }
 }
 
 /* 送餐員修改頁：餐線勾選區 */
 .delivery-route-choice {
-    margin: 24px 0 0;
-    padding: 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
+    margin: 24px 0 0; /* 在元素與周圍內容之間保留外距。 */
+    padding: 18px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 10px; /* 設定邊角圓弧大小。 */
 }
 
 .delivery-route-choice legend {
-    padding: 0 8px;
-    color: var(--deep-sea-blue);
-    font-weight: 700;
+    padding: 0 8px; /* 在內容與邊框之間保留內距。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-weight: 700; /* 設定文字字重。 */
 }
 
 .delivery-route-help,
 .delivery-route-empty {
-    margin: 0 0 12px;
-    color: var(--text-muted);
+    margin: 0 0 12px; /* 在元素與周圍內容之間保留外距。 */
+    color: var(--text-muted); /* 指定文字或圖示的前景色。 */
 }
 
 .delivery-route-checkbox-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
+    display: grid; /* 指定元素採用的版面配置方式。 */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* 指定格線欄位的數量及尺寸。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
 }
 
 .delivery-route-checkbox {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--surface-soft);
-    cursor: pointer;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    min-height: 44px; /* 保留最小高度。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 9px; /* 控制相鄰子元素的間距。 */
+    padding: 10px 12px; /* 在內容與邊框之間保留內距。 */
+    border: 1px solid var(--border-color); /* 設定區塊邊框。 */
+    border-radius: 8px; /* 設定邊角圓弧大小。 */
+    background: var(--surface-soft); /* 設定區塊底色或背景內容。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
 }
 
 .delivery-route-checkbox:hover {
     border-color: var(--mint-green);
-    background: var(--mint-tint);
+    background: var(--mint-tint); /* 設定區塊底色或背景內容。 */
 }
 
 .delivery-route-checkbox input {
-    width: 18px;
-    height: 18px;
+    width: 18px; /* 設定元素寬度。 */
+    height: 18px; /* 設定元素高度。 */
     accent-color: var(--brand-green);
 }
 
 .delivery-route-checkbox span {
-    color: var(--deep-sea-blue);
-    font-weight: 600;
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-weight: 600; /* 設定文字字重。 */
 }
 
 /* 送餐員啟用狀態：自訂開關 */
 .client-detail-form-field .staff-status-toggle {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
+    display: flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    min-height: 44px; /* 保留最小高度。 */
 }
 
 /* 隱藏原生方框，但保留鍵盤與螢幕閱讀器操作 */
 .client-detail-form-field input.staff-switch-input {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    min-height: 1px !important;
-    margin: -1px !important;
-    padding: 0 !important;
-    overflow: hidden !important;
+    position: absolute !important; /* 設定元素定位及其參照方式。 */
+    width: 1px !important; /* 設定元素寬度。 */
+    height: 1px !important; /* 設定元素高度。 */
+    min-height: 1px !important; /* 保留最小高度。 */
+    margin: -1px !important; /* 在元素與周圍內容之間保留外距。 */
+    padding: 0 !important; /* 在內容與邊框之間保留內距。 */
+    overflow: hidden !important; /* 決定超出容器的內容如何處理。 */
     clip: rect(0, 0, 0, 0) !important;
-    white-space: nowrap !important;
-    border: 0 !important;
-    opacity: 0 !important;
+    white-space: nowrap !important; /* 控制空白保留及文字換行情形。 */
+    border: 0 !important; /* 設定區塊邊框。 */
+    opacity: 0 !important; /* 設定透明程度。 */
 }
 
 /* 開關軌道與狀態文字 */
 .client-detail-form-field .staff-switch-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    cursor: pointer;
+    display: inline-flex; /* 指定元素採用的版面配置方式。 */
+    align-items: center; /* 控制子項目沿交叉方向的對齊方式。 */
+    gap: 10px; /* 控制相鄰子元素的間距。 */
+    margin: 0; /* 在元素與周圍內容之間保留外距。 */
+    cursor: pointer; /* 設定滑鼠移過時的游標提示。 */
     user-select: none;
 }
 
 .staff-switch-track {
-    position: relative;
-    display: inline-block;
+    position: relative; /* 設定元素定位及其參照方式。 */
+    display: inline-block; /* 指定元素採用的版面配置方式。 */
     flex: 0 0 52px;
-    width: 52px;
-    height: 30px;
-    border-radius: 999px;
-    background: #94a3b8;
-    transition: background-color .2s ease;
+    width: 52px; /* 設定元素寬度。 */
+    height: 30px; /* 設定元素高度。 */
+    border-radius: 999px; /* 設定邊角圓弧大小。 */
+    background: #94a3b8; /* 設定區塊底色或背景內容。 */
+    transition: background-color .2s ease; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .staff-switch-knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
-    transition: transform .2s ease;
+    position: absolute; /* 設定元素定位及其參照方式。 */
+    top: 3px; /* 指定上方定位距離。 */
+    left: 3px; /* 指定左側定位距離。 */
+    width: 24px; /* 設定元素寬度。 */
+    height: 24px; /* 設定元素高度。 */
+    border-radius: 50%; /* 設定邊角圓弧大小。 */
+    background: #fff; /* 設定區塊底色或背景內容。 */
+    box-shadow: 0 1px 4px rgb(0 0 0 / 20%); /* 以陰影區分面板層次。 */
+    transition: transform .2s ease; /* 設定狀態變化需要過渡的屬性與時間。 */
 }
 
 .staff-switch-text {
-    min-width: 34px;
-    color: var(--deep-sea-blue);
-    font-size: 14px;
-    font-weight: 600;
+    min-width: 34px; /* 限制可縮小的寬度。 */
+    color: var(--deep-sea-blue); /* 指定文字或圖示的前景色。 */
+    font-size: 14px; /* 設定文字大小。 */
+    font-weight: 600; /* 設定文字字重。 */
 }
 
 .staff-switch-on {
-    display: none;
+    display: none; /* 指定元素採用的版面配置方式。 */
 }
 
 .staff-switch-off {
-    display: inline;
+    display: inline; /* 指定元素採用的版面配置方式。 */
 }
 
 /* 勾選後切換為啟用狀態 */
 .client-detail-form-field input.staff-switch-input:checked
     + .staff-switch-label .staff-switch-track {
-    background: var(--brand-green);
+    background: var(--brand-green); /* 設定區塊底色或背景內容。 */
 }
 
 .client-detail-form-field input.staff-switch-input:checked
     + .staff-switch-label .staff-switch-knob {
-    transform: translateX(22px);
+    transform: translateX(22px); /* 調整視覺位置、旋轉或縮放。 */
 }
 
 .client-detail-form-field input.staff-switch-input:checked
     + .staff-switch-label .staff-switch-on {
-    display: inline;
+    display: inline; /* 指定元素採用的版面配置方式。 */
 }
 
 .client-detail-form-field input.staff-switch-input:checked
     + .staff-switch-label .staff-switch-off {
-    display: none;
+    display: none; /* 指定元素採用的版面配置方式。 */
 }
 
 /* 使用鍵盤切換時顯示焦點 */
 .client-detail-form-field input.staff-switch-input:focus-visible
     + .staff-switch-label .staff-switch-track {
-    outline: 3px solid var(--mint-green);
+    outline: 3px solid var(--mint-green); /* 設定聚焦或選取時的外框。 */
     outline-offset: 3px;
 }

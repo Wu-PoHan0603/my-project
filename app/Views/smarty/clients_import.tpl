@@ -49,6 +49,7 @@
                     {$csrfField nofilter}
 
                     <div class="delivery-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="excel_file">Excel 檔案</label>
 
                         {* 限制選擇 Excel 格式檔案 *}

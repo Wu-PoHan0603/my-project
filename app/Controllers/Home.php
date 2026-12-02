@@ -2,10 +2,14 @@
 
 namespace App\Controllers;
 
+// 宣告 Home 類別，將此元件的設定與操作集中在同一處。
 class Home extends BaseController
 {
+    // 整理頁面所需的資料，交由模板呈現。
     public function index() {
+        // 送餐員登入後直達任務列表，避免進入管理首頁。
         if (session()->get('role') === 'courier') {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()->to(site_url('operations'));
         }
         

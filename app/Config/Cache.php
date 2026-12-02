@@ -12,6 +12,7 @@ use CodeIgniter\Cache\Handlers\RedisHandler;
 use CodeIgniter\Cache\Handlers\WincacheHandler;
 use CodeIgniter\Config\BaseConfig;
 
+// 宣告 Cache 類別，將此元件的設定與操作集中在同一處。
 class Cache extends BaseConfig
 {
     /**

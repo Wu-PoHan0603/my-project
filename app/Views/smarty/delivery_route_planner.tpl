@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {* 連結本頁需要使用的樣式資源。 *}
     <link rel="stylesheet" href="{$cssUrl}">
 
     {* Leaflet 地圖樣式 *}
@@ -17,20 +18,25 @@
     <div class="layout">
         {$sidebarHtml nofilter}
 
+        {* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 *}
         <main class="content">
             {$breadcrumbHtml nofilter}
 
             <h1>餐線規劃地圖</h1>
             <div class="page-actions"><a href="{$liveMapUrl}" class="btn btn-secondary">返回即時地圖</a></div>
 
+            {* 用區段整理同一主題的內容，與相鄰的操作區分開。 *}
             <section class="delivery-staff-card">
                 <h2>選擇縣市與餐線</h2>
 
                 <div class="delivery-form-field">
+                    {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                     <label for="planner-city">縣市</label>
+                    {* 下拉選單顯示可選值，提交選項的 value。 *}
                     <select id="planner-city">
                         <option value="">請選擇縣市</option>
 
+                        {* 遍歷控制器傳來的 cities，每筆使用同一個模板區塊。 *}
                         {foreach $cities as $city}
                             <option
                                 value="{$city|escape:'html'}"
@@ -43,13 +49,16 @@
                 </div>
 
                 <div class="delivery-form-field">
+                    {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                     <label for="planner-route">餐線</label>
+                    {* 下拉選單顯示可選值，提交選項的 value。 *}
                     <select id="planner-route" disabled>
                         <option value="">請先選擇縣市</option>
 
+                        {* 遍歷控制器傳來的 plannerRoutes，每筆使用同一個模板區塊。 *}
                         {foreach $plannerRoutes as $route}
                             <option value="{$route.id}">
-                                路線 {$route.route_no|escape:'html'}
+                                餐線 {$route.route_name|default:$route.route_no}{if $route.service_area} · {$route.service_area}{/if}
                             </option>
                         {/foreach}
                     </select>
@@ -69,6 +78,7 @@
                 data-endpoint="{$routePlannerUrl|escape:'html'}/data"
             ></div>
 
+            {* 用區段整理同一主題的內容，與相鄰的操作區分開。 *}
             <section class="delivery-staff-card">
                 <h2>送餐順序</h2>
                 <ol id="planner-client-list">
@@ -83,6 +93,7 @@
 
     {* 切換縣市或餐線時，即時更新地圖和送餐順序 *}
     {literal}
+    {* 由這裡載入或執行本頁需要的瀏覽器程式。 *}
     <script>
         const citySelect = document.getElementById('planner-city');
         const routeSelect = document.getElementById('planner-route');
@@ -282,7 +293,7 @@
                 data.routes.forEach((route) => {
                     const option = document.createElement('option');
                     option.value = route.id;
-                    option.textContent = '路線 ' + route.route_no;
+                    option.textContent = '餐線 ' + (route.route_name || route.route_no) + (route.service_area ? ' · ' + route.service_area : '');
                     routeSelect.appendChild(option);
                 });
 

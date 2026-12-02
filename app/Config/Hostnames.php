@@ -2,6 +2,7 @@
 
 namespace Config;
 
+// 宣告 Hostnames 類別，將此元件的設定與操作集中在同一處。
 class Hostnames
 {
     // List of known two-part TLDs for subdomain extraction

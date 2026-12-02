@@ -1,7 +1,9 @@
 // 找到所有姓名照片預覽區
 document.querySelectorAll('.js-photo-preview').forEach((nameButton) => {
     const preview = nameButton.querySelector('.client-photo-popover');
+    // 取得或初始化照片元素。
     const image = nameButton.querySelector('.client-photo-image');
+    // 取得或初始化操作提示。
     const message = nameButton.querySelector('.client-photo-message');
 
     // 滑鼠滑過或鍵盤選取姓名時，載入這位案主的照片

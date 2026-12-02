@@ -6,6 +6,7 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Format\JSONFormatter;
 use CodeIgniter\Format\XMLFormatter;
 
+// 宣告 Format 類別，將此元件的設定與操作集中在同一處。
 class Format extends BaseConfig
 {
     /**

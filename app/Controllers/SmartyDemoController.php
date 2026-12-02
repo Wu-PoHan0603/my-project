@@ -4,8 +4,10 @@ namespace App\Controllers; // 指定 Controller 的命名空間
 
 use App\Libraries\SmartyEngine; // 載入剛建立的 Smarty 元件
 
+// 宣告 SmartyDemoController 類別，將此元件的設定與操作集中在同一處。
 class SmartyDemoController extends BaseController // 建立 Smarty 測試 Controller
 {
+    // 整理頁面所需的資料，交由模板呈現。
     public function index()
     {
         // 建立 Smarty 元件，使用先前設定好的模板與快取資料夾

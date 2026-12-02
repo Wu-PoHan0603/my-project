@@ -5,6 +5,7 @@ namespace Config;
 use CodeIgniter\Config\View as BaseView;
 use CodeIgniter\View\ViewDecoratorInterface;
 
+// 宣告 View 類別，將此元件的設定與操作集中在同一處。
 class View extends BaseView
 {
     /**

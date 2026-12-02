@@ -29,8 +29,11 @@ class Kint
      */
     public $plugins;
 
+    // 定義 maxDepth 的初始值，供目前元件使用或讓部署設定覆寫。
     public int $maxDepth           = 6;
+    // 定義 displayCalledFrom 的初始值，供目前元件使用或讓部署設定覆寫。
     public bool $displayCalledFrom = true;
+    // 定義 expanded 的初始值，供目前元件使用或讓部署設定覆寫。
     public bool $expanded          = false;
 
     /*
@@ -39,6 +42,7 @@ class Kint
     |--------------------------------------------------------------------------
     */
     public string $richTheme = 'aante-light.css';
+    // 定義 richFolder 的初始值，供目前元件使用或讓部署設定覆寫。
     public bool $richFolder  = false;
 
     /**
@@ -57,7 +61,10 @@ class Kint
     |--------------------------------------------------------------------------
     */
     public bool $cliColors      = true;
+    // 定義 cliForceUTF8 的初始值，供目前元件使用或讓部署設定覆寫。
     public bool $cliForceUTF8   = false;
+    // 定義 cliDetectWidth 的初始值，供目前元件使用或讓部署設定覆寫。
     public bool $cliDetectWidth = true;
+    // 定義 cliMinWidth 的初始值，供目前元件使用或讓部署設定覆寫。
     public int $cliMinWidth     = 40;
 }

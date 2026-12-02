@@ -4,6 +4,7 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 
+// 宣告 ClientModel 類別，將此元件的設定與操作集中在同一處。
 class ClientModel extends Model
 {
     // 資料表名稱
@@ -34,7 +35,9 @@ class ClientModel extends Model
 
     // 指定新增、更新、軟刪除各自使用的欄位名稱
     protected $createdField = 'b_date';
+    // 定義 updatedField 的初始值，供目前元件使用或讓部署設定覆寫。
     protected $updatedField = 'e_date';
+    // 定義 deletedField 的初始值，供目前元件使用或讓部署設定覆寫。
     protected $deletedField = 'd_date';
 
     //還原已軟刪除的案主
@@ -42,7 +45,9 @@ class ClientModel extends Model
     {
         //將指定資料的d_date改回NULL
         return (bool) $this->builder()
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where($this->primaryKey, $id)
+            // 更新符合查詢條件的舊記錄。
             ->update([$this->deletedField => null,]);
     }
 }

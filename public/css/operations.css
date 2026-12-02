@@ -5,8 +5,8 @@
     --orange: #f4b86a;
     --background: #f4f7f8;
     font: 16px/1.55 Inter, "Noto Sans TC", system-ui, sans-serif;
-    color: var(--ink);
-    background: var(--background);
+    color: var(--ink); /* 指定文字或圖示的前景色。 */
+    background: var(--background); /* 設定區塊底色或背景內容。 */
 }
 body { margin: 0; }
 a { color: var(--green); }

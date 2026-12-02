@@ -17,27 +17,33 @@ class DeliveryStaffController extends Controller
         $staffModel = new DeliveryStaffModel();
 
         // 查詢送餐員，最新建立的資料顯示在前面
+        // 一次收齊送餐員與所屬餐線，沒有餐線的送餐員也會保留。
         $staffList = $staffModel
+            // 指定本次查詢需要的欄位。
             ->select(
                 'delivery_staff.*,
                 users.username AS app_account,
                 GROUP_CONCAT(
-                    delivery_routes.route_no
+                    COALESCE(delivery_routes.route_name, delivery_routes.route_no)
                     ORDER BY delivery_routes.route_no
                     SEPARATOR ", "
                 ) AS route_numbers'
             )
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'users',
                 'users.id = delivery_staff.user_id',
                 'left'
             )
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'delivery_routes',
                 'delivery_routes.delivery_staff_id = delivery_staff.id',
                 'left'
             )
+            // 將具有相同欄位值的查詢記錄分組。
             ->groupBy('delivery_staff.id')
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('delivery_staff.id', 'DESC')
             ->findAll();
 
@@ -80,35 +86,42 @@ class DeliveryStaffController extends Controller
     // 顯示指定送餐員的詳細資料
     public function detail(int $id)
     {
+        // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
         $staffModel = new DeliveryStaffModel();
 
         // 同時查詢送餐員資料、APP 帳號與負責餐線
         $staff = $staffModel
+            // 指定本次查詢需要的欄位。
             ->select(
                 'delivery_staff.*,
                 users.username AS app_account,
                 GROUP_CONCAT(
-                    delivery_routes.route_no
+                    COALESCE(delivery_routes.route_name, delivery_routes.route_no)
                     ORDER BY delivery_routes.route_no
                     SEPARATOR ", "
                 ) AS route_numbers'
             )
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'users',
                 'users.id = delivery_staff.user_id',
                 'left'
             )
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'delivery_routes',
                 'delivery_routes.delivery_staff_id = delivery_staff.id',
                 'left'
             )
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('delivery_staff.id', $id)
+            // 將具有相同欄位值的查詢記錄分組。
             ->groupBy('delivery_staff.id')
             ->first();
 
         // 找不到送餐員時顯示 404
         if ($staff === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound(
                 '找不到指定送餐員'
             );
@@ -227,19 +240,24 @@ class DeliveryStaffController extends Controller
             ],
         ];
 
+        // 用已定義的欄位規則驗證輸入資料。
         if (! $this->validateData($data, $rules, $messages)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/create')
                 ->with('errors', $this->validator->getErrors())
                 ->with('oldStaffInput', $oldStaffInput);
         }
 
+        // 取得本步驟後續使用的資料庫連線。
         $db = db_connect();
+        // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
         $staffModel = new DeliveryStaffModel();
 
         // 用交易確保 users 和 delivery_staff 同時成功或同時取消
         $db->transBegin();
 
+        // 新增符合欄位規則的記錄。
         $db->table('users')->insert([
             'username'      => $data['username'],
             'password_hash' => password_hash($data['password'], PASSWORD_DEFAULT),
@@ -249,8 +267,10 @@ class DeliveryStaffController extends Controller
         ]);
 
         if ($db->transStatus() === false) {
+            // 取消交易中的寫入，保留原本的資料狀態。
             $db->transRollback();
 
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/create')
                 ->with('error', '登入帳號建立失敗，請確認 APP 帳號是否已使用。')
@@ -272,17 +292,22 @@ class DeliveryStaffController extends Controller
             'is_active'  => 1,
         ];
 
+        // 新增符合欄位規則的記錄。
         if (! $staffModel->insert($staffData) || $db->transStatus() === false) {
+            // 取消交易中的寫入，保留原本的資料狀態。
             $db->transRollback();
 
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/create')
                 ->with('error', '送餐員資料新增失敗，請稍後再試。')
                 ->with('oldStaffInput', $oldStaffInput);
         }
 
+        // 提交交易中已成功執行的寫入。
         $db->transCommit();
 
+        // 結束目前處理，將瀏覽器導向下一個頁面。
         return redirect()
             ->to('/delivery_staff')
             ->with('success', '送餐員與登入帳號新增成功。');
@@ -291,11 +316,14 @@ class DeliveryStaffController extends Controller
     // 顯示指定送餐員的修改表單
     public function edit(int $id)
     {
+        // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
         $staffModel = new DeliveryStaffModel();
 
         // 查詢送餐員資料，並讀取關聯的 APP 登入帳號
         $staff = $staffModel
+            // 指定本次查詢需要的欄位。
             ->select('delivery_staff.*, users.username AS app_account')
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'users',
                 'users.id = delivery_staff.user_id',
@@ -305,6 +333,7 @@ class DeliveryStaffController extends Controller
 
         // 找不到送餐員資料時顯示 404
         if ($staff === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound(
                 '找不到指定送餐員'
             );
@@ -313,18 +342,24 @@ class DeliveryStaffController extends Controller
         // 查詢尚未指派，或目前已指派給這位送餐員的餐線
         $routes = db_connect()
             ->table('delivery_routes')
+            // 指定本次查詢需要的欄位。
             ->select('id, route_no, delivery_staff_id')
             ->groupStart()
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('delivery_staff_id', null)
                 ->orWhere('delivery_staff_id', $id)
             ->groupEnd()
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('route_no', 'ASC')
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         // 整理目前已指派給這位送餐員的餐線資料編號
         $selectedRouteIds = [];
 
+        // 依序處理路由表。
         foreach ($routes as $route) {
             if ((int) ($route['delivery_staff_id'] ?? 0) === $id) {
                 $selectedRouteIds[] = (int) $route['id'];
@@ -342,15 +377,19 @@ class DeliveryStaffController extends Controller
     // 接收並更新指定送餐員資料
     public function update(int $id)
     {
+        // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
         $staffModel = new DeliveryStaffModel();
+        // 取得本步驟後續使用的指定送餐員。
         $staff = $staffModel->find($id);
 
         if ($staff === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound('找不到指定送餐員');
         }
 
         // 修改 APP 帳號需要找到關聯的 users 資料
         if (empty($staff['user_id'])) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/' . $id . '/edit')
                 ->with('error', '這位送餐員尚未連結登入帳號，無法修改 APP 帳號。');
@@ -384,6 +423,7 @@ class DeliveryStaffController extends Controller
             'is_active' => 'required|in_list[0,1]',
         ];
 
+        // 整理 $messages使用的欄位與值。
         $messages = [
             'username' => [
                 'required' => '請輸入 APP 帳號。',
@@ -421,7 +461,9 @@ class DeliveryStaffController extends Controller
             ],
         ];
 
+        // 用已定義的欄位規則驗證輸入資料。
         if (! $this->validateData($data, $rules, $messages)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/' . $id . '/edit')
                 ->withInput()
@@ -431,7 +473,9 @@ class DeliveryStaffController extends Controller
         // route_ids[] 是多選欄位；未勾選任何路線時會是空陣列
         $routeIds = $this->request->getPost('route_ids') ?? [];
 
+        // 用 is_array 檢查資料是否符合接下來操作需要的條件。
         if (! is_array($routeIds)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/' . $id . '/edit')
                 ->withInput()
@@ -441,12 +485,16 @@ class DeliveryStaffController extends Controller
         // 確認選取的路線目前未指派，或原本就屬於這位送餐員
         $availableRoutes = db_connect()
             ->table('delivery_routes')
+            // 指定本次查詢需要的欄位。
             ->select('id')
             ->groupStart()
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('delivery_staff_id', null)
                 ->orWhere('delivery_staff_id', $id)
             ->groupEnd()
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         $availableRouteIds = array_map(
@@ -454,10 +502,12 @@ class DeliveryStaffController extends Controller
             array_column($availableRoutes, 'id')
         );
 
+        // 依序處理 $routeIds 中的資料。
         foreach ($routeIds as $routeId) {
             if (! ctype_digit((string) $routeId)
                 || ! in_array((int) $routeId, $availableRouteIds, true)
             ) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to('/delivery_staff/' . $id . '/edit')
                     ->withInput()
@@ -467,7 +517,9 @@ class DeliveryStaffController extends Controller
 
         $routeIds = array_values(array_unique(array_map('intval', $routeIds)));
 
+        // 取得本步驟後續使用的資料庫連線。
         $db = db_connect();
+        // 開始資料庫交易，後續寫入一起提交或回復。
         $db->transBegin();
 
         // 更新登入帳號名稱；有填新密碼時才更新密碼
@@ -484,7 +536,9 @@ class DeliveryStaffController extends Controller
         }
 
         $db->table('users')
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('id', $staff['user_id'])
+            // 更新符合查詢條件的舊記錄。
             ->update($userData);
 
         // 更新送餐員個人資料
@@ -498,30 +552,40 @@ class DeliveryStaffController extends Controller
             'is_active' => (int) $data['is_active'],
         ];
 
+        // 更新符合查詢條件的舊記錄。
         $staffUpdated = $staffModel->update($id, $staffData);
 
         // 先清除這位送餐員原本的路線，再套用表單中勾選的路線
         $db->table('delivery_routes')
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('delivery_staff_id', $id)
+            // 更新符合查詢條件的舊記錄。
             ->update(['delivery_staff_id' => null]);
 
+        // 用 empty 檢查資料是否符合接下來操作需要的條件。
         if (! empty($routeIds)) {
             $db->table('delivery_routes')
+                // 只保留識別值在指定清單中的記錄。
                 ->whereIn('id', $routeIds)
+                // 更新符合查詢條件的舊記錄。
                 ->update(['delivery_staff_id' => $id]);
         }
 
         if (! $staffUpdated || $db->transStatus() === false) {
+            // 取消交易中的寫入，保留原本的資料狀態。
             $db->transRollback();
 
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/' . $id . '/edit')
                 ->withInput()
                 ->with('error', '送餐員資料更新失敗，請稍後再試。');
         }
 
+        // 提交交易中已成功執行的寫入。
         $db->transCommit();
 
+        // 結束目前處理，將瀏覽器導向下一個頁面。
         return redirect()
             ->to('/delivery_staff')
             ->with('success', '送餐員資料更新成功。');
@@ -532,26 +596,32 @@ class DeliveryStaffController extends Controller
     {
         // 建立 Model，確認送餐員存在
         $staffModel = new DeliveryStaffModel();
+        // 取得本步驟後續使用的指定送餐員。
         $staff = $staffModel->find($id);
 
         // 找不到資料時顯示 404
         if ($staff === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound(
                 '找不到指定送餐員'
             );
         }
 
+        // 模型啟用了軟刪除，這裡只記錄移除時間，供回收桶還原。
         if (! $staffModel->delete($id)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff')
                 ->with('error', '送餐員刪除失敗。');
         }
 
+        // 執行組好的查詢。
         log_message('notice', 'Trash archive delivery_staff {id} by {actor}', ['id' => $id, 'actor' => session()->get('user_id')]);
 
         // 刪除成功後回到列表並顯示訊息
         return redirect()
             ->to('/delivery_staff')
+            // 將本次產生的 Cookie 帶到跳轉回應。
             ->with('success', '送餐員已移至資源回收桶。請檢查待執行或配送中的任務。')->withCookies();
     }
 
@@ -588,6 +658,7 @@ class DeliveryStaffController extends Controller
 
         // 取得目前角色及對應中文名稱
         $currentRole = session()->get('role') ?? '';
+        // 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
         $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
         // 管理員與工作人員可以操作送餐員資料

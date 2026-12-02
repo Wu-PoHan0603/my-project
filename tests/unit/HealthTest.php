@@ -9,11 +9,13 @@ use Tests\Support\Libraries\ConfigReader;
  */
 final class HealthTest extends CIUnitTestCase
 {
+    // 定義 testIsDefinedAppPath 操作，這裡的參數描述呼叫時要提供的輸入。
     public function testIsDefinedAppPath(): void
     {
         $this->assertTrue(defined('APPPATH'));
     }
 
+    // 定義 testBaseUrlHasBeenSet 操作，這裡的參數描述呼叫時要提供的輸入。
     public function testBaseUrlHasBeenSet(): void
     {
         $validation = service('validation');

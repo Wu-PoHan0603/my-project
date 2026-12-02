@@ -34,7 +34,9 @@
 
                 {* 有資料時顯示預覽表格 *}
                 {if !empty($previewRows)}
+                    {* 使用表格呈現可按欄位對照的資料。 *}
                     <table class="delivery-staff-table">
+                        {* 表頭定義各欄位名稱，供視覺及輔助工具識別。 *}
                         <thead>
                             <tr>
                                 <th>Excel 列號</th>
@@ -45,6 +47,7 @@
                             </tr>
                         </thead>
 
+                        {* 表身放置查詢結果或空資料提示。 *}
                         <tbody>
                             {* 逐筆顯示 Excel 讀取結果 *}
                             {foreach $previewRows as $row}
@@ -75,6 +78,7 @@
 
                 {* 只有全部資料都通過檢查時，才顯示確認匯入按鈕 *}
                 {if !$hasErrors}
+                    {* 此表單將控制項交給指定端點，提交方式由 method 決定。 *}
                     <form
                         action="{$confirmImportUrl}"
                         method="post"
@@ -84,6 +88,7 @@
                         {* 輸出 CI4 產生的 CSRF 欄位 *}
                         {$csrfField nofilter}
 
+                        {* 按鈕提供可用鍵盤操作的動作。 *}
                         <button type="submit" class="btn btn-primary">
                             確認匯入並更新
                         </button>

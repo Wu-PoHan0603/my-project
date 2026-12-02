@@ -19,6 +19,7 @@ class RoleFilter implements FilterInterface
      */
     public function before(RequestInterface $request, $arguments = null)
     {
+        // 執行角色判斷前重新驗證登入及帳號狀態。
         if ($failure = (new AuthFilter())->before($request)) {
             return $failure;
         }
@@ -38,6 +39,7 @@ class RoleFilter implements FilterInterface
         // 角色不在允許清單中時，回傳 403 禁止存取
         if (! in_array($currentRole, $allowedRoles, true)) {
             return service('response')
+                // 以 HTTP 狀態碼告訴呼叫端本次結果。
                 ->setStatusCode(403)
                 ->setBody('403 權限不足，無法執行此操作。');
         }

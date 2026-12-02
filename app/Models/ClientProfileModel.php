@@ -14,6 +14,7 @@ class ClientProfileModel extends Model
     protected $primaryKey = 'client_id';
 
     // client_id 沿用 clients.id，不是資料表自動產生的新編號
+    // 明細沿用案主編號作為主鍵，因此每個案主最多一筆明細。
     protected $useAutoIncrement = false;
 
     // 查詢結果以陣列回傳，方便用 $profile['region'] 讀取
@@ -57,5 +58,6 @@ class ClientProfileModel extends Model
 
     // 指定建立與更新時間欄位名稱
     protected $createdField = 'created_at';
+    // 定義 updatedField 的初始值，供目前元件使用或讓部署設定覆寫。
     protected $updatedField = 'updated_at';
 }

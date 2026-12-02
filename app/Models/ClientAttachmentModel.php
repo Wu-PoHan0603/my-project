@@ -33,5 +33,6 @@ class ClientAttachmentModel extends Model
 
     // 指定建立與更新時間欄位名稱
     protected $createdField = 'created_at';
+    // 定義 updatedField 的初始值，供目前元件使用或讓部署設定覆寫。
     protected $updatedField = 'updated_at';
 }

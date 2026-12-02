@@ -6,6 +6,7 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Images\Handlers\GDHandler;
 use CodeIgniter\Images\Handlers\ImageMagickHandler;
 
+// 宣告 Images 類別，將此元件的設定與操作集中在同一處。
 class Images extends BaseConfig
 {
     /**

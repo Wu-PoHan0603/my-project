@@ -5,6 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 use DateTimeInterface;
 
+// 宣告 Cookie 類別，將此元件的設定與操作集中在同一處。
 class Cookie extends BaseConfig
 {
     /**

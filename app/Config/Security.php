@@ -4,6 +4,7 @@ namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
+// 宣告 Security 類別，將此元件的設定與操作集中在同一處。
 class Security extends BaseConfig
 {
     /**

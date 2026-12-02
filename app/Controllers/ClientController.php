@@ -29,11 +29,13 @@ use Throwable;
 
 use CodeIgniter\HTTP\ResponseInterface;
 
+// 宣告 ClientController 類別，將此元件的設定與操作集中在同一處。
 class ClientController extends BaseController
 {
     // 顯示案主列表，支援姓名、縣市、地址搜尋與分頁。
     public function index()
     {
+        // 建立 ClientModel，作為後續操作的 $clientModel。
         $clientModel = new ClientModel();
 
         // GET keyword 未提供時視為空字串，並去除前後空白。
@@ -41,7 +43,9 @@ class ClientController extends BaseController
 
         // 每頁筆數只接受指定選項，避免傳入不合理的查詢筆數。
         $pageSizeOptions = [10, 20, 50];
+        // 自網址查詢參數取得 $pageSize。
         $pageSize = (int) ($this->request->getGet('perPage') ?? 10);
+        // 用 in_array 檢查資料是否符合接下來操作需要的條件。
         if (! in_array($pageSize, $pageSizeOptions, true)) {
             $pageSize = 10;
         }
@@ -59,11 +63,17 @@ class ClientController extends BaseController
                 ->groupEnd();
         }
 
+        // 取得本步驟後續使用的案主清單。
         $clients = $clientModel
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('id', 'DESC')
             ->paginate($pageSize, 'clients', $currentPage);
 
+        // 把餐線名稱獨立讀成查找表，列表逐筆顯示時無須再查資料庫。
+        $routes = db_connect()->table('delivery_routes')->select('route_no, route_name')->get()->getResultArray();
+        // 以指定模板呈現這次操作所需的頁面資料。
         return view('clients/index', [
+            'routeNames' => array_column($routes, 'route_name', 'route_no'),
             'clients' => $clients,
             'keyword' => $keyword,
             'pager' => $clientModel->pager,
@@ -74,8 +84,10 @@ class ClientController extends BaseController
         ]);
     }
 
+    // 定義 create 操作，這裡的參數描述呼叫時要提供的輸入。
     public function create()
     {
+        // 以指定模板呈現這次操作所需的頁面資料。
         return view('clients/create');
     }
 
@@ -96,6 +108,7 @@ class ClientController extends BaseController
 
         // 找不到案主時顯示 404 頁面
         if ($client === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(
                 '找不到案主資料'
             );
@@ -103,9 +116,14 @@ class ClientController extends BaseController
 
         // 查詢案主個人資料；尚未建立時傳入空陣列
         $profile = $profileModel->find($id) ?? [];
+        if ($client['latitude'] !== null && $client['longitude'] !== null) {
+            $profile['latitude'] = $client['latitude'];
+            $profile['longitude'] = $client['longitude'];
+        }
 
         // 查詢這位案主的附件
         $attachments = $attachmentModel
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('client_id', $id)
             ->findAll();
 
@@ -122,10 +140,13 @@ class ClientController extends BaseController
     {
         //建立操作兩張資料表的Model
         $clientModel = new ClientModel();
+        // 建立 ClientProfileModel，作為後續操作的 $profileModel。
         $profileModel = new ClientProfileModel();
 
         //先確認案主存在；找不到時顯示404
-        if (null === $clientModel->find($id)) {
+        $client = $clientModel->find($id);
+        if ($client === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('找不到案主資料');
         }
 
@@ -170,7 +191,9 @@ class ClientController extends BaseController
         // 讀取表單資料；空白欄位轉成 null，方便寫入可為空的資料庫欄位
         $profileData = [];
 
+        // 依序處理 $profileFields 中的資料。
         foreach ($profileFields as $field) {
+            // 自送出的表單取得 $value。
             $value = $this->request->getPost($field);
 
             if ($value === null || trim((string) $value) === '') {
@@ -221,6 +244,7 @@ class ClientController extends BaseController
 
         // 驗證失敗時返回詳細資料頁，保留輸入內容和錯誤訊息
         if (! $this->validateData($formData, $rules)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->back()
                 ->withInput()
@@ -241,14 +265,37 @@ class ClientController extends BaseController
             array_flip($profileFields)
         );
 
+        if (!$this->matchesServiceArea((int) $client['route_no'], $validatedClientData['ct_addr'])) {
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            return redirect()->back()->withInput()->with('error', '地址行政區與餐線服務區域不同。')->withCookies();
+        }
+        // 建立空的 $coordinates，供後續逐筆填入。
+        $coordinates = [];
+        if ($validatedClientData['ct_addr'] !== $client['ct_addr']) {
+            // 有值時沿用原資料，缺值時才以預設值填入 $coordinates。
+            $coordinates = $this->lookupAddress($validatedClientData['ct_addr'], $client['city'] ?? '')
+                + ['latitude' => null, 'longitude' => null];
+        } elseif (isset($validatedProfileData['latitude'], $validatedProfileData['longitude'])
+            && is_numeric($validatedProfileData['latitude']) && is_numeric($validatedProfileData['longitude'])
+            && abs((float) $validatedProfileData['latitude']) <= 90 && abs((float) $validatedProfileData['longitude']) <= 180) {
+            $coordinates = array_intersect_key($validatedProfileData, ['latitude' => true, 'longitude' => true]);
+        } elseif ($client['latitude'] === null || $client['longitude'] === null) {
+            // 有值時沿用原資料，缺值時才以預設值填入 $coordinates。
+            $coordinates = $this->lookupAddress($validatedClientData['ct_addr'], $client['city'] ?? '');
+        }
+        // 先採用核對後的經緯度，再合併其餘詳細資料，避免原表單覆蓋座標。
+        $validatedProfileData = $coordinates + array_diff_key($validatedProfileData, ['latitude' => true, 'longitude' => true]);
+
         // 兩張資料表一起更新；任一筆資料失敗時，避免只存成功一半
         $db = \Config\Database::connect();
         $db->transStart();
 
-        $clientModel->update($id, $validatedClientData);
+        // 更新符合查詢條件的舊記錄。
+        $clientModel->update($id, $validatedClientData + $coordinates);
 
         // 這位案主第一次填詳細資料時新增資料列，之後則更新既有資料列
         if ($profileModel->find($id) === null) {
+            // 新增符合欄位規則的記錄。
             $profileModel->insert(
                 array_merge(
                     ['client_id' => $id],
@@ -256,6 +303,7 @@ class ClientController extends BaseController
                 )
             );
         } else {
+            // 更新符合查詢條件的舊記錄。
             $profileModel->update($id, $validatedProfileData);
         }
 
@@ -263,6 +311,7 @@ class ClientController extends BaseController
 
         // 資料庫儲存失敗時返回頁面並顯示錯誤
         if ($db->transStatus() === false) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('clients/' . $id . '/details')
                 ->with('error', '案主詳細資料更新失敗，請確認資料庫欄位設定');
@@ -271,11 +320,50 @@ class ClientController extends BaseController
         // 儲存成功後重新載入詳細資料頁
         return redirect()
             ->to('clients/' . $id . '/details')
-            ->with('success', '案主詳細資料更新成功');
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            ->with('success', '案主詳細資料更新成功')->withCookies();
     }
 
+    // 比對完整服務區域。未指定區域的舊餐線可沿用原流程。
+    private function matchesServiceArea(int $route, string $address): bool
+    {
+        // 指定本次查詢需要的欄位。
+        $row = db_connect()->table('delivery_routes')->select('service_area')->where('route_no', $route)->get()->getRowArray();
+        return empty($row['service_area']) || str_starts_with(\App\Services\AddressGeocoder::normalize($address), $row['service_area']);
+    }
+
+    // 地址預覽端點只回傳查得的座標及更新後的防偽權杖。
+    public function geocode()
+    {
+        // 透過 trim 統一服務地址的型態或寫法。
+        $address = trim((string) $this->request->getPost('address'));
+        // 透過 trim 統一 $city的型態或寫法。
+        $city = trim((string) $this->request->getPost('city'));
+        // 查詢空值或超長輸入時回空結果，避免送出無效查詢。
+        $point = $address !== '' && mb_strlen($address) <= 255 && mb_strlen($city) <= 30
+            ? $this->lookupAddress($address, $city) : [];
+        // 用 JSON 回傳結果，供瀏覽器解析。
+        return $this->response->setHeader('Cache-Control', 'no-store')->setJSON(['point' => $point, 'csrf' => csrf_hash()]);
+    }
+
+    // 以地址雜湊短暫記住上次查詢，讓預覽與送出可共用結果。
+    private function lookupAddress(string $address, string $city): array
+    {
+        $key = hash('sha256', $city . '|' . $address);
+        // 這份快取只屬於當前登入者的工作階段。
+        $previous = session()->get('address_lookup');
+        if (($previous['key'] ?? null) === $key && $previous['expires'] >= time()) {
+            return $previous['point'];
+        }
+        $point = (new \App\Services\AddressGeocoder())->lookup($address, $city);
+        session()->set('address_lookup', ['key' => $key, 'point' => $point, 'expires' => time() + 60]);
+        return $point;
+    }
+
+    // 定義 store 操作，這裡的參數描述呼叫時要提供的輸入。
     public function store()
     {
+        // 整理本次要處理的欄位資料使用的欄位與值。
         $data = [
             'ct_name' => trim((string) $this->request->getPost('ct_name')),
             'city' => trim((string) $this->request->getPost('city')),
@@ -327,6 +415,7 @@ class ClientController extends BaseController
 
         //驗證失敗時返回新增表單，保留輸入內容及錯誤訊息。
         if (! $this->validateData($data, $rules, $messages)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->back()
                 ->withInput()
@@ -341,12 +430,22 @@ class ClientController extends BaseController
 
         //請Model將通過驗證的資料新增至資料庫
         $clientModel = new ClientModel();
-        $clientModel->insert($vaildData);
+        if (!$this->matchesServiceArea($vaildData['route_no'], $vaildData['ct_addr'])) {
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            return redirect()->back()->withInput()->with('error', '地址行政區與餐線服務區域不同。')->withCookies();
+        }
+        $point = $this->lookupAddress($vaildData['ct_addr'], $vaildData['city']);
+        // 新增符合欄位規則的記錄。
+        if (!$clientModel->insert($vaildData + $point)) {
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            return redirect()->back()->withInput()->with('error', '案主新增失敗。')->withCookies();
+        }
 
         //新增完成後回到案主列表，並顯示一次性成功訊息
         return redirect()
             ->to('/clients')
-            ->with('success', '案主新增成功');
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            ->with('success', $point ? '案主新增成功，已帶入經緯度。' : '案主新增成功，地址尚未取得經緯度，可在詳細資料補填。')->withCookies();
     }
 
     // 接收網址傳進來的案主編號
@@ -385,11 +484,14 @@ class ClientController extends BaseController
     // 更新指定案主的基本資料。
     public function update(int $id)
     {
+        // 建立 ClientModel，作為後續操作的 $clientModel。
         $clientModel = new ClientModel();
+        // 取得本步驟後續使用的指定案主。
         $client = $clientModel->find($id);
     
         // 先確認資料存在，避免無效的更新請求。
         if ($client === null) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients')
                 ->with('error', '找不到指定的案主資料。');
@@ -411,6 +513,7 @@ class ClientController extends BaseController
             'route_no' => 'required|is_natural_no_zero',
         ];
     
+        // 整理 $messages使用的欄位與值。
         $messages = [
             'ct_name' => [
                 'required' => '請輸入案主姓名。',
@@ -431,7 +534,9 @@ class ClientController extends BaseController
             ],
         ];
     
+        // 用已定義的欄位規則驗證輸入資料。
         if (! $this->validateData($data, $rules, $messages)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->back()
                 ->withInput()
@@ -441,18 +546,41 @@ class ClientController extends BaseController
         $validatedData = $this->validator->getValidated();
         $validatedData['route_no'] = (int) $validatedData['route_no'];
     
-        if (! $clientModel->update($id, $validatedData)) {
+        if (!$this->matchesServiceArea($validatedData['route_no'], $validatedData['ct_addr'])) {
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            return redirect()->back()->withInput()->with('error', '地址行政區與餐線服務區域不同。')->withCookies();
+        }
+        // 換地址時舊座標要同步更新或清除，避免地圖留在舊址。
+        $addressChanged = $validatedData['ct_addr'] !== $client['ct_addr'] || $validatedData['city'] !== $client['city'];
+        $point = ($addressChanged || $client['latitude'] === null) ? $this->lookupAddress($validatedData['ct_addr'], $validatedData['city']) : [];
+        // 取得本步驟後續使用的資料庫連線。
+        $db = db_connect();
+        $db->transStart();
+        if ($addressChanged) {
+            // 整理 $point使用的欄位與值。
+            $point += ['latitude' => null, 'longitude' => null];
+            // 追加查詢條件，縮小符合的記錄範圍。
+            $db->table('client_profiles')->where('client_id', $id)->update($point);
+        }
+        // 更新符合查詢條件的舊記錄。
+        $saved = $clientModel->update($id, $validatedData + $point);
+        $db->transComplete();
+        if (!$saved || !$db->transStatus()) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->back()
                 ->withInput()
                 ->with('error', '案主資料更新失敗，請稍後再試。');
         }
     
+        // 結束目前處理，將瀏覽器導向下一個頁面。
         return redirect()
             ->to('/clients')
-            ->with('success', '案主資料修改成功。');
+            // 將本次產生的 Cookie 帶到跳轉回應。
+            ->with('success', $addressChanged && $point['latitude'] === null ? '案主已更新，新地址尚未取得經緯度，可在詳細資料補填。' : '案主資料修改成功。')->withCookies();
     }
 
+    // 定義 delete 操作，這裡的參數描述呼叫時要提供的輸入。
     public function delete(int $id)
     {
         //建立ClientModel物件
@@ -474,14 +602,17 @@ class ClientController extends BaseController
         //因為Model已啟用 useSoftDeletes
         //所以這邊只會寫入 d_date
         if (!$clientModel->delete($id)) {
+            // 將本次產生的 Cookie 帶到跳轉回應。
             return redirect()->to(site_url('clients'))->with('error', '案主移至資源回收桶失敗。')->withCookies();
         }
+        // 執行組好的查詢。
         log_message('notice', 'Trash archive clients {id} by {actor}', ['id' => $id, 'actor' => session()->get('user_id')]);
 
         //刪除完成後返回案主列表
         //success是一次性的Flashdata訊息
         return redirect()
             ->to('/clients')
+            // 將本次產生的 Cookie 帶到跳轉回應。
             ->with('success', '案主已移至資源回收桶')->withCookies();
     }
 
@@ -496,6 +627,7 @@ class ClientController extends BaseController
 
         // 找不到案主就回到列表並顯示錯誤
         if ($client === null) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('clients')
                 ->with('error', '找不到指定的案主資料');
@@ -506,10 +638,12 @@ class ClientController extends BaseController
 
         // 確認檔案存在、上傳成功，而且尚未被移動
         if (
+            // 取得本步驟後續使用的指定檔案。
             $file === null
             || ! $file->isValid()
             || $file->hasMoved()
         ) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('clients/' . $id . '/details')
                 ->with('error', '照片上傳失敗，請重新選擇檔案');
@@ -523,6 +657,7 @@ class ClientController extends BaseController
 
         // 拒絕空檔案或超過大小限制的檔案
         if ($fileSize <= 0 || $fileSize > $maxFileSize) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('clients/' . $id . '/details')
                 ->with('error', '照片不可為空檔案，且大小不可超過 10 MB');
@@ -541,6 +676,7 @@ class ClientController extends BaseController
 
         // MIME 類型不在圖片清單中就拒絕上傳
         if (! isset($allowedMimeTypes[$mimeType])) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('clients/' . $id . '/details')
                 ->with('error', '只允許上傳 JPG、PNG、WebP 或 GIF 圖片');
@@ -563,6 +699,7 @@ class ClientController extends BaseController
             && ! mkdir($clientDirectory, 0750, true)
             && ! is_dir($clientDirectory)
         ) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('clients/' . $id . '/details')
                 ->with('error', '無法建立照片儲存資料夾');
@@ -598,6 +735,7 @@ class ClientController extends BaseController
         // 建立附件模型，準備新增照片資料
         $attachmentModel = new ClientAttachmentModel();
 
+        // 此區段可能失敗，由對應的例外分支處理。
         try {
             // 將照片移到案主的私有資料夾，並使用雜湊檔名儲存
             $file->move($clientDirectory, $storedName);
@@ -607,6 +745,7 @@ class ClientController extends BaseController
 
             // insert 回傳 false 代表資料庫沒有成功新增
             if ($insertResult === false) {
+                // 目前條件無法繼續，交由呼叫端處理例外。
                 throw new \RuntimeException('照片資料寫入資料庫失敗');
             }
         } catch (\Throwable $exception) {
@@ -638,21 +777,26 @@ class ClientController extends BaseController
     {
         // 確認網址中的案主存在
         $clientModel = new ClientModel();
+        // 取得本步驟後續使用的指定案主。
         $client = $clientModel->find($clientId);
 
         // 案主不存在時回傳 404
         if ($client === null) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
         // 只查詢屬於這位案主的指定附件
         $attachmentModel = new ClientAttachmentModel();
+        // 取得本步驟後續使用的指定案主附件。
         $attachment = $attachmentModel
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('client_id', $clientId)
             ->find($attachmentId);
 
         // 附件不存在或不屬於這位案主時回傳 404
         if ($attachment === null) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -663,6 +807,7 @@ class ClientController extends BaseController
 
         // 資料夾不存在時回傳 404
         if ($clientDirectory === false) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -671,6 +816,7 @@ class ClientController extends BaseController
 
         // 檔名空白時回傳 404
         if ($storedName === '') {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -681,6 +827,7 @@ class ClientController extends BaseController
 
         // 檔案不存在時回傳 404
         if ($filePath === false) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -693,6 +840,7 @@ class ClientController extends BaseController
             || ! is_file($filePath)
             || ! is_readable($filePath)
         ) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -709,6 +857,7 @@ class ClientController extends BaseController
 
         // 檔案類型不允許時回傳 404
         if (! in_array($actualMimeType, $allowedMimeTypes, true)) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -717,6 +866,7 @@ class ClientController extends BaseController
 
         // 檔案讀取失敗時回傳 404
         if ($fileContents === false) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -734,10 +884,12 @@ class ClientController extends BaseController
     {
         // 確認網址中的案主存在
         $clientModel = new ClientModel();
+        // 取得本步驟後續使用的指定案主。
         $client = $clientModel->find($clientId);
 
         // 案主不存在時回到案主列表
         if ($client === null) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients')
                 ->with('error', '找不到指定的案主資料');
@@ -745,12 +897,15 @@ class ClientController extends BaseController
 
         // 只查詢屬於這位案主的指定附件
         $attachmentModel = new ClientAttachmentModel();
+        // 取得本步驟後續使用的指定案主附件。
         $attachment = $attachmentModel
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('client_id', $clientId)
             ->find($attachmentId);
 
         // 附件不存在或不屬於這位案主時回到詳細資料頁
         if ($attachment === null) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/' . $clientId . '/details')
                 ->with('error', '找不到指定的附件');
@@ -761,6 +916,7 @@ class ClientController extends BaseController
 
         // 檔名空白時停止刪除
         if ($storedName === '') {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/' . $clientId . '/details')
                 ->with('error', '附件檔名資料無效');
@@ -791,6 +947,7 @@ class ClientController extends BaseController
                     ! str_starts_with($resolvedFilePath, $allowedPathPrefix)
                     || ! is_file($resolvedFilePath)
                 ) {
+                    // 結束目前處理，將瀏覽器導向下一個頁面。
                     return redirect()
                         ->to('/clients/' . $clientId . '/details')
                         ->with('error', '附件路徑資料無效');
@@ -806,6 +963,7 @@ class ClientController extends BaseController
 
         // 資料庫記錄刪除失敗時，不刪除實體檔案
         if (! $deleted) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/' . $clientId . '/details')
                 ->with('error', '附件資料刪除失敗');
@@ -838,15 +996,20 @@ class ClientController extends BaseController
     {
         // 找出這位案主最新上傳的圖片附件
         $attachmentModel = new ClientAttachmentModel();
+        // 取得本步驟後續使用的指定案主附件。
         $attachment = $attachmentModel
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('client_id', $id)
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('category', 'client_photo')
             ->like('mime_type', 'image/', 'after')
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('id', 'DESC')
             ->first();
 
         // 沒有圖片附件時回傳 404
         if ($attachment === null) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -869,6 +1032,7 @@ class ClientController extends BaseController
 
         // 資料夾或檔案不存在時回傳 404
         if ($clientDirectory === false || $filePath === false) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -876,6 +1040,7 @@ class ClientController extends BaseController
         $allowedPathPrefix = $clientDirectory . DIRECTORY_SEPARATOR;
 
         if (! str_starts_with($filePath, $allowedPathPrefix)) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -895,6 +1060,7 @@ class ClientController extends BaseController
             ! is_readable($filePath)
             || ! in_array($actualMimeType, $allowedImageTypes, true)
         ) {
+            // 以 HTTP 狀態碼告訴呼叫端本次結果。
             return $this->response->setStatusCode(404);
         }
 
@@ -988,15 +1154,21 @@ class ClientController extends BaseController
 
         // 查詢未被軟刪除的案主，並合併其詳細資料
         $rows = $db->table('clients c')
+            // 指定本次查詢需要的欄位。
             ->select($selectFields)
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'client_profiles cp',
                 'cp.client_id = c.id',
                 'left'
             )
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('c.d_date', null)
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('c.id', 'ASC')
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         // 建立新的 Excel 活頁簿
@@ -1102,6 +1274,7 @@ class ClientController extends BaseController
 
         // 取得目前角色及角色中文名稱
         $currentRole = session()->get('role') ?? '';
+        // 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
         $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
         // 傳入側欄顯示的登入者資訊
@@ -1133,10 +1306,12 @@ class ClientController extends BaseController
 
         // 確認檔案存在、上傳成功且尚未被移動
         if (
+            // 取得本步驟後續使用的指定檔案。
             $file === null
             || ! $file->isValid()
             || $file->hasMoved()
         ) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/import')
                 ->with('error', '請選擇有效的 Excel 檔案。');
@@ -1144,6 +1319,7 @@ class ClientController extends BaseController
 
         // 只接受由系統匯出的 .xlsx 檔案
         if (strtolower($file->getExtension()) !== 'xlsx') {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/import')
                 ->with('error', '請上傳系統匯出的 .xlsx 檔案。');
@@ -1151,11 +1327,13 @@ class ClientController extends BaseController
 
         // 限制上傳檔案大小為 5 MB
         if ($file->getSize() > 5 * 1024 * 1024) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/import')
                 ->with('error', '檔案大小不可超過 5 MB。');
         }
 
+        // 此區段可能失敗，由對應的例外分支處理。
         try {
             // 從上傳暫存位置讀取 Excel
             $spreadsheet = IOFactory::load($file->getTempName());
@@ -1168,6 +1346,7 @@ class ClientController extends BaseController
 
             // 檢查工作表是否有資料
             if (empty($sheetRows)) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to('/clients/import')
                     ->with('error', 'Excel 工作表沒有資料。');
@@ -1216,6 +1395,7 @@ class ClientController extends BaseController
             // 建立「欄位名稱 → Excel 欄位字母」對照表
             $headerMap = [];
 
+            // 依序處理 $headerRow 中的資料。
             foreach ($headerRow as $columnLetter => $headerValue) {
                 // 去除標題前後空白並轉成小寫
                 $header = strtolower(trim((string) $headerValue));
@@ -1237,6 +1417,7 @@ class ClientController extends BaseController
 
             // 欄位不完整時停止預覽
             if (! empty($missingHeaders)) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to('/clients/import')
                     ->with(
@@ -1249,12 +1430,14 @@ class ClientController extends BaseController
             $clientModel = new ClientModel();
 
             $existingClients = $clientModel
+                // 指定本次查詢需要的欄位。
                 ->select('id')
                 ->findAll();
 
             // 建立案主編號查找表，方便檢查 s_num 是否存在
             $existingIds = [];
 
+            // 依序處理 $existingClients 中的資料。
             foreach ($existingClients as $client) {
                 $existingIds[(string) $client['id']] = true;
             }
@@ -1292,7 +1475,9 @@ class ClientController extends BaseController
 
             // 準備預覽列、待確認匯入資料及錯誤列
             $previewRows = [];
+            // 建立空的 $importRows，供後續逐筆填入。
             $importRows = [];
+            // 建立空的 $seenIds，供後續逐筆填入。
             $seenIds = [];
             $hasErrors = false;
             $totalRows = 0;
@@ -1302,6 +1487,7 @@ class ClientController extends BaseController
                 // 依照標題對照表整理這一列的欄位資料
                 $data = [];
 
+                // 依序處理 $expectedHeaders 中的資料。
                 foreach ($expectedHeaders as $header) {
                     $columnLetter = $headerMap[$header];
 
@@ -1408,6 +1594,7 @@ class ClientController extends BaseController
                     $rowErrors[] = 'only_ot_case 只能填 0 或 1';
                 }
 
+                // 用 in_array 檢查資料是否符合接下來操作需要的條件。
                 if (! in_array($data['is_active'], ['0', '1'], true)) {
                     $rowErrors[] = 'is_active 只能填 0 或 1';
                 }
@@ -1444,6 +1631,7 @@ class ClientController extends BaseController
 
             // 沒有任何案主資料列時返回匯入頁
             if ($totalRows === 0) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to('/clients/import')
                     ->with('error', 'Excel 沒有可匯入的案主資料。');
@@ -1535,6 +1723,7 @@ class ClientController extends BaseController
 
         // 將空白欄位轉成 null，其他欄位保留為文字
         foreach ($fields as $field) {
+            // 透過 trim 統一 $value的型態或寫法。
             $value = trim((string) ($data[$field] ?? ''));
 
             $profileData[$field] = $value === '' ? null : $value;
@@ -1555,6 +1744,7 @@ class ClientController extends BaseController
 
         // 沒有有效預覽資料時，不執行更新
         if (! is_array($importRows) || $importRows === []) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/clients/import')
                 ->with('error', '找不到有效的匯入預覽，請重新上傳 Excel。');
@@ -1572,6 +1762,7 @@ class ClientController extends BaseController
         // 開始資料庫交易
         $db->transBegin();
 
+        // 此區段可能失敗，由對應的例外分支處理。
         try {
             // 逐筆更新預覽階段已通過檢查的資料
             foreach ($importRows as $row) {
@@ -1581,6 +1772,7 @@ class ClientController extends BaseController
                     || ! is_array($row['client'])
                     || ! is_array($row['profile'])
                 ) {
+                    // 目前條件無法繼續，交由呼叫端處理例外。
                     throw new \RuntimeException('匯入資料結構不正確。');
                 }
 
@@ -1588,14 +1780,32 @@ class ClientController extends BaseController
                 $clientId = (int) $row['s_num'];
 
                 // 再確認案主仍存在且未被軟刪除
-                if ($clientId < 1 || $clientModel->find($clientId) === null) {
+                $existingClient = $clientId > 0 ? $clientModel->find($clientId) : null;
+                if ($existingClient === null) {
+                    // 目前條件無法繼續，交由呼叫端處理例外。
                     throw new \RuntimeException(
                         '案主編號 ' . $clientId . ' 已不存在，請重新上傳檔案。'
                     );
                 }
 
-                // 更新 clients 資料表中的案主基本資料
+                if (!$this->matchesServiceArea((int) $row['client']['route_no'], $row['client']['ct_addr'])) {
+                    // 目前條件無法繼續，交由呼叫端處理例外。
+                    throw new \RuntimeException('案主編號 ' . $clientId . ' 的地址行政區與餐線服務區域不同。');
+                }
+                // 匯入只擷取經緯度欄位，先核對範圍再同步案主主資料。
+                $importPoint = array_intersect_key($row['profile'], ['latitude' => true, 'longitude' => true]);
+                // 用 isset 檢查資料是否符合接下來操作需要的條件。
+                if (isset($importPoint['latitude'], $importPoint['longitude'])
+                    && abs((float) $importPoint['latitude']) <= 90 && abs((float) $importPoint['longitude']) <= 180) {
+                    $row['client'] += $importPoint;
+                } elseif ($existingClient['ct_addr'] !== $row['client']['ct_addr']) {
+                    $row['client'] += ['latitude' => null, 'longitude' => null];
+                    $row['profile']['latitude'] = null;
+                    $row['profile']['longitude'] = null;
+                }
+                // 更新符合查詢條件的舊記錄。
                 if (! $clientModel->update($clientId, $row['client'])) {
+                    // 目前條件無法繼續，交由呼叫端處理例外。
                     throw new \RuntimeException(
                         '案主編號 ' . $clientId . ' 的基本資料更新失敗。'
                     );
@@ -1622,6 +1832,7 @@ class ClientController extends BaseController
 
                 // 明細新增或更新失敗時，取消整批匯入
                 if ($profileSaved === false) {
+                    // 目前條件無法繼續，交由呼叫端處理例外。
                     throw new \RuntimeException(
                         '案主編號 ' . $clientId . ' 的詳細資料更新失敗。'
                     );
@@ -1630,6 +1841,7 @@ class ClientController extends BaseController
 
             // 確認交易過程沒有資料庫錯誤
             if ($db->transStatus() === false) {
+                // 目前條件無法繼續，交由呼叫端處理例外。
                 throw new \RuntimeException('資料庫交易失敗。');
             }
 

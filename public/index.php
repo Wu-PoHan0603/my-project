@@ -11,6 +11,7 @@ use Config\Paths;
 
 $minPhpVersion = '8.2'; // If you update this, don't forget to update `spark`.
 if (version_compare(PHP_VERSION, $minPhpVersion, '<')) {
+    // 取得本步驟後續使用的操作提示。
     $message = sprintf(
         'Your PHP version must be %s or higher to run CodeIgniter. Current version: %s',
         $minPhpVersion,
@@ -51,6 +52,7 @@ if (getcwd() . DIRECTORY_SEPARATOR !== FCPATH) {
 require FCPATH . '../app/Config/Paths.php';
 // ^^^ Change this line if you move your application folder
 
+// 建立 Paths，作為後續操作的 $paths。
 $paths = new Paths();
 
 // LOAD THE FRAMEWORK BOOTSTRAP FILE

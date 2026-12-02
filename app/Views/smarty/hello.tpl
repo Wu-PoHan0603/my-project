@@ -10,7 +10,9 @@
     {$breadcrumbHtml nofilter}
     <h1>{$title}</h1>
 
+    {* 使用表格呈現可按欄位對照的資料。 *}
     <table>
+        {* 表頭定義各欄位名稱，供視覺及輔助工具識別。 *}
         <thead>
             <tr>
                 <th>編號</th>
@@ -19,6 +21,7 @@
                 <th>路線編號</th>
             </tr>
         </thead>
+        {* 表身放置查詢結果或空資料提示。 *}
         <tbody>
             {* 逐筆讀取 clients 陣列，每筆資料暫存在 client 變數 *}
             {foreach $clients as $client}

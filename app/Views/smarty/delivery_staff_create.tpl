@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {* 連結本頁需要使用的樣式資源。 *}
     <link rel="stylesheet" href="{$cssUrl|escape:'html'}">
     <title>新增送餐員｜暖途 CareRoute</title>
 </head>
@@ -32,6 +33,7 @@
             <div class="delivery-message-error" role="alert">
                 <p>請檢查以下欄位：</p>
                 <ul>
+                    {* 遍歷控制器傳來的 errors，每筆使用同一個模板區塊。 *}
                     {foreach $errors as $message}
                         <li>{$message|escape:'html'}</li>
                     {/foreach}
@@ -39,9 +41,11 @@
             </div>
         {/if}
 
+        {* 用區段整理同一主題的內容，與相鄰的操作區分開。 *}
         <section class="delivery-staff-card" aria-labelledby="create-staff-title">
             <h2 id="create-staff-title">送餐員資料</h2>
 
+            {* 此表單將控制項交給指定端點，提交方式由 method 決定。 *}
             <form
                 action="{$staffListUrl|escape:'html'}"
                 method="post"
@@ -51,7 +55,9 @@
 
                 <div class="client-detail-form-grid">
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="staff_name">送餐員姓名</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="text"
                             id="staff_name"
@@ -64,7 +70,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="username">APP 帳號</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="text"
                             id="username"
@@ -80,7 +88,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="password">初始密碼</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="password"
                             id="password"
@@ -94,7 +104,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="gender">性別</label>
+                        {* 下拉選單顯示可選值，提交選項的 value。 *}
                         <select id="gender" name="gender">
                             <option value="">請選擇</option>
                             <option value="男" {if $oldGender == '男'}selected{/if}>男</option>
@@ -104,7 +116,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="age">年齡</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="number"
                             id="age"
@@ -117,7 +131,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="phone">執行手機</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="tel"
                             id="phone"
@@ -129,7 +145,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="address">地址</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="text"
                             id="address"
@@ -141,7 +159,9 @@
                     </div>
 
                     <div class="client-detail-form-field">
+                        {* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 *}
                         <label for="hire_date">到職日</label>
+                        {* 輸入欄位使用 name 作為提交的鍵名。 *}
                         <input
                             type="date"
                             id="hire_date"
@@ -152,6 +172,7 @@
                 </div>
 
                 <div class="client-detail-form-actions">
+                    {* 按鈕提供可用鍵盤操作的動作。 *}
                     <button type="submit" class="btn btn-primary">
                         儲存送餐員
                     </button>

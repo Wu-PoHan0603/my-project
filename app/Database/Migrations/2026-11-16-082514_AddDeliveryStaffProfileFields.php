@@ -4,8 +4,10 @@ namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 
+// 宣告 AddDeliveryStaffProfileFields 類別，將此元件的設定與操作集中在同一處。
 class AddDeliveryStaffProfileFields extends Migration
 {
+    // 套用這份資料庫遷移定義的結構變更。
     public function up()
     {
         $this->forge->addColumn('delivery_staff', [
@@ -46,6 +48,7 @@ class AddDeliveryStaffProfileFields extends Migration
         );
     }
 
+    // 回復這份遷移所建立的結構。
     public function down()
     {
         $this->db->query(

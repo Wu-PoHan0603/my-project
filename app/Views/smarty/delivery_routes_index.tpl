@@ -48,21 +48,37 @@
 
                 {* 有路線資料時顯示表格 *}
                 {if !empty($routes)}
+                    {* 使用表格呈現可按欄位對照的資料。 *}
                     <table class="delivery-staff-table">
+                        {* 表頭定義各欄位名稱，供視覺及輔助工具識別。 *}
                         <thead>
                             <tr>
-                                <th>路線編號</th>
+                                <th>餐線名稱／區域</th>
                                 <th>目前指派送餐員</th>
                                 <th>操作</th>
                             </tr>
                         </thead>
 
+                        {* 表身放置查詢結果或空資料提示。 *}
                         <tbody>
                             {* 逐筆顯示路線資料 *}
                             {foreach $routes as $route}
                                 <tr>
                                     {* 顯示路線編號 *}
-                                    <td>{$route.route_no}</td>
+                                    <td>
+                                        <strong>{$route.route_name|default:$route.route_no}</strong>
+                                        {if $route.service_area}<span> · {$route.service_area}</span>{/if}
+                                        {if $canManageRoutes}
+                                            {* 此動作會修改資料，使用 POST 並在表單內附上防偽權杖。 *}
+                                            <form action="{$deliveryRoutesUrl}/{$route.id}/rename" method="post" class="action-buttons">
+                                                {$csrfField nofilter}
+                                                {* 輸入欄位使用 name 作為提交的鍵名。 *}
+                                                <input name="route_name" aria-label="餐線名稱" value="{$route.route_name}" maxlength="1" pattern="[A-Za-z]" required>
+                                                {* 按鈕提供可用鍵盤操作的動作。 *}
+                                                <button type="submit" class="btn btn-secondary">更名</button>
+                                            </form>
+                                        {/if}
+                                    </td>
 
                                     {* 顯示已指派送餐員；沒有指派時顯示提示 *}
                                     <td>
@@ -72,6 +88,7 @@
                                     <td>
                                         {* 僅管理員與工作人員能新增或取消指派 *}
                                         {if $canManageRoutes}
+                                            {* 此表單將控制項交給指定端點，提交方式由 method 決定。 *}
                                             <form
                                                 action="{$deliveryRoutesUrl}/assign/{$route.id}"
                                                 method="post"
@@ -80,6 +97,7 @@
                                                 {* 輸出 CI4 產生的 CSRF 欄位 *}
                                                 {$csrfField nofilter}
 
+                                                {* 下拉選單顯示可選值，提交選項的 value。 *}
                                                 <select
                                                     name="delivery_staff_id"
                                                     aria-label="選擇送餐員"
@@ -102,6 +120,7 @@
                                                     {/foreach}
                                                 </select>
 
+                                                {* 按鈕提供可用鍵盤操作的動作。 *}
                                                 <button
                                                     type="submit"
                                                     class="btn btn-primary"

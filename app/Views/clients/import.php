@@ -18,6 +18,7 @@ $roleLabels = [
 
 // 取得目前角色及對應中文名稱
 $currentRole = session()->get('role') ?? '';
+// 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
 $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
 // 管理員和工作人員可以使用案主資料管理功能
@@ -70,6 +71,7 @@ $canManageClients = in_array(
             <section class="delivery-staff-card">
                 <h2>選擇匯入檔案</h2>
 
+<?php /* 此表單將控制項交給指定端點，提交方式由 method 決定。 */ ?>
                 <form
                     action="<?= base_url('clients/import/preview') ?>"
                     method="post"

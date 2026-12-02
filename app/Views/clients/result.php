@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>新增案主結果</title>
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">    
 </head>
 
@@ -12,6 +13,7 @@
 
         <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
+<?php /* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 */ ?>
         <main class="content">
             <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
             <h1>接收到的案主資料</h1>

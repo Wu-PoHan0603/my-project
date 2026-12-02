@@ -5,31 +5,43 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 
 
+// 執行組好的查詢。
 $routes->get('/', 'Home::index', ['filter' => 'auth']);
 
 
+// 執行組好的查詢。
 $routes->get('clients', 'ClientController::index', ['filter' => 'role:admin,staff,viewer']);
 
 
+// 地址預覽使用 POST，並限制可維護案主資料的角色。
+$routes->post('clients/geocode', 'ClientController::geocode', ['filter' => 'role:admin,staff']);
+// 執行組好的查詢。
 $routes->get('clients/create', 'ClientController::create', ['filter' => 'role:admin,staff']); 
 
 
+// 執行組好的查詢。
 $routes->get('clients/edit/(:num)','ClientController::edit/$1', ['filter' => 'role:admin,staff']);
 
 
+// 統一回收桶入口，還原及永久刪除另有寫入權限。
 $routes->get('trash', 'TrashController::index', ['filter' => 'role:admin,staff,viewer']);
 $routes->addRedirect('clients/trash', 'trash');
+// 同一控制器處理兩類資料，路由只接受這兩種固定類型。
 foreach (['clients', 'delivery_staff'] as $trashType) {
+    // 整理 $manageTrash使用的欄位與值。
     $manageTrash = ['filter' => 'role:admin,staff'];
+    // 執行組好的查詢。
     $routes->get('trash/' . $trashType . '/(:num)/confirm', 'TrashController::confirm/' . $trashType . '/$1', $manageTrash);
     $routes->post('trash/' . $trashType . '/(:num)/restore', 'TrashController::restore/' . $trashType . '/$1', $manageTrash);
     $routes->post('trash/' . $trashType . '/(:num)/purge', 'TrashController::purge/' . $trashType . '/$1', $manageTrash);
 }
 
 
+// 執行組好的查詢。
 $routes->get('login', 'AuthController::login');
 
 
+// 執行組好的查詢。
 $routes->get(
     'change-password',
     'AuthController::changePassword',
@@ -129,6 +141,7 @@ $routes->get(
     ['filter' => ['auth', 'role:admin,staff']]
 );
 
+// 執行組好的查詢。
 $routes->get(
     'route-planner',
     'DeliveryRouteController::planner',
@@ -137,14 +150,20 @@ $routes->get(
 
 
 // 提供地圖總覽即時切換所需的餐線與案主資料
+$routes->post('delivery-routes/(:num)/rename', 'DeliveryRouteController::rename/$1', ['filter' => 'role:admin,staff']);
+
+// 執行組好的查詢。
 $routes->get(
     'route-planner/data',
     'DeliveryRouteController::plannerData',
     ['filter' => ['auth', 'role:admin,staff']]
 );
 
+// 配送任務開放給指定管理角色與送餐員，任務本身仍會檢查歸屬。
 $routes->group('operations', ['filter' => 'role:admin,staff,courier'], static function (RouteCollection $routes) {
+    // 執行組好的查詢。
     $routes->get('', 'DeliveryOperationsController::index');
+    // 執行組好的查詢。
     $routes->get('(:num)', 'DeliveryOperationsController::detail/$1');
     foreach (['start', 'position', 'result', 'manual_arrival', 'reassign', 'cancel', 'complete'] as $action) {
         $routes->post('(:num)/' . $action, 'DeliveryOperationsController::operate/$1/' . $action);
@@ -152,7 +171,11 @@ $routes->group('operations', ['filter' => 'role:admin,staff,courier'], static fu
 });
 $routes->post('operations/collision/(:num)/review', 'DeliveryOperationsController::reviewCollision/$1', ['filter' => 'role:admin']);
 $routes->post('operations/(:num)/stop_radius', 'DeliveryOperationsController::operate/$1/stop_radius', ['filter' => 'role:admin']);
+// 執行組好的查詢。
 $routes->get('operations/map', 'DeliveryOperationsController::map', ['filter' => 'role:admin,staff']);
+// 案主基本座標與即時配送位置分開讀取，便於地圖分圖層顯示。
+$routes->get('operations/map/clients', 'DeliveryOperationsController::clientLocations', ['filter' => 'role:admin,staff']);
+// 執行組好的查詢。
 $routes->get('operations/live', 'DeliveryOperationsController::live', ['filter' => 'role:admin,staff']);
 foreach (['anchor', 'publish', 'assign', 'radius', 'collision'] as $action) {
     $roles = in_array($action, ['radius', 'collision'], true) ? 'role:admin' : 'role:admin,staff';

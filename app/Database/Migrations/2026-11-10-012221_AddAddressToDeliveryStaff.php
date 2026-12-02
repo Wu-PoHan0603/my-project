@@ -4,6 +4,7 @@ namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 
+// 宣告 AddAddressToDeliveryStaff 類別，將此元件的設定與操作集中在同一處。
 class AddAddressToDeliveryStaff extends Migration
 {
     // 執行 php spark migrate 時，新增地址欄位

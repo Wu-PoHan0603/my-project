@@ -4,15 +4,21 @@
  * Home Controller 傳入：$greeting、$username、$displayName、$roleLabel。
  */
 $username = (string) ($username ?? session()->get('username') ?? '未取得帳號');
+// 有值時沿用原資料，缺值時才以預設值填入 $displayName。
 $displayName = (string) ($displayName ?? '');
 if ($displayName === '') {
+    // 執行組好的查詢。
     $displayName = (string) (session()->get('display_name') ?: $username);
 }
+// 有值時沿用原資料，缺值時才以預設值填入 $roleLabel。
 $roleLabel = (string) ($roleLabel ?? '未設定角色');
+// 執行組好的查詢。
 $currentRole = (string) (session()->get('role') ?? '');
 $canManage = in_array($currentRole, ['admin', 'staff'], true);
+// 有值時沿用原資料，缺值時才以預設值填入 $greeting。
 $greeting = (string) ($greeting ?? '您好');
 
+// 整理 $clientCards使用的欄位與值。
 $clientCards = [
     [
         'icon' => '案',
@@ -35,6 +41,7 @@ if ($canManage) {
     ];
 }
 
+// 整理 $deliveryCards使用的欄位與值。
 $deliveryCards = [
     [
         'icon' => '員',
@@ -72,15 +79,18 @@ if ($canManage) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首頁｜暖途 CareRoute</title>
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 </head>
 <body>
 <div class="layout home-layout">
     <?= view('layout/sidebar', [], ['saveData' => false]) ?>
 
+<?php /* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 */ ?>
     <main class="content home-dashboard">
         <?= view('layout/breadcrumb', [], ['saveData' => false]) ?>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section class="home-welcome">
             <div>
                 <p class="home-welcome-eyebrow">CARE ROUTE WORKSPACE</p>
@@ -90,6 +100,7 @@ if ($canManage) {
             <div class="home-welcome-mark" aria-hidden="true">暖途</div>
         </section>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section class="home-feature-section" aria-labelledby="client-tools-title">
             <div class="home-section-heading">
                 <div>
@@ -111,6 +122,7 @@ if ($canManage) {
             </div>
         </section>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section class="home-feature-section" aria-labelledby="delivery-tools-title">
             <div class="home-section-heading">
                 <div>

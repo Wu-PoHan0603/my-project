@@ -20,6 +20,7 @@ $errorMessage = session()->getFlashdata('error');
 
 // 將日期時間轉成台灣時間，空值以短橫線顯示。
 $formatTaipeiTime = static function ($value): string {
+    // 用 empty 檢查資料是否符合接下來操作需要的條件。
     if (empty($value)) {
         return '—';
     }
@@ -36,6 +37,7 @@ $formatTaipeiTime = static function ($value): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102C3C">
     <title>案主資料管理｜暖途 CareRoute</title>
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 </head>
 <body>
@@ -58,7 +60,9 @@ $formatTaipeiTime = static function ($value): string {
 
             <!-- 搜尋支援姓名、縣市與地址；Controller 需同步套用下方提供的 index() 方法。 -->
             <form action="<?= base_url('clients') ?>" class="client-search-form" method="get" role="search">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                 <label class="sr-only" for="keyword">搜尋案主</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                 <input
                     type="search"
                     id="keyword"
@@ -67,13 +71,16 @@ $formatTaipeiTime = static function ($value): string {
                     placeholder="搜尋姓名、縣市或地址"
                     autocomplete="off"
                 >
+<?php /* 隱藏欄位把識別值一併提交，後端仍需檢查是否可操作。 */ ?>
                 <input type="hidden" name="perPage" value="<?= esc((string) $pageSize, 'attr') ?>">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                 <button type="submit" class="btn btn-primary">搜尋</button>
                 <?php if (($keyword ?? '') !== ''): ?>
                     <a href="<?= base_url('clients') ?>" class="btn btn-secondary">清除</a>
                 <?php endif; ?>
             </form>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
             <section class="client-list-toolbar" aria-label="案主資料操作">
                 <div>
                     <h2>案主名單</h2>
@@ -106,11 +113,14 @@ $formatTaipeiTime = static function ($value): string {
             </div>
         <?php endif; ?>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section class="client-table-section" aria-labelledby="client-table-title">
             <?php if (! empty($clients)): ?>
                 <div class="client-table-scroll" role="region" aria-label="案主資料表格" tabindex="0">
+<?php /* 使用表格呈現可按欄位對照的資料。 */ ?>
                     <table class="client-table">
                         <caption id="client-table-title" class="sr-only">案主資料列表</caption>
+<?php /* 表頭定義各欄位名稱，供視覺及輔助工具識別。 */ ?>
                         <thead>
                         <tr>
                             <th scope="col">編號</th>
@@ -123,11 +133,13 @@ $formatTaipeiTime = static function ($value): string {
                             <th scope="col">操作</th>
                         </tr>
                         </thead>
+<?php /* 表身放置查詢結果或空資料提示。 */ ?>
                         <tbody>
                         <?php foreach ($clients as $client): ?>
                             <tr>
                                 <td data-label="編號"><?= esc((string) ($client['id'] ?? '')) ?></td>
                                 <td data-label="案主姓名">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                                     <button
                                         type="button"
                                         class="client-name-photo-trigger js-photo-preview"
@@ -135,6 +147,7 @@ $formatTaipeiTime = static function ($value): string {
                                     >
                                         <?= esc($client['ct_name'] ?? '未命名') ?>
                                         <span class="client-photo-popover" aria-hidden="true">
+<?php /* 載入圖片，並用替代文字提供無法顯示時的資訊。 */ ?>
                                             <img
                                                 alt="<?= esc(($client['ct_name'] ?? '案主') . '的照片', 'attr') ?>"
                                                 class="client-photo-image"
@@ -148,7 +161,7 @@ $formatTaipeiTime = static function ($value): string {
                                 <td data-label="案主地址" class="client-address-cell"><?= esc($client['ct_addr'] ?? '—') ?></td>
                                 <td data-label="路線">
                                     <?php if (! empty($client['route_no'])): ?>
-                                        <span class="client-route-badge">路線 <?= esc((string) $client['route_no']) ?></span>
+                                        <span class="client-route-badge">路線 <?= esc($routeNames[$client['route_no']] ?? (string) $client['route_no']) ?></span>
                                     <?php else: ?>
                                         <span class="client-muted">未指派</span>
                                     <?php endif; ?>
@@ -160,6 +173,7 @@ $formatTaipeiTime = static function ($value): string {
                                         <a class="btn btn-primary" href="<?= base_url('clients/' . (int) $client['id'] . '/details') ?>">詳細資料</a>
                                         <?php if ($canManageClients): ?>
                                             <a class="btn btn-warning" href="<?= base_url('clients/edit/' . (int) $client['id']) ?>">修改</a>
+<?php /* 此表單將控制項交給指定端點，提交方式由 method 決定。 */ ?>
                                             <form
                                                 action="<?= base_url('clients/delete/' . (int) $client['id']) ?>"
                                                 method="post"
@@ -167,6 +181,7 @@ $formatTaipeiTime = static function ($value): string {
                                                 onsubmit="return confirm('確定要將這位案主移至資源回收桶嗎？')"
                                             >
                                                 <?= csrf_field() ?>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                                                 <button type="submit" class="btn btn-danger">刪除</button>
                                             </form>
                                         <?php endif; ?>
@@ -180,9 +195,13 @@ $formatTaipeiTime = static function ($value): string {
 
                 <!-- 分頁控制保留搜尋條件，變更每頁筆數時自動回到第 1 頁。 -->
                 <div class="client-pagination-toolbar">
+<?php /* 此表單將控制項交給指定端點，提交方式由 method 決定。 */ ?>
                     <form action="<?= base_url('clients') ?>" method="get" class="client-pagination-form" id="client-pagination-form">
+<?php /* 隱藏欄位把識別值一併提交，後端仍需檢查是否可操作。 */ ?>
                         <input type="hidden" name="keyword" value="<?= esc($keyword ?? '', 'attr') ?>">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="client-page-size">每頁顯示</label>
+<?php /* 下拉選單顯示可選值，提交選項的 value。 */ ?>
                         <select id="client-page-size" name="perPage">
                             <?php foreach ($pageSizeOptions as $option): ?>
                                 <option value="<?= esc((string) $option, 'attr') ?>" <?= (int) $pageSize === (int) $option ? 'selected' : '' ?>>
@@ -190,7 +209,9 @@ $formatTaipeiTime = static function ($value): string {
                                 </option>
                             <?php endforeach; ?>
                         </select>
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="page_clients">跳到第</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="number"
                             id="page_clients"
@@ -201,6 +222,7 @@ $formatTaipeiTime = static function ($value): string {
                             required
                         >
                         <span>頁，共 <?= max(1, (int) $pageCount) ?> 頁</span>
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                         <button type="submit" class="client-page-submit">跳轉</button>
                     </form>
                 </div>
@@ -220,6 +242,7 @@ $formatTaipeiTime = static function ($value): string {
 
 <!-- 案主姓名照片預覽沿用現有 JS。 -->
 <script src="<?= base_url('js/client-detail.js?v=4') ?>" defer></script>
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const pageSize = document.getElementById('client-page-size');

@@ -4,6 +4,7 @@ namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
+// 宣告 Pager 類別，將此元件的設定與操作集中在同一處。
 class Pager extends BaseConfig
 {
     /**

@@ -9,6 +9,7 @@
 $pager->setSurroundCount(3);
 ?>
 
+<?php /* 將相關導覽連結集中，輔助工具可依標籤區分用途。 */ ?>
 <nav aria-label="案主列表頁碼">
     <ul class="client-page-list">
         <?php foreach ($pager->links() as $link): ?>

@@ -6,6 +6,7 @@ use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Log\Handlers\FileHandler;
 use CodeIgniter\Log\Handlers\HandlerInterface;
 
+// 宣告 Logger 類別，將此元件的設定與操作集中在同一處。
 class Logger extends BaseConfig
 {
     /**

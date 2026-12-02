@@ -6,13 +6,17 @@ use App\Models\UserModel;
 use CodeIgniter\CLI\BaseCommand;
 use CodeIgniter\CLI\CLI;
 
+// 宣告 CreateTestUser 類別，將此元件的設定與操作集中在同一處。
 class CreateTestUser extends BaseCommand
 {
     // 在終端機輸入此名稱執行指令
     protected $group = 'App';
+    // 定義 name 的初始值，供目前元件使用或讓部署設定覆寫。
     protected $name = 'user:create-test';
+    // 定義 description 的初始值，供目前元件使用或讓部署設定覆寫。
     protected $description = '建立一個測試登入帳號';
 
+    // 由終端指令呼叫，執行此作業的主要流程。
     public function run(array $params)
     {
         // 測試用帳號與密碼
@@ -22,6 +26,7 @@ class CreateTestUser extends BaseCommand
         // 檢查帳號是否已存在，避免重複新增
         $userModel = new UserModel();
         $existingUser = $userModel
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('username', $username)
             ->first();
 

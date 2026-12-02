@@ -9,30 +9,39 @@
 
 // 整理資料，確保收到的格式正確。
 $staff = is_array($staff ?? null) ? $staff : [];
+// 有值時沿用原資料，缺值時才以預設值填入路由表。
 $routes = is_array($routes ?? null) ? $routes : [];
+// 有值時沿用原資料，缺值時才以預設值填入 $selectedRouteIds。
 $selectedRouteIds = is_array($selectedRouteIds ?? null)
     ? array_map('intval', $selectedRouteIds)
     : [];
 
+// 有值時沿用原資料，缺值時才以預設值填入 $staffId。
 $staffId = (int) ($staff['id'] ?? 0);
 
 // 取得登入者資訊。
 $currentUsername = session()->get('username') ?? '未取得帳號';
+// 執行組好的查詢。
 $currentDisplayName = session()->get('display_name') ?: $currentUsername;
 
+// 整理 $roleLabels使用的欄位與值。
 $roleLabels = [
     'admin'  => '系統管理員',
     'staff'  => '工作人員',
     'viewer' => '唯讀使用者',
 ];
 
+// 執行組好的查詢。
 $currentRole = session()->get('role') ?? '';
+// 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
 $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 $canManageStaff = in_array($currentRole, ['admin', 'staff'], true);
 
 // 取得驗證錯誤與一般錯誤訊息。
 $errors = session()->getFlashdata('errors') ?? [];
+// 取得本步驟後續使用的驗證或操作訊息。
 $errors = is_array($errors) ? $errors : [];
+// 有值時沿用原資料，缺值時才以預設值填入 $errorMessage。
 $errorMessage = session()->getFlashdata('error') ?? '';
 
 // 驗證失敗時保留表單中的啟用狀態。
@@ -52,6 +61,7 @@ $checkedRouteIds = $hasSubmittedRoutes
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="stylesheet" href="<?= esc(base_url('css/style.css')) ?>">
     <title>修改送餐員資料｜暖途 CareRoute</title>
 </head>
@@ -86,9 +96,11 @@ $checkedRouteIds = $hasSubmittedRoutes
             </div>
         <?php endif; ?>
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
         <section class="delivery-staff-card" aria-labelledby="edit-staff-title">
             <h2 id="edit-staff-title">送餐員資料</h2>
 
+<?php /* 此表單將控制項交給指定端點，提交方式由 method 決定。 */ ?>
             <form
                 action="<?= esc(base_url('delivery_staff/update/' . $staffId)) ?>"
                 method="post"
@@ -98,7 +110,9 @@ $checkedRouteIds = $hasSubmittedRoutes
 
                 <div class="client-detail-form-grid">
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="username">APP 帳號</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="text"
                             id="username"
@@ -112,7 +126,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="staff_name">送餐員姓名</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="text"
                             id="staff_name"
@@ -124,8 +140,10 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="gender">性別</label>
                         <?php $genderValue = old('gender', $staff['gender'] ?? ''); ?>
+<?php /* 下拉選單顯示可選值，提交選項的 value。 */ ?>
                         <select id="gender" name="gender">
                             <option value="">請選擇</option>
                             <option value="男" <?= $genderValue === '男' ? 'selected' : '' ?>>男</option>
@@ -135,7 +153,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="age">年齡</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="number"
                             id="age"
@@ -147,7 +167,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="phone">執行手機</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="tel"
                             id="phone"
@@ -158,7 +180,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="address">地址</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="text"
                             id="address"
@@ -169,7 +193,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="hire_date">到職日</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="date"
                             id="hire_date"
@@ -179,7 +205,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="password">重設登入密碼</label>
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="password"
                             id="password"
@@ -192,10 +220,13 @@ $checkedRouteIds = $hasSubmittedRoutes
                     </div>
 
                     <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="is_active">送餐員啟用狀態</label>
                         <div class="staff-status-toggle">
+<?php /* 隱藏欄位把識別值一併提交，後端仍需檢查是否可操作。 */ ?>
                             <input type="hidden" name="is_active" value="0">
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="checkbox"
                                 id="is_active"
@@ -207,6 +238,7 @@ $checkedRouteIds = $hasSubmittedRoutes
                                 <?= $activeValue === '1' ? 'checked' : '' ?>
                             >
 
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label class="staff-switch-label" for="is_active">
                                 <span class="staff-switch-track" aria-hidden="true">
                                     <span class="staff-switch-knob"></span>
@@ -232,7 +264,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                         <div class="delivery-route-checkbox-grid">
                             <?php foreach ($routes as $route): ?>
                                 <?php
+                                // 有值時沿用原資料，缺值時才以預設值填入 $routeId。
                                 $routeId = (int) ($route['id'] ?? 0);
+                                // 有值時沿用原資料，缺值時才以預設值填入 $routeNo。
                                 $routeNo = $route['route_no'] ?? '';
                                 $isRouteChecked = in_array(
                                     $routeId,
@@ -241,7 +275,9 @@ $checkedRouteIds = $hasSubmittedRoutes
                                 );
                                 ?>
 
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                                 <label class="delivery-route-checkbox">
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                                     <input
                                         type="checkbox"
                                         name="route_ids[]"
@@ -258,6 +294,7 @@ $checkedRouteIds = $hasSubmittedRoutes
                 </fieldset>
 
                 <div class="client-detail-form-actions">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                     <button type="submit" class="btn btn-primary">
                         儲存修改
                     </button>

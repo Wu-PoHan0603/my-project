@@ -5,6 +5,7 @@
     <title>Welcome to CodeIgniter 4!</title>
     <meta name="description" content="The small framework with powerful features">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="shortcut icon" type="image/png" href="/favicon.ico">
 
     <!-- STYLES -->
@@ -211,6 +212,7 @@
                 </a>
             </li>
             <li class="menu-toggle">
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                 <button id="menuToggle">&#9776;</button>
             </li>
             <li class="menu-item hidden"><a href="#">Home</a></li>
@@ -235,6 +237,7 @@
 
 <!-- CONTENT -->
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
 <section>
 
     <h1>About this page</h1>
@@ -253,6 +256,7 @@
 
 <div class="further">
 
+<?php /* 用區段整理同一主題的內容，與相鄰的操作區分開。 */ ?>
     <section>
 
         <h1>Go further</h1>
@@ -314,6 +318,7 @@
 
 <!-- SCRIPTS -->
 
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
 <script {csp-script-nonce}>
     document.getElementById("menuToggle").addEventListener('click', toggleMenu);
     function toggleMenu() {

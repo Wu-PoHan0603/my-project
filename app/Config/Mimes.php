@@ -490,6 +490,7 @@ class Mimes
      */
     public static function guessTypeFromExtension(string $extension)
     {
+        // 透過 trim 統一 $extension的型態或寫法。
         $extension = trim(strtolower($extension), '. ');
 
         if (! array_key_exists($extension, static::$mimes)) {
@@ -508,8 +509,10 @@ class Mimes
      */
     public static function guessExtensionFromType(string $type, ?string $proposedExtension = null)
     {
+        // 透過 trim 統一 $type的型態或寫法。
         $type = trim(strtolower($type), '. ');
 
+        // 透過 trim 統一 $proposedExtension的型態或寫法。
         $proposedExtension = trim(strtolower($proposedExtension ?? ''));
 
         if (
@@ -524,6 +527,7 @@ class Mimes
         // Reverse check the mime type list if no extension was proposed.
         // This search is order sensitive!
         foreach (static::$mimes as $ext => $types) {
+            // 用 in_array 檢查資料是否符合接下來操作需要的條件。
             if (in_array($type, (array) $types, true)) {
                 return $ext;
             }

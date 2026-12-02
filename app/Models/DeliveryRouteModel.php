@@ -17,8 +17,11 @@ class DeliveryRouteModel extends Model
     protected $returnType = 'array';
 
     // 只允許新增或修改路線編號與送餐員編號
+    // 限定可寫欄位，外部提交的其他鍵不會直接存入餐線資料表。
     protected $allowedFields = [
         'route_no',
+        'route_name',
+        'service_area',
         'delivery_staff_id',
     ];
 

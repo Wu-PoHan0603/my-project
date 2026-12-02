@@ -15,6 +15,7 @@ $roleLabels = [
 
 // 取得目前角色及中文名稱
 $currentRole = session()->get('role') ?? '';
+// 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
 $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
 // 管理員與工作人員可以新增、匯入及匯出案主資料
@@ -44,6 +45,8 @@ $errors = is_array($errors) ? $errors : [];
 
     <!-- 設定瀏覽器分頁標題 -->
     <title>新增案主</title>
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
+    <script src="<?= base_url('js/client-geocode.js') ?>" defer></script>
 </head>
 
 <body>
@@ -91,8 +94,10 @@ $errors = is_array($errors) ? $errors : [];
                     <div class="client-detail-form-grid">
                         <!-- 案主姓名 -->
                         <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="ct_name">案主姓名</label>
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="text"
                                 id="ct_name"
@@ -105,11 +110,14 @@ $errors = is_array($errors) ? $errors : [];
 
                         <!-- 案主縣市 -->
                         <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="city">縣市</label>
 
+<?php /* 下拉選單顯示可選值，提交選項的 value。 */ ?>
                             <select id="city" name="city" required>
                                 <option value="">請選擇縣市</option>
                                 <?php
+                                // 整理 $cities使用的欄位與值。
                                 $cities = [
                                     '臺北市', '新北市', '桃園市', '臺中市', '臺南市', '高雄市',
                                     '基隆市', '新竹市', '嘉義市',
@@ -132,22 +140,30 @@ $errors = is_array($errors) ? $errors : [];
 
                         <!-- 案主地址 -->
                         <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="ct_addr">案主地址</label>
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="text"
                                 id="ct_addr"
+                            data-geocode-url="<?= esc(site_url('clients/geocode'), 'attr') ?>"
+                            data-geocode-token="<?= esc(csrf_token(), 'attr') ?>"
+                            data-geocode-city="<?= esc($client['city'] ?? '', 'attr') ?>"
                                 name="ct_addr"
                                 value="<?= esc(old('ct_addr', ''), 'attr') ?>"
                                 maxlength="255"
                                 required
                             >
+                            <output data-geocode-status aria-live="polite"><?php if (isset($client['latitude'], $client['longitude'])): ?>緯度 <?= esc($client['latitude']) ?>，經度 <?= esc($client['longitude']) ?><?php endif ?></output>
                         </div>
 
                         <!-- 路線編號必須是整數 -->
                         <div class="client-detail-form-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                             <label for="route_no">路線編號</label>
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="number"
                                 id="route_no"

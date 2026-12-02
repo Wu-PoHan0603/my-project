@@ -6,12 +6,15 @@
 
     <title>登入｜暖途 CareRoute</title>
 
+<?php /* 連結本頁需要使用的樣式資源。 */ ?>
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 
+<?php /* 由這裡載入或執行本頁需要的瀏覽器程式。 */ ?>
     <script src="<?= base_url('js/login.js') ?>" defer></script>
 </head>
 
 <body class="login-page">
+<?php /* 主要頁面內容由 main 包住，供閱讀器和鍵盤導覽快速定位。 */ ?>
     <main class="login-layout">
 
         <!-- 左側品牌展示區 -->
@@ -103,8 +106,10 @@
                     <?= csrf_field() ?>
 
                     <div class="login-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="username">帳號</label>
 
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="text"
                             id="username"
@@ -119,9 +124,11 @@
                     </div>
 
                     <div class="login-field">
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                         <label for="password">密碼</label>
 
                         <div class="login-password-wrapper">
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                             <input
                                 type="password"
                                 id="password"
@@ -132,6 +139,7 @@
                                 required
                             >
 
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                             <button
                                 type="button"
                                 class="login-password-toggle"
@@ -169,7 +177,9 @@
                         </div>
                     </div>
 
+<?php /* 為欄位提供可閱讀的名稱，點選標籤可操作關聯欄位。 */ ?>
                     <label class="login-remember">
+<?php /* 輸入欄位使用 name 作為提交的鍵名。 */ ?>
                         <input
                             type="checkbox"
                             id="remember-username"
@@ -178,6 +188,7 @@
                         <span>記住帳號</span>
                     </label>
 
+<?php /* 按鈕提供可用鍵盤操作的動作。 */ ?>
                     <button type="submit" class="login-button">
                         登入
                     </button>

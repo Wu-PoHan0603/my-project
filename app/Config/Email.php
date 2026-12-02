@@ -4,10 +4,14 @@ namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 
+// 宣告 Email 類別，將此元件的設定與操作集中在同一處。
 class Email extends BaseConfig
 {
+    // 定義 fromEmail 的初始值，供目前元件使用或讓部署設定覆寫。
     public string $fromEmail  = '';
+    // 定義 fromName 的初始值，供目前元件使用或讓部署設定覆寫。
     public string $fromName   = '';
+    // 定義 recipients 的初始值，供目前元件使用或讓部署設定覆寫。
     public string $recipients = '';
 
     /**

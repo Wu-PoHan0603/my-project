@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    {* 連結本頁需要使用的樣式資源。 *}
     <link rel="stylesheet" href="{$cssUrl|escape:'html'}">
     <title>送餐員資料｜暖途 CareRoute</title>
 </head>
@@ -38,6 +39,7 @@
             <div class="delivery-message-error" role="alert">
                 <p>請檢查以下欄位：</p>
                 <ul>
+                    {* 遍歷控制器傳來的 errors，每筆使用同一個模板區塊。 *}
                     {foreach $errors as $message}
                         <li>{$message|escape:'html'}</li>
                     {/foreach}
@@ -45,6 +47,7 @@
             </div>
         {/if}
 
+        {* 用區段整理同一主題的內容，與相鄰的操作區分開。 *}
         <section class="delivery-staff-card" aria-labelledby="staff-list-title">
             <div class="delivery-staff-list-heading">
                 <div>
@@ -68,7 +71,9 @@
                     aria-label="送餐員資料表格"
                     tabindex="0"
                 >
+                    {* 使用表格呈現可按欄位對照的資料。 *}
                     <table class="delivery-staff-table">
+                        {* 表頭定義各欄位名稱，供視覺及輔助工具識別。 *}
                         <thead>
                             <tr>
                                 <th scope="col">編號</th>
@@ -84,7 +89,9 @@
                             </tr>
                         </thead>
 
+                        {* 表身放置查詢結果或空資料提示。 *}
                         <tbody>
+                            {* 遍歷控制器傳來的 staffList，每筆使用同一個模板區塊。 *}
                             {foreach $staffList as $staff}
                                 <tr>
                                     <td>{$staff.id|escape:'html'}</td>
@@ -126,6 +133,7 @@
                                                     修改
                                                 </a>
 
+                                                {* 此表單將控制項交給指定端點，提交方式由 method 決定。 *}
                                                 <form
                                                     action="{$staffListUrl|escape:'html'}/delete/{$staff.id|escape:'url'}"
                                                     method="post"
@@ -134,6 +142,7 @@
                                                 >
                                                     {$csrfField nofilter}
 
+                                                    {* 按鈕提供可用鍵盤操作的動作。 *}
                                                     <button type="submit" class="btn btn-danger">
                                                         移至回收桶
                                                     </button>

@@ -13,31 +13,63 @@ use App\Models\ClientModel;
 class DeliveryRouteController extends Controller
 {
     // 顯示所有路線及可指派的啟用中送餐員
+    // 字母是顯示名稱，更新時保留數字路線編號與既有關聯。
+    public function rename(int $id)
+    {
+        // 去除前後空白並接受小寫輸入，後端統一保存大寫。
+        $name = strtoupper(trim((string) $this->request->getPost('route_name')));
+        // 建立 DeliveryRouteModel，作為後續操作的資料表模型。
+        $model = new DeliveryRouteModel();
+        // 將本次產生的 Cookie 帶到跳轉回應。
+        $target = redirect()->to(site_url('delivery-routes'))->withCookies();
+        if (!preg_match('/^[A-Z]$/D', $name) || !$model->find($id)) {
+            return $target->with('error', '請選擇有效餐線，並輸入 A 至 Z 的單一字母。');
+        }
+        // 先檢查其他餐線，提供容易理解的重複名稱提示。
+        if ($model->where('route_name', $name)->where('id !=', $id)->first()) {
+            return $target->with('error', '此餐線名稱已使用。');
+        }
+        // 更新符合查詢條件的舊記錄。
+        if (!$model->update($id, ['route_name' => $name])) {
+            return $target->with('error', '餐線名稱儲存失敗。');
+        }
+        return $target->with('success', '餐線名稱已更新。');
+    }
+
+    // 整理頁面所需的資料，交由模板呈現。
     public function index()
     {
         // 建立路線與送餐員 Model
         $routeModel = new DeliveryRouteModel();
+        // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
         $staffModel = new DeliveryStaffModel();
 
         // 查詢路線，以及目前被指派的送餐員姓名
         $routes = $routeModel
+            // 指定本次查詢需要的欄位。
             ->select(
                 'delivery_routes.id,
                  delivery_routes.route_no,
+                 delivery_routes.route_name,
+                 delivery_routes.service_area,
                  delivery_routes.delivery_staff_id,
                  delivery_staff.staff_name'
             )
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'delivery_staff',
                 'delivery_staff.id = delivery_routes.delivery_staff_id AND delivery_staff.deleted_at IS NULL',
                 'left'
             )
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('delivery_routes.route_no', 'ASC')
             ->findAll();
 
         // 只讓啟用中的送餐員出現在指派選單
         $staffList = $staffModel
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('is_active', 1)
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('staff_name', 'ASC')
             ->findAll();
 
@@ -85,15 +117,22 @@ class DeliveryRouteController extends Controller
     // 顯示獨立的地圖路線規劃選擇頁
     public function planner()
     {
+        // 取得本步驟後續使用的資料庫連線。
         $db = db_connect();
 
         // 取得案主資料中已填寫的縣市
         $cityRows = $db->table('clients')
+            // 指定本次查詢需要的欄位。
             ->select('city')
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('city !=', '')
+            // 將具有相同欄位值的查詢記錄分組。
             ->groupBy('city')
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('city', 'ASC')
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         $cities = array_column($cityRows, 'city');
@@ -108,30 +147,39 @@ class DeliveryRouteController extends Controller
             $selectedCity = '';
         }
 
+        // 建立空的 $plannerRoutes，供後續逐筆填入。
         $plannerRoutes = [];
 
         // 有選擇縣市時，查詢該縣市有案主的餐線
         if ($selectedCity !== '') {
             $plannerRoutes = $db->table('delivery_routes')
+                // 指定本次查詢需要的欄位。
                 ->select(
                     'delivery_routes.id,
-                    delivery_routes.route_no'
+                    delivery_routes.route_no, delivery_routes.route_name, delivery_routes.service_area'
                 )
+                // 把關聯表的資料接入此次查詢。
                 ->join(
                     'clients',
                     'clients.route_no = delivery_routes.route_no',
                     'inner'
                 )
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('clients.city', $selectedCity)
+                // 將具有相同欄位值的查詢記錄分組。
                 ->groupBy([
                     'delivery_routes.id',
-                    'delivery_routes.route_no',
+                    'delivery_routes.route_no', 'delivery_routes.route_name', 'delivery_routes.service_area',
                 ])
+                // 指定查詢結果的排序欄位及方向。
                 ->orderBy('delivery_routes.route_no', 'ASC')
+                // 執行組好的查詢。
                 ->get()
+                // 將查詢結果轉成陣列清單。
                 ->getResultArray();
         }
 
+        // 建立 SmartyEngine，作為後續操作的Smarty 模板引擎。
         $smarty = new SmartyEngine();
         $this->assignCommonData($smarty);
 
@@ -152,17 +200,22 @@ class DeliveryRouteController extends Controller
     // 提供地圖總覽切換縣市、餐線時所需的資料
     public function plannerData()
     {
+        // 取得本步驟後續使用的資料庫連線。
         $db = db_connect();
 
+        // 透過 trim 統一 $city的型態或寫法。
         $city = trim((string) $this->request->getGet('city'));
+        // 自網址查詢參數取得 $routeId。
         $routeId = (int) $this->request->getGet('route_id');
 
         // 預設回傳空餐線與空案主清單
         $routes = [];
+        // 建立空的案主清單，供後續逐筆填入。
         $clients = [];
 
         // 尚未選擇縣市時，回傳空資料
         if ($city === '') {
+            // 用 JSON 回傳結果，供瀏覽器解析。
             return $this->response->setJSON([
                 'routes'  => $routes,
                 'clients' => $clients,
@@ -171,12 +224,15 @@ class DeliveryRouteController extends Controller
 
         // 確認縣市確實有案主資料
         $cityExists = $db->table('clients')
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('city', $city)
             ->countAllResults() > 0;
 
         if (! $cityExists) {
             return $this->response
+                // 以 HTTP 狀態碼告訴呼叫端本次結果。
                 ->setStatusCode(400)
+                // 用 JSON 回傳結果，供瀏覽器解析。
                 ->setJSON([
                     'message' => '找不到這個縣市的案主資料。',
                 ]);
@@ -184,23 +240,31 @@ class DeliveryRouteController extends Controller
 
         // 取得該縣市有案主的餐線
         $routes = $db->table('delivery_routes')
-            ->select('delivery_routes.id, delivery_routes.route_no')
+            // 指定本次查詢需要的欄位。
+            ->select('delivery_routes.id, delivery_routes.route_no, delivery_routes.route_name, delivery_routes.service_area')
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'clients',
                 'clients.route_no = delivery_routes.route_no',
                 'inner'
             )
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('clients.city', $city)
+            // 將具有相同欄位值的查詢記錄分組。
             ->groupBy([
                 'delivery_routes.id',
-                'delivery_routes.route_no',
+                'delivery_routes.route_no', 'delivery_routes.route_name', 'delivery_routes.service_area',
             ])
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('delivery_routes.route_no', 'ASC')
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         // 只有選擇餐線後才查詢案主和座標
         if ($routeId > 0) {
+            // 只允許選在目前縣市清單中的餐線，避免 URL 參數跨到其他縣市。
             $selectedRoute = null;
 
             // 確認餐線屬於目前選擇的縣市
@@ -213,7 +277,9 @@ class DeliveryRouteController extends Controller
 
             if ($selectedRoute === null) {
                 return $this->response
+                    // 以 HTTP 狀態碼告訴呼叫端本次結果。
                     ->setStatusCode(400)
+                    // 用 JSON 回傳結果，供瀏覽器解析。
                     ->setJSON([
                         'message' => '這條餐線不屬於目前選擇的縣市。',
                     ]);
@@ -221,22 +287,28 @@ class DeliveryRouteController extends Controller
 
             // 查詢該縣市、該餐線的案主及地圖座標
             $clients = (new ClientModel())
+                // 指定本次查詢需要的欄位。
                 ->select(
                     'clients.id,
                     clients.ct_name,
                     clients.ct_addr,
-                    clients.delivery_order,
-                    client_profiles.latitude,
-                    client_profiles.longitude'
+                    clients.delivery_order'
                 )
+                // 把關聯表的資料接入此次查詢。
                 ->join(
                     'client_profiles',
                     'client_profiles.client_id = clients.id',
                     'left'
                 )
+                // 指定本次查詢需要的欄位。
+                ->select('COALESCE(clients.latitude, client_profiles.latitude) AS latitude, COALESCE(clients.longitude, client_profiles.longitude) AS longitude', false)
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('clients.city', $city)
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('clients.route_no', $selectedRoute['route_no'])
+                // 指定查詢結果的排序欄位及方向。
                 ->orderBy('clients.delivery_order', 'ASC')
+                // 指定查詢結果的排序欄位及方向。
                 ->orderBy('clients.id', 'ASC')
                 ->findAll();
 
@@ -260,6 +332,7 @@ class DeliveryRouteController extends Controller
             );
         }
 
+        // 用 JSON 回傳結果，供瀏覽器解析。
         return $this->response->setJSON([
             'routes'  => $routes,
             'clients' => $clients,
@@ -269,34 +342,44 @@ class DeliveryRouteController extends Controller
     // 顯示指定送餐員目前的路線，以及可指派的路線
     public function staffRoutes(int $staffId)
     {
+        // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
         $staffModel = new DeliveryStaffModel();
+        // 取得本步驟後續使用的指定送餐員。
         $staff = $staffModel->find($staffId);
 
         if ($staff === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound('找不到指定送餐員');
         }
 
         // 只查詢尚未指派，或目前已指派給這位送餐員的路線
         $routeList = db_connect()
             ->table('delivery_routes')
-            ->select('id, route_no, delivery_staff_id')
+            // 指定本次查詢需要的欄位。
+            ->select('id, route_no, route_name, service_area, delivery_staff_id')
             ->groupStart()
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('delivery_staff_id', null)
                 ->orWhere('delivery_staff_id', $staffId)
             ->groupEnd()
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('route_no', 'ASC')
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         // 整理目前已指派給這位送餐員的路線 ID
         $selectedRouteIds = [];
 
+        // 依序處理 $routeList 中的資料。
         foreach ($routeList as $route) {
             if ((int) ($route['delivery_staff_id'] ?? 0) === $staffId) {
                 $selectedRouteIds[] = (int) $route['id'];
             }
         }
 
+        // 建立 SmartyEngine，作為後續操作的Smarty 模板引擎。
         $smarty = new SmartyEngine();
         $this->assignCommonData($smarty);
 
@@ -325,16 +408,20 @@ class DeliveryRouteController extends Controller
     {
         // 確認送餐員存在
         $staffModel = new DeliveryStaffModel();
+        // 取得本步驟後續使用的指定送餐員。
         $staff = $staffModel->find($staffId);
 
         if ($staff === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound('找不到指定送餐員');
         }
 
         // 沒有勾選路線時，表單不會送 route_ids
         $routeIds = $this->request->getPost('route_ids') ?? [];
 
+        // 用 is_array 檢查資料是否符合接下來操作需要的條件。
         if (! is_array($routeIds)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/' . $staffId . '/routes')
                 ->with('error', '路線資料格式不正確。');
@@ -343,12 +430,16 @@ class DeliveryRouteController extends Controller
         // 只允許選擇尚未指派，或目前屬於這位送餐員的路線
         $availableRoutes = db_connect()
             ->table('delivery_routes')
+            // 指定本次查詢需要的欄位。
             ->select('id')
             ->groupStart()
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('delivery_staff_id', null)
                 ->orWhere('delivery_staff_id', $staffId)
             ->groupEnd()
+            // 執行組好的查詢。
             ->get()
+            // 將查詢結果轉成陣列清單。
             ->getResultArray();
 
         $availableIds = array_map(
@@ -356,11 +447,13 @@ class DeliveryRouteController extends Controller
             array_column($availableRoutes, 'id')
         );
 
+        // 依序處理 $routeIds 中的資料。
         foreach ($routeIds as $routeId) {
             if (
                 ! ctype_digit((string) $routeId)
                 || ! in_array((int) $routeId, $availableIds, true)
             ) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to('/delivery_staff/' . $staffId . '/routes')
                     ->with('error', '所選路線無法指派，請重新選擇。');
@@ -369,31 +462,41 @@ class DeliveryRouteController extends Controller
 
         $routeIds = array_values(array_unique(array_map('intval', $routeIds)));
 
+        // 取得本步驟後續使用的資料庫連線。
         $db = db_connect();
+        // 開始資料庫交易，後續寫入一起提交或回復。
         $db->transBegin();
 
         // 先解除這位送餐員原本的路線
         $db->table('delivery_routes')
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('delivery_staff_id', $staffId)
+            // 更新符合查詢條件的舊記錄。
             ->update(['delivery_staff_id' => null]);
 
         // 再指派表單中勾選的路線
         if (! empty($routeIds)) {
             $db->table('delivery_routes')
+                // 只保留識別值在指定清單中的記錄。
                 ->whereIn('id', $routeIds)
+                // 更新符合查詢條件的舊記錄。
                 ->update(['delivery_staff_id' => $staffId]);
         }
 
         if ($db->transStatus() === false) {
+            // 取消交易中的寫入，保留原本的資料狀態。
             $db->transRollback();
 
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery_staff/' . $staffId . '/routes')
                 ->with('error', '路線儲存失敗，請稍後再試。');
         }
 
+        // 提交交易中已成功執行的寫入。
         $db->transCommit();
 
+        // 結束目前處理，將瀏覽器導向下一個頁面。
         return redirect()
             ->to('/delivery_staff/' . $staffId . '/routes')
             ->with('success', '送餐員負責路線已更新。');
@@ -402,11 +505,15 @@ class DeliveryRouteController extends Controller
     // 顯示指定路線的案主列表
     public function routeClients(int $routeId)
     {
+        // 建立 DeliveryRouteModel，作為後續操作的 $routeModel。
         $routeModel = new DeliveryRouteModel();
+        // 取得本步驟後續使用的餐線資料。
         $route = $routeModel->find($routeId);
+        // 透過 trim 統一 $city的型態或寫法。
         $city = trim((string) $this->request->getGet('city'));
 
         if ($route === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound('找不到指定路線');
         }
 
@@ -414,25 +521,32 @@ class DeliveryRouteController extends Controller
         $clientModel = new ClientModel();
 
         $clientQuery = $clientModel
+            // 指定本次查詢需要的欄位。
             ->select(
-                'clients.*,
-                client_profiles.latitude AS profile_latitude,
-                client_profiles.longitude AS profile_longitude'
+                'clients.*'
             )
+            // 把關聯表的資料接入此次查詢。
             ->join(
                 'client_profiles',
                 'client_profiles.client_id = clients.id',
                 'left'
             )
+            // 指定本次查詢需要的欄位。
+            ->select('COALESCE(clients.latitude, client_profiles.latitude) AS profile_latitude, COALESCE(clients.longitude, client_profiles.longitude) AS profile_longitude', false)
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('clients.route_no', $route['route_no']);
 
         // 有選縣市時，只查該縣市的案主
         if ($city !== '') {
+            // 追加查詢條件，縮小符合的記錄範圍。
             $clientQuery->where('clients.city', $city);
         }
 
+        // 取得本步驟後續使用的案主清單。
         $clients = $clientQuery
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('clients.delivery_order', 'ASC')
+            // 指定查詢結果的排序欄位及方向。
             ->orderBy('clients.id', 'ASC')
             ->findAll();
 
@@ -503,9 +617,12 @@ class DeliveryRouteController extends Controller
     // 儲存拖曳後的案主送餐順序
     public function saveClientOrder(int $routeId)
     {
+        // 建立 DeliveryRouteModel，作為後續操作的 $routeModel。
         $routeModel = new DeliveryRouteModel();
+        // 取得本步驟後續使用的餐線資料。
         $route = $routeModel->find($routeId);
 
+        // 透過 trim 統一 $city的型態或寫法。
         $city = trim((string) $this->request->getPost('city'));
 
         $returnUrl = '/delivery-routes/' . $routeId . '/clients';
@@ -515,13 +632,16 @@ class DeliveryRouteController extends Controller
         }
 
         if ($route === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound('找不到指定路線');
         }
 
         // 表單中的 client_ids[] 順序就是拖曳後的順序
         $clientIds = $this->request->getPost('client_ids');
 
+        // 用 is_array 檢查資料是否符合接下來操作需要的條件。
         if (! is_array($clientIds)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to($returnUrl)
                 ->with('error', '案主順序資料格式不正確。');
@@ -530,6 +650,7 @@ class DeliveryRouteController extends Controller
         // 確認每個案主編號都是正整數
         foreach ($clientIds as $clientId) {
             if (! ctype_digit((string) $clientId)) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to($returnUrl)
                     ->with('error', '案主編號資料不正確。');
@@ -540,6 +661,7 @@ class DeliveryRouteController extends Controller
 
         // 不允許重複的案主編號
         if (count($clientIds) !== count(array_unique($clientIds))) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to($returnUrl)
                 ->with('error', '案主排序資料有重複項目。');
@@ -549,14 +671,18 @@ class DeliveryRouteController extends Controller
         $clientModel = new ClientModel();
 
         $expectedQuery = $clientModel
+            // 指定本次查詢需要的欄位。
             ->select('id')
+            // 追加查詢條件，縮小符合的記錄範圍。
             ->where('route_no', $route['route_no']);
 
         if ($city !== '') {
+            // 追加查詢條件，縮小符合的記錄範圍。
             $expectedQuery->where('city', $city);
         }
 
         $expectedIds = $expectedQuery->findColumn('id');
+        // 有值時沿用原資料，缺值時才以預設值填入 $expectedIds。
         $expectedIds = array_map('intval', $expectedIds ?? []);
 
         // 確認送來的案主清單與這條路線目前的案主完全相同
@@ -565,21 +691,27 @@ class DeliveryRouteController extends Controller
         sort($submittedIds);
 
         if ($expectedIds !== $submittedIds) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to($returnUrl)
                 ->with('error', '案主清單已變更，請重新整理頁面後再排序。');
         }
 
+        // 取得本步驟後續使用的資料庫連線。
         $db = db_connect();
+        // 開始資料庫交易，後續寫入一起提交或回復。
         $db->transBegin();
 
         // 依表單中的順序，從 1 開始寫入送餐順序
         foreach ($clientIds as $index => $clientId) {
+            // 更新符合查詢條件的舊記錄。
             if (! $clientModel->update($clientId, [
                 'delivery_order' => $index + 1,
             ])) {
+                // 取消交易中的寫入，保留原本的資料狀態。
                 $db->transRollback();
 
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to($returnUrl)
                     ->with('error', '送餐順序儲存失敗。');
@@ -587,15 +719,19 @@ class DeliveryRouteController extends Controller
         }
 
         if ($db->transStatus() === false) {
+            // 取消交易中的寫入，保留原本的資料狀態。
             $db->transRollback();
 
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to($returnUrl)
                 ->with('error', '送餐順序儲存失敗。');
         }
 
+        // 提交交易中已成功執行的寫入。
         $db->transCommit();
 
+        // 結束目前處理，將瀏覽器導向下一個頁面。
         return redirect()
             ->to($returnUrl)
             ->with('success', '送餐順序已儲存。');
@@ -606,10 +742,12 @@ class DeliveryRouteController extends Controller
     {
         // 建立路線 Model，確認指定路線存在
         $routeModel = new DeliveryRouteModel();
+        // 取得本步驟後續使用的餐線資料。
         $route = $routeModel->find($id);
 
         // 找不到路線時顯示 404
         if ($route === null) {
+            // 目前條件無法繼續，交由呼叫端處理例外。
             throw PageNotFoundException::forPageNotFound('找不到指定路線');
         }
 
@@ -622,12 +760,14 @@ class DeliveryRouteController extends Controller
         $validationData = [
             'delivery_staff_id' => $staffId,
         ];
+        // 整理欄位驗證規則使用的欄位與值。
         $rules = [
             'delivery_staff_id' => 'permit_empty|is_natural_no_zero',
         ];
 
         // 格式錯誤時回到路線指派頁
         if (! $this->validateData($validationData, $rules)) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery-routes')
                 ->with('error', '送餐員資料格式不正確。');
@@ -638,14 +778,18 @@ class DeliveryRouteController extends Controller
 
         // 有選擇送餐員時，確認該送餐員存在且啟用
         if ($staffId !== '') {
+            // 建立 DeliveryStaffModel，作為後續操作的 $staffModel。
             $staffModel = new DeliveryStaffModel();
 
+            // 取得本步驟後續使用的指定送餐員。
             $staff = $staffModel
+                // 追加查詢條件，縮小符合的記錄範圍。
                 ->where('is_active', 1)
                 ->find((int) $staffId);
 
             // 送餐員不存在或已停用時不更新
             if ($staff === null) {
+                // 結束目前處理，將瀏覽器導向下一個頁面。
                 return redirect()
                     ->to('/delivery-routes')
                     ->with('error', '找不到啟用中的送餐員，請重新選擇。');
@@ -661,6 +805,7 @@ class DeliveryRouteController extends Controller
 
         // 更新失敗時返回頁面並顯示錯誤
         if (! $updated) {
+            // 結束目前處理，將瀏覽器導向下一個頁面。
             return redirect()
                 ->to('/delivery-routes')
                 ->with('error', '路線指派儲存失敗。');
@@ -702,7 +847,9 @@ class DeliveryRouteController extends Controller
             'viewer' => '唯讀使用者',
         ];
 
+        // 執行組好的查詢。
         $currentRole = session()->get('role') ?? '';
+        // 有值時沿用原資料，缺值時才以預設值填入 $currentRoleLabel。
         $currentRoleLabel = $roleLabels[$currentRole] ?? '未設定角色';
 
         // 傳入側欄顯示的登入者資訊
