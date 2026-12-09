@@ -36,9 +36,9 @@ $section = match (true) {
     <nav aria-label="主要導覽">
         <?php foreach ($sections as $url => $label): ?>
             <?php if ($url === 'clients'): ?>
-<?php /* 用可展開區塊收納次要操作，點選標題後才顯示內容。 */ ?>
+                <?php /* 位於案主管理區段時加上 open，讓側欄初始展開。 */ ?>
                 <details class="sidebar-client-group"<?= $section === 'clients' ? ' open' : '' ?>>
-<?php /* 作為可展開區塊的操作標題。 */ ?>
+                    <?php /* 瀏覽器會在 summary 前顯示三角形：收合時朝右，展開時朝下。點擊標題即可切換。 */ ?>
                     <summary>案主管理</summary>
                     <a href="<?= esc(site_url('clients'), 'attr') ?>"<?= $section === 'clients' ? ' class="active" aria-current="page"' : '' ?>>案主資料</a>
                 </details>
